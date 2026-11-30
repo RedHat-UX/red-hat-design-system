@@ -320,6 +320,8 @@ At Red Hat, we prefer to [keep the user in control](/accessibility/design/#user-
   <p>Pointing an external link to another domain is <a href="/accessibility/design/#opening-links-in-new-windows">not reason alone</a> to open it in a new window or tab.</p>
 </rh-alert>
 
+Treat links between Red Hat websites as internal, without external-link icons. This helps our properties feel like one connected experience.
+
 ## Accessibility
 
 ### Keyboard interactions
