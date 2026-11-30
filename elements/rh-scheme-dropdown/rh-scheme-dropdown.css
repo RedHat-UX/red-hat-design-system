@@ -85,10 +85,6 @@ select {
     /** Focus outline offset */
     outline-offset: var(--rh-border-width-lg, 3px);
   }
-
-  &:focus:not(:focus-visible, :active) {
-    outline: none;
-  }
 }
 
 :host([scheme='dark']) select {
@@ -251,10 +247,6 @@ select {
               )
             );
       }
-    }
-
-    &:focus:not(:focus-visible, :active) {
-      outline: none;
     }
 
     &::checkmark {
