@@ -317,10 +317,9 @@ At Red Hat, we prefer to [keep the user in control](/accessibility/design/#user-
 
 <rh-alert state="info">
   <h4 slot="header">Helpful tip</h4>
-  <p>Pointing an external link to another domain is <a href="/accessibility/design/#opening-links-in-new-windows">not reason alone</a> to open it in a new window or tab.</p>
+  <p>Pointing an external link to another domain is <a href="/accessibility/design/#opening-links-in-new-windows">not reason alone</a> to open it in a new window or tab. Treat links between Red Hat websites as internal, without external-link icons. This helps our properties feel like one connected experience.
+</p>
 </rh-alert>
-
-Treat links between Red Hat websites as internal, without external-link icons. This helps our properties feel like one connected experience.
 
 ## Accessibility
 
