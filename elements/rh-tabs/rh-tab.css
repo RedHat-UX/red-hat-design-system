@@ -461,7 +461,15 @@ rh-icon,
   outline: none;
 
   & #button {
-    border-radius: var(--rh-border-radius-default, 3px);
+    /* Border radius - offset = rounded focus ring */
+    border-radius:
+      calc(
+          /** Focus ring corner radius */
+          var(--rh-border-radius-default, 3px)
+          -
+          /** Focus ring inset */
+          var(--rh-tabs-link-focus-outline-offset, -7px)
+        );
     outline:
       var(--rh-tabs-link-focus-outline,
         var(--rh-border-width-lg, 3px) solid var(--rh-color-interactive-primary-default));
