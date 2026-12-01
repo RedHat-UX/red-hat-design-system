@@ -1828,11 +1828,14 @@
     --rh-tabs-overflow-icon-radius: var(--felt-preview-border-radius-pill);
     --rh-tabs-overflow-hover-background: var(--felt-preview-color-interactive-fill-plain-hover);
     --rh-tabs-overflow-focus-background: var(--felt-preview-color-interactive-fill-plain-focus);
-    --rh-tabs-overflow-focus-outline:
+    --rh-tabs-overflow-button-radius: 0;
+    --rh-tabs-overflow-focus-outline: none;
+    --rh-tabs-overflow-focus-outline-offset: 3px;
+    --_overflow-focus-inner-outline:
       var(--felt-preview-border-width-lg)
       solid
       var(--felt-preview-color-border-interactive-default);
-    --rh-tabs-overflow-focus-outline-offset: 3px;
+    --_overflow-focus-inner-outline-offset: 3px;
   }
 
   /* ── rh-tabs vertical: adjust first/last tab margin ──── */

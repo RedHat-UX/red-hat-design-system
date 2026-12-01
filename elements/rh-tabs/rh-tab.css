@@ -457,7 +457,7 @@ rh-icon,
   justify-content: var(--rh-tabs-link-inner-justify, initial);
 }
 
-:host(:is(:focus-visible)) {
+:host(:is(:focus-visible, :active)) {
   outline: none;
 
   & #button {
