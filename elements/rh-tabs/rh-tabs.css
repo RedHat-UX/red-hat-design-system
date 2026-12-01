@@ -324,12 +324,6 @@ button {
   outline-offset: var(--_overflow-focus-inner-outline-offset, 0);
 }
 
-/* Clears the icon pill ring after the pointer press ends. */
-:is(#previous-tab, #next-tab):focus:not(:focus-visible, :active) .overflow-icon {
-  outline: none;
-}
-/* stylelint-enable rhds/no-unknown-token-name */
-
 #next-tab {
   inset-inline-start: -1px;
 
