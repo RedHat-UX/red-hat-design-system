@@ -6,6 +6,8 @@ import attrs from 'markdown-it-attrs';
 import footnote from 'markdown-it-footnote';
 import deflist from 'markdown-it-deflist';
 import captions from 'markdown-it-table-captions';
+import * as Parse5 from 'parse5';
+import type { DefaultTreeAdapterMap } from 'parse5';
 
 /* eslint-disable lit-a11y/anchor-is-valid */
 /* eslint-disable lit-a11y/accessible-name */
@@ -54,17 +56,104 @@ const rhdsPermalink = makePermalink((_slug, _opts, _anchorOpts, state, idx) => {
   );
 });
 
-function wrapCodeLines(codeHtml: string): string {
-  return codeHtml.replace(
-    /(<code[^>]*>)([\s\S]*?)(<\/code>)/,
-    (_, open: string, content: string, close: string) => {
-      const lines = content.split('\n');
-      const wrapped = lines.map(line =>
-        `<span class="rh-code-block-line"><span class="rh-code-block-line-content">${line || ' '}</span></span>`,
-      ).join('\n');
-      return `${open}${wrapped}${close}`;
-    },
-  );
+type Parse5Node = DefaultTreeAdapterMap['node'];
+type Parse5Element = DefaultTreeAdapterMap['element'];
+
+const VOID_ELEMENTS = new Set([
+  'area',
+  'base',
+  'br',
+  'col',
+  'embed',
+  'hr',
+  'img',
+  'input',
+  'link',
+  'meta',
+  'source',
+  'track',
+  'wbr',
+]);
+
+function escapeText(text: string): string {
+  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+}
+
+function escapeAttribute(value: string): string {
+  return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+}
+
+function serializeOpenTag(element: Parse5Element): string {
+  const attributes = element.attrs
+      .map(({ name, value }) => ` ${name}="${escapeAttribute(value)}"`)
+      .join('');
+  return `<${element.tagName}${attributes}>`;
+}
+
+/**
+ * Splits HTML into one balanced HTML fragment per line. Elements which span
+ * multiple lines (for example, a Prism token wrapping a block comment) are
+ * cloned on each line so every fragment is valid, standalone markup.
+ * @param nodes parse5 nodes to split
+ */
+function splitNodesIntoLines(nodes: Parse5Node[]): string[] {
+  const lines = [''];
+  for (const node of nodes) {
+    if ('value' in node) {
+      const [first, ...rest] = node.value.split('\n');
+      lines[lines.length - 1] += escapeText(first);
+      for (const part of rest) {
+        lines.push(escapeText(part));
+      }
+    } else if ('tagName' in node) {
+      const open = serializeOpenTag(node);
+      if (VOID_ELEMENTS.has(node.tagName)) {
+        lines[lines.length - 1] += open;
+        continue;
+      }
+      const children = splitNodesIntoLines(node.childNodes);
+      const close = `</${node.tagName}>`;
+      lines[lines.length - 1] += open + children[0] + close;
+      for (const child of children.slice(1)) {
+        lines.push(open + child + close);
+      }
+    }
+  }
+  return lines;
+}
+
+/**
+ * Wraps each line of the code element in the rendered fence output with line
+ * wrappers, so that line numbers can be rendered with CSS counters before the
+ * custom element hydrates.
+ * @param fragmentHtml rendered fence output to wrap
+ */
+export function wrapCodeLines(fragmentHtml: string): string {
+  let wrapped = false;
+  const serialize = (nodes: Parse5Node[]): string =>
+    nodes.map(node => {
+      if ('value' in node) {
+        return escapeText(node.value);
+      } else if ('data' in node) {
+        return `<!--${node.data}-->`;
+      } else if ('tagName' in node) {
+        const open = serializeOpenTag(node);
+        if (VOID_ELEMENTS.has(node.tagName)) {
+          return open;
+        } else if (!wrapped && node.tagName === 'code') {
+          wrapped = true;
+          const lines = splitNodesIntoLines(node.childNodes).map(line =>
+            `<span class="rh-code-block-line"><span class="rh-code-block-line-content">${line || ' '}</span></span>`);
+          return `${open}${lines.join('\n')}</${node.tagName}>`;
+        } else {
+          return `${open}${serialize(node.childNodes)}</${node.tagName}>`;
+        }
+      } else {
+        return '';
+      }
+    }).join('');
+  const fragment = Parse5.parseFragment(fragmentHtml);
+  return serialize(fragment.childNodes);
 }
 
 const ALERT_TYPE_MAP: Record<string, string> = {

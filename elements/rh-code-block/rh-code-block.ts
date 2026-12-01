@@ -1,4 +1,5 @@
-import { CSSResult, LitElement, type TemplateResult, html, isServer, type PropertyValues } from 'lit';
+import type { CSSResult, PropertyValues, TemplateResult } from 'lit';
+import { LitElement, html, isServer } from 'lit';
 import { customElement } from 'lit/decorators/custom-element.js';
 import { property } from 'lit/decorators/property.js';
 import { state } from 'lit/decorators/state.js';
@@ -27,6 +28,77 @@ function dedent(str: string) {
 }
 
 const prismApplyPromises = new WeakMap();
+
+const VOID_ELEMENTS = new Set([
+  'area',
+  'base',
+  'br',
+  'col',
+  'embed',
+  'hr',
+  'img',
+  'input',
+  'link',
+  'meta',
+  'source',
+  'track',
+  'wbr',
+]);
+
+function escapeText(text: string): string {
+  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+}
+
+function escapeAttribute(value: string): string {
+  return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+}
+
+function serializeOpenTag(element: Element): string {
+  const attributes = Array.from(
+    element.attributes,
+    ({ name, value }) => ` ${name}="${escapeAttribute(value)}"`,
+  ).join('');
+  return `<${element.localName}${attributes}>`;
+}
+
+/**
+ * Splits HTML into one balanced HTML fragment per line. Elements which span
+ * multiple lines (for example, a Prism token wrapping a block comment) are
+ * cloned on each line so every fragment is valid, standalone markup.
+ * @param nodes DOM nodes to split
+ */
+function splitNodesIntoLines(nodes: Iterable<ChildNode>): string[] {
+  const lines = [''];
+  for (const node of nodes) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const [first, ...rest] = (node.textContent ?? '').split('\n');
+      lines[lines.length - 1] += escapeText(first);
+      for (const part of rest) {
+        lines.push(escapeText(part));
+      }
+    } else if (node.nodeType === Node.ELEMENT_NODE) {
+      const element = node as Element;
+      const open = serializeOpenTag(element);
+      if (VOID_ELEMENTS.has(element.localName)) {
+        lines[lines.length - 1] += open;
+        continue;
+      }
+      const children = splitNodesIntoLines(element.childNodes);
+      const close = `</${element.localName}>`;
+      lines[lines.length - 1] += open + children[0] + close;
+      for (const child of children.slice(1)) {
+        lines.push(open + child + close);
+      }
+    }
+  }
+  return lines;
+}
+
+function splitHtmlIntoLines(htmlContent: string, document: Document): string[] {
+  const template = document.createElement('template');
+  template.innerHTML = htmlContent;
+  return splitNodesIntoLines(template.content.childNodes);
+}
 
 /**
  * Fired when the user activates the copy button via click, Enter, or Space.
@@ -322,13 +394,35 @@ export class RhCodeBlock extends LitElement {
     }
   }
 
+  /**
+   * Whether the default slot contains only code content (scripts or pre
+   * elements) plus slotted companions such as labels and legends. Mixed
+   * content, like the callout pattern with interleaved badges, must stay in
+   * the light DOM so that markup is not lost when code is pulled into the
+   * shadow root.
+   */
+  #isSimpleContent() {
+    const nodes = Array.from(this.childNodes);
+    return nodes.length > 0 && nodes.every(node => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        return !node.textContent?.trim();
+      } else if (node.nodeType !== Node.ELEMENT_NODE) {
+        return false;
+      }
+      const element = node as Element;
+      return element.hasAttribute('slot')
+          || element instanceof HTMLScriptElement
+          || element instanceof HTMLPreElement;
+    });
+  }
+
   async #onSlotChange() {
     switch (this.highlighting) {
       case 'client': await this.#highlightWithPrism(); break;
       // TODO: if we ever support other tokenizers e.g. highlightjs,
       // dispatch here off of some supplemental attribute like `tokenizer="highlightjs"`
       case 'prerendered': await this.#applyPrismPrerenderedStyles(); break;
-      default: this.#wrapDefaultContent(); break;
+      default: await this.#wrapDefaultContent(); break;
     }
     await this.#computeLines();
     if (this.highlighting === 'prerendered') {
@@ -349,64 +443,88 @@ export class RhCodeBlock extends LitElement {
   }
 
   async #highlightWithPrism() {
-    if (!isServer) {
-      const { highlight, prismStyles } = await import('./prism.js');
-      const styleSheet =
-          prismStyles instanceof CSSStyleSheet ? prismStyles
-        : (prismStyles as CSSResult).styleSheet;
-      if (!this.shadowRoot!.adoptedStyleSheets.includes(styleSheet!)) {
-        this.shadowRoot!.adoptedStyleSheets = [
-          ...this.shadowRoot!.adoptedStyleSheets as CSSStyleSheet[],
-          styleSheet!,
-        ];
-      }
-      const scripts = this.querySelectorAll('script[type]:not([type="javascript"])');
-      const preprocess = this.dedent ? dedent : (x: string) => x;
-      const textContent = preprocess(Array.from(scripts, x => x.textContent).join(''));
-      this.#prismHighlightedHtml = await highlight(textContent, this.language);
-      this.#wrapLinesInSpans(this.#prismHighlightedHtml);
-      await this.updateComplete;
+    if (isServer || !this.#isSimpleContent()) {
+      return;
     }
+    const { highlight, prismStyles } = await import('./prism.js');
+    const styleSheet =
+        prismStyles instanceof CSSStyleSheet ? prismStyles
+      : (prismStyles as CSSResult).styleSheet;
+    if (!this.shadowRoot!.adoptedStyleSheets.includes(styleSheet!)) {
+      this.shadowRoot!.adoptedStyleSheets = [
+        ...this.shadowRoot!.adoptedStyleSheets as CSSStyleSheet[],
+        styleSheet!,
+      ];
+    }
+    const scripts = this.querySelectorAll('script[type]:not([type="javascript"])');
+    const preprocess = this.dedent ? dedent : (x: string) => x;
+    const textContent = preprocess(Array.from(scripts, x => x.textContent ?? '').join(''));
+    this.#prismHighlightedHtml = await highlight(textContent, this.language);
+    this.#renderHtmlLines(this.#prismHighlightedHtml);
+    await this.updateComplete;
   }
 
-  #wrapLinesInSpans(htmlContent?: string) {
+  #renderHtmlLines(htmlContent?: string) {
     if (!htmlContent) {
       this.#wrappedLines = [];
       return;
     }
-    const lines = htmlContent.split('\n');
+    const lines = splitHtmlIntoLines(htmlContent, this.ownerDocument);
     this.#wrappedLines = lines.map(line => html`
       <span class="line"><span class="line-content">${unsafeHTML(line || ' ')}</span></span>`);
     this.requestUpdate();
   }
 
-  #wrapDefaultContent() {
-    if (isServer) {
+  #renderTextLines(textContent: string) {
+    this.#wrappedLines = textContent.split('\n').map(line => html`
+      <span class="line"><span class="line-content">${line || ' '}</span></span>`);
+    this.requestUpdate();
+  }
+
+  async #wrapDefaultContent() {
+    if (isServer || !this.#isSimpleContent()) {
+      this.#wrappedLines = [];
       return;
     }
-    const scripts = this.querySelectorAll('script[type]:not([type="javascript"])');
+    // Wait for hydration to finish before changing rendered child parts:
+    // a synchronous change during the first update breaks DSD hydration.
+    await this.updateComplete;
+    const codeElements = Array.from(this.children).filter(
+      (element): element is HTMLScriptElement | HTMLPreElement =>
+        (element instanceof HTMLScriptElement && !!element.type && element.type !== 'javascript')
+        || element instanceof HTMLPreElement,
+    );
+    // A pre element with element children is authored markup, not plain code;
+    // leave it in the light DOM so it renders as-is.
+    if (codeElements.some(x => x instanceof HTMLPreElement && x.children.length > 0)) {
+      this.#wrappedLines = [];
+      return;
+    }
     const preprocess = this.dedent ? dedent : (x: string) => x;
-    const textContent = preprocess(Array.from(scripts, x => x.textContent).join(''));
+    const textContent = preprocess(codeElements.map(x => x.textContent ?? '').join(''));
     if (textContent) {
-      const div = document.createElement('div');
-      div.textContent = textContent;
-      this.#wrapLinesInSpans(div.innerHTML);
+      this.#renderTextLines(textContent);
+    } else {
+      this.#wrappedLines = [];
     }
   }
 
   #wrapPrerenderedLines() {
-    if (isServer || this.highlighting !== 'prerendered') {
+    if (isServer || this.highlighting !== 'prerendered' || !this.#isSimpleContent()) {
+      this.#wrappedLines = [];
       return;
     }
     const codes = this.querySelectorAll('code[class*="language-"]');
     if (codes.length !== 1) {
+      this.#wrappedLines = [];
       return;
     }
     const [code] = codes;
     if (code.querySelector('.rh-code-block-line')) {
+      this.#wrappedLines = [];
       return;
     }
-    this.#wrapLinesInSpans(code.innerHTML);
+    this.#renderHtmlLines(code.innerHTML);
   }
 
   async #wrapChanged() {

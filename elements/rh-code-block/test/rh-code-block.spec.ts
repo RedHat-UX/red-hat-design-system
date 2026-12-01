@@ -68,6 +68,54 @@ line three</script>
       });
     });
 
+    describe('default mode with a pre element', function() {
+      let element: RhCodeBlock;
+      beforeEach(async function() {
+        element = await createFixture<RhCodeBlock>(html`
+          <rh-code-block>
+            <pre>line one
+line two</pre>
+          </rh-code-block>
+        `);
+        await allUpdates(element);
+      });
+
+      it('should render line spans in shadow DOM', function() {
+        const lines = element.shadowRoot!.querySelectorAll('#code-with-line-numbers .line');
+        expect(lines.length).to.equal(2);
+      });
+
+      it('should hide the default slot', function() {
+        const slot = element.shadowRoot!.querySelector<HTMLSlotElement>('#content');
+        expect(slot!.hidden).to.be.true;
+      });
+    });
+
+    describe('default mode callout (mixed content)', function() {
+      let element: RhCodeBlock;
+      beforeEach(async function() {
+        element = await createFixture<RhCodeBlock>(html`
+          <rh-code-block>
+            <script type="text/html">first block</script>
+            <rh-badge>1</rh-badge>
+            <script type="text/html">second block</script>
+          </rh-code-block>
+        `);
+        await allUpdates(element);
+      });
+
+      it('should keep slot visible so badges are not lost', function() {
+        const slot = element.shadowRoot!.querySelector<HTMLSlotElement>('#content');
+        expect(slot!.hidden).to.be.false;
+      });
+
+      it('should keep the badge in the default slot', function() {
+        const slot = element.shadowRoot!.querySelector<HTMLSlotElement>('#content');
+        const assigned = slot!.assignedElements().map(x => x.localName);
+        expect(assigned).to.include('rh-badge');
+      });
+    });
+
     describe('client-side highlighting', function() {
       let element: RhCodeBlock;
       beforeEach(async function() {
@@ -87,6 +135,36 @@ line three</script>
       it('should render line spans with highlighted content', function() {
         const lines = element.shadowRoot!.querySelectorAll('#code-with-line-numbers .line');
         expect(lines.length).to.be.greaterThan(0);
+      });
+    });
+
+    describe('client-side highlighting across multiple lines', function() {
+      let element: RhCodeBlock;
+      let lines: Element[];
+      beforeEach(async function() {
+        element = await createFixture<RhCodeBlock>(html`
+          <rh-code-block highlighting="client" language="css">
+            <script type="text/css">/* multi
+line comment */
+body { color: red; }</script>
+          </rh-code-block>
+        `);
+        await allUpdates(element);
+        await aTimeout(500);
+        await allUpdates(element);
+        lines = [...element.shadowRoot!.querySelectorAll('#code-with-line-numbers .line')];
+      });
+
+      it('should split the token into one line per source line', function() {
+        expect(lines.length).to.equal(3);
+      });
+
+      it('should keep multi-line tokens balanced on each line', function() {
+        for (const line of lines.slice(0, 2)) {
+          const content = line.querySelector('.line-content')!;
+          expect(content.querySelectorAll('span.token.comment').length)
+              .to.equal(1);
+        }
       });
     });
 

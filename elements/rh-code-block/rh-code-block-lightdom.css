@@ -7,7 +7,7 @@ rh-code-block {
     counter-reset: line-number;
     display: grid;
     grid-template-columns: min-content 1fr;
-    column-gap: var(--rh-space-lg, 16px);
+    column-gap: var(--_line-number-code-gap, var(--rh-space-lg, 16px));
     align-items: start;
     font-family: var(--rh-font-family-code, RedHatMono, 'Red Hat Mono', 'Courier New', Courier, monospace);
     line-height: var(--rh-line-height-code, 1.5);
@@ -20,27 +20,42 @@ rh-code-block {
     grid-column: 1 / -1;
   }
 
-  & code[class*='language-'] .rh-code-block-line::before {
+  & code[class*='language-'] .rh-code-block-line:before {
     content: counter(line-number);
     text-align: end;
-    padding-inline-end: var(--rh-space-md, 8px);
-    color: var(--rh-color-text-secondary);
+    padding-inline-end: var(--_line-number-code-gap, var(--rh-space-lg, 16px));
+    color:
+      var(
+          --rh-color-text-secondary,
+          light-dark(
+            var(--rh-color-text-secondary-on-light, #4d4d4d),
+            var(--rh-color-text-secondary-on-dark, #c7c7c7)
+          )
+        );
     font-weight: var(--rh-font-weight-code-regular, 400);
-    border-inline-end: var(--rh-border-width-sm, 1px) solid var(--rh-color-border-subtle);
+    border-inline-end:
+      var(--rh-border-width-sm, 1px) solid
+      var(
+          --rh-color-border-subtle,
+          light-dark(
+            var(--rh-color-border-subtle-on-light, #c7c7c7),
+            var(--rh-color-border-subtle-on-dark, #707070)
+          )
+        );
     user-select: none;
     pointer-events: none;
   }
 
   & code[class*='language-'] .rh-code-block-line-content {
-    white-space: pre;
-    word-wrap: initial;
+    white-space: var(--_code-white-space, pre);
+    word-wrap: var(--_code-word-wrap, initial);
   }
 
   &[line-numbers='hidden'] code[class*='language-'] {
     grid-template-columns: 1fr;
   }
 
-  &[line-numbers='hidden'] code[class*='language-'] .rh-code-block-line::before {
+  &[line-numbers='hidden'] code[class*='language-'] .rh-code-block-line:before {
     display: none;
   }
 }

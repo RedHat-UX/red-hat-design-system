@@ -344,7 +344,6 @@
         var(--_code-background-color) 0%,
         transparent 100%
       );
-
 }
 
 #code-with-line-numbers,
@@ -429,7 +428,7 @@
     grid-template-columns: subgrid;
     grid-column: 1 / -1;
 
-    &::before {
+    &:before {
       content: counter(line-number);
       text-align: end;
       padding-inline-end: var(--_line-number-code-gap);
@@ -596,7 +595,7 @@
 :host([line-numbers='hidden']) #code-with-line-numbers {
   grid-template-columns: 1fr;
 
-  & .line::before {
+  & .line:before {
     display: none;
   }
 }
