@@ -5,6 +5,7 @@ extends:
 plugins:
   - ./node_modules/@rhds/tokens/plugins/stylelint.js
   - '@stylistic/stylelint-plugin'
+  - ./.stylelint/require-token-fallback.js
 
 ignoreFiles:
   - node_modules/**/*
@@ -84,10 +85,11 @@ rules:
 
   rhds/no-unknown-token-name:
     - true
-    - allowed:
-      - --rh-icon-size
-      - --rh-navigation-active-item-color
-      - --rh-jump-link-max-width
+    - cem: ./custom-elements.json
+
+  rhds/require-token-fallback: true
+
+  rhds/token-values: true
 
 overrides:
   - files:

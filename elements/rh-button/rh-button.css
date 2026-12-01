@@ -13,7 +13,8 @@
 }
 
 rh-icon {
-  color: currentcolor;
+  /** Set on the rh-button host to give the icon a distinct color from the button text. */
+  color: var(--rh-button-icon-color, currentcolor);
 }
 
 /* Base button styles: rounded corners, variant-driven colors */
@@ -44,15 +45,6 @@ button {
   /** Button horizontal spacing */
   padding-inline: var(--rh-space-lg, 16px);
 
-  /** Button focus ring offset */
-  outline-offset: var(--rh-length-4xs, 1px);
-
-  &:active {
-    --_color: var(--_active-color);
-    --_background-color: var(--_active-background-color);
-    --_border-width: var(--_active-border-width);
-  }
-
   &:after {
     position: absolute;
     inset: 0;
@@ -63,26 +55,6 @@ button {
 
     /** Button corner rounding */
     border-radius: var(--rh-border-radius-default, 3px);
-  }
-
-  &:focus {
-    --_color: var(--_focus-color);
-    --_background-color: var(--_focus-background-color);
-    --_border-width: var(--_focus-border-width);
-
-    outline:
-      /** Focus outline width */
-      var(--rh-border-width-md, 2px)
-      solid
-      /** Focus outline color */
-      var(--rh-color-interactive-primary-default);
-
-    &:after {
-      border-width:
-        var(--_border-width,
-          /** Focus pseudo-element border width fallback */
-          var(--rh-border-width-md, 2px));
-    }
   }
 
   &.hasIcon {
@@ -105,9 +77,9 @@ button {
   &.primary {
     --_color:
       light-dark(
-          /** Primary text color in light mode */
+          /** Primary text color for light scheme */
           var(--rh-color-text-primary-on-dark, #ffffff),
-          /** Primary text color in dark mode */
+          /** Primary text color for dark scheme */
           var(--rh-color-text-primary-on-light, #151515)
         );
 
@@ -117,29 +89,37 @@ button {
 
     /** Primary border width */
     --_border-width: var(--rh-border-width-sm, 1px);
-
-    /** Primary active text color */
-    --_active-color: var(--rh-color-text-primary-on-dark, #ffffff);
+    --_active-color:
+      light-dark(
+          /** Primary active text color for light scheme */
+          var(--rh-color-text-primary-on-dark, #ffffff),
+          /** Primary active text color for dark scheme */
+          var(--rh-color-text-primary-on-light, #151515)
+        );
 
     /** Primary active background color */
-    --_active-background-color: var(--rh-color-interactive-primary-hover-on-light, #003366);
+    --_active-background-color: var(--rh-color-interactive-primary-active);
 
     /** Primary active border width */
     --_active-border-width: var(--rh-border-width-sm, 1px);
-
-    /** Primary focus text color */
-    --_focus-color: var(--rh-color-text-primary-on-dark, #ffffff);
+    --_focus-color:
+      light-dark(
+          /** Primary focus text color for light scheme */
+          var(--rh-color-text-primary-on-dark, #ffffff),
+          /** Primary focus text color for dark scheme */
+          var(--rh-color-text-primary-on-light, #151515)
+        );
 
     /** Primary focus background color */
-    --_focus-background-color: var(--rh-color-interactive-primary-hover-on-light, #003366);
+    --_focus-background-color: var(--rh-color-interactive-primary-focus);
 
     /** Primary focus border width */
     --_focus-border-width: var(--rh-border-width-md, 2px);
     --_hover-color:
       light-dark(
-          /** Primary hover text color in light mode */
+          /** Primary hover text color for light scheme */
           var(--rh-color-text-primary-on-dark, #ffffff),
-          /** Primary hover text color in dark mode */
+          /** Primary hover text color for dark scheme */
           var(--rh-color-text-primary-on-light, #151515)
         );
 
@@ -154,9 +134,9 @@ button {
   &.danger {
     --_color:
       light-dark(
-          /** Danger text color in light mode */
+          /** Danger text color for light scheme */
           var(--rh-color-text-primary-on-dark, #ffffff),
-          /** Danger text color in dark mode */
+          /** Danger text color for dark scheme */
           var(--rh-color-text-primary-on-light, #151515)
         );
 
@@ -168,18 +148,18 @@ button {
     --_border-width: var(--rh-border-width-sm, 1px);
     --_active-color:
       light-dark(
-          /** Danger active text color in light mode */
+          /** Danger active text color for light scheme */
           var(--rh-color-text-primary-on-dark, #ffffff),
-          /** Danger active text color in dark mode */
+          /** Danger active text color for dark scheme */
           var(--rh-color-text-primary-on-light, #151515)
         );
     --_active-background-color: light-dark(#a30000, #ff7468); /* WARNING: non-token value */
     --_active-border-color: transparent;
     --_focus-color:
       light-dark(
-          /** Danger focus text color in light mode */
+          /** Danger focus text color for light scheme */
           var(--rh-color-text-primary-on-dark, #ffffff),
-          /** Danger focus text color in dark mode */
+          /** Danger focus text color for dark scheme */
           var(--rh-color-text-primary-on-light, #151515)
         );
     --_focus-background-color: light-dark(#a30000, #ff7468);  /* WARNING: non-token value */
@@ -189,9 +169,9 @@ button {
     --_focus-border-width: var(--rh-border-width-md, 2px);
     --_hover-color:
       light-dark(
-          /** Danger hover text color in light mode */
+          /** Danger hover text color for light scheme */
           var(--rh-color-text-primary-on-dark, #ffffff),
-          /** Danger hover text color in dark mode */
+          /** Danger hover text color for dark scheme */
           var(--rh-color-text-primary-on-light, #151515)
         );
     --_hover-background-color: light-dark(#a30000, #ff7468); /* WARNING: non-token value */
@@ -252,9 +232,9 @@ button {
       --_active-border-color: transparent;
       --_focus-color:
         light-dark(
-            /** Secondary danger focus text color in light mode */
+            /** Secondary danger focus text color for light scheme */
             var(--rh-color-red-60, #a60000),
-            /** Secondary danger focus text color in dark mode */
+            /** Secondary danger focus text color for dark scheme */
             var(--rh-color-red-30, #f9a8a8)
           );
       --_focus-background-color: transparent;
@@ -315,17 +295,17 @@ button {
     --_border-color: transparent;
     --_active-color:
       light-dark(
-          /** Link active text color in light mode */
+          /** Link active text color for light scheme */
           var(--rh-color-blue-70, #003366),
-          /** Link active text color in dark mode */
+          /** Link active text color for dark scheme */
           var(--rh-color-interactive-primary-hover-on-dark, #b9dafc)
         );
     --_active-background-color: transparent;
     --_focus-color:
       light-dark(
-          /** Link focus text color in light mode */
+          /** Link focus text color for light scheme */
           var(--rh-color-blue-70, #003366),
-          /** Link focus text color in dark mode */
+          /** Link focus text color for dark scheme */
           var(--rh-color-interactive-primary-hover-on-dark, #b9dafc)
         );
     --_focus-background-color: transparent;
@@ -334,9 +314,9 @@ button {
     --_focus-outline-color: var(--rh-color-interactive-primary-default);
     --_hover-color:
       light-dark(
-          /** Link hover text color in light mode */
+          /** Link hover text color for light scheme */
           var(--rh-color-blue-70, #003366),
-          /** Link hover text color in dark mode */
+          /** Link hover text color for dark scheme */
           var(--rh-color-interactive-primary-hover-on-dark, #b9dafc)
         );
     --_hover-background-color: transparent;
@@ -352,21 +332,30 @@ button {
 
     /** Close active icon color */
     --_active-color: var(--rh-color-interactive-secondary-active);
-    --_active-background-color: transparent;
+
+    /** @csspart close - Close button active background color */
+    --_active-background-color: var(--rh-button-close-active-background, transparent);
 
     /** Close focus icon color */
     --_focus-color: var(--rh-color-interactive-secondary-focus);
-    --_focus-background-color: transparent;
+
+    /** @csspart close - Close button focus background color */
+    --_focus-background-color: var(--rh-button-close-focus-background, transparent);
 
     /** Close focus outline color */
     --_focus-outline-color: var(--rh-color-interactive-primary-default);
 
     /** Close hover icon color */
     --_hover-color: var(--rh-color-interactive-secondary-hover);
-    --_hover-background-color: transparent;
 
-    /** Button width */
-    width: var(--rh-length-lg, 16px);
+    /** @csspart close - Close button hover background color */
+    --_hover-background-color: var(--rh-button-close-hover-background, transparent);
+
+    /** Close button width */
+    width: var(--rh-button-close-width, var(--rh-length-lg, 16px));
+
+    /** Close button radius */
+    border-radius: var(--rh-button-close-radius, var(--rh-border-radius-default, 3px));
     aspect-ratio: 1;
 
     rh-icon {
@@ -377,26 +366,26 @@ button {
   /* Play variant: circular semi-transparent overlay for media playback */
   &.play {
     /** Play icon color */
-    --_color: var(--rh-color-icon-secondary-on-dark);
+    --_color: var(--rh-color-icon-secondary-on-dark, #ffffff);
     --_background-color:
       light-dark(
-          /** Play overlay background in light mode */
+          /** Play overlay background for light scheme */
           rgba(from var(--rh-color-gray-90, #1f1f1f) r g b / var(--rh-opacity-50, 50%)),
-          /** Play overlay background in dark mode */
+          /** Play overlay background for dark scheme */
           rgba(from white r g b / var(--rh-opacity-50, 50%))
         );
     --_active-background-color:
       light-dark(
-          /** Play active overlay background in light mode */
+          /** Play active overlay background for light scheme */
           rgba(from var(--rh-color-gray-90, #1f1f1f) r g b / var(--rh-opacity-80, 80%)),
-          /** Play active overlay background in dark mode */
+          /** Play active overlay background for dark scheme */
           rgba(from white r g b / var(--rh-opacity-80, 80%))
         );
     --_focus-background-color:
       light-dark(
-          /** Play focus overlay background in light mode */
+          /** Play focus overlay background for light scheme */
           rgba(from var(--rh-color-gray-90, #1f1f1f) r g b / var(--rh-opacity-80, 80%)),
-          /** Play focus overlay background in dark mode */
+          /** Play focus overlay background for dark scheme */
           rgba(from white r g b / var(--rh-opacity-80, 80%))
         );
 
@@ -404,9 +393,9 @@ button {
     --_focus-outline-color: var(--rh-color-interactive-primary-default);
     --_hover-background-color:
       light-dark(
-          /** Play hover overlay background in light mode */
+          /** Play hover overlay background for light scheme */
           rgba(from var(--rh-color-gray-90, #1f1f1f) r g b / var(--rh-opacity-80, 80%)),
-          /** Play hover overlay background in dark mode */
+          /** Play hover overlay background for dark scheme */
           rgba(from white r g b / var(--rh-opacity-80, 80%))
         );
 
@@ -423,9 +412,9 @@ button {
       translate: 10%; /* perceptually center play icon only */
       color:
         light-dark(
-            /** Play icon color in light mode */
+            /** Play icon color for light scheme */
             var(--rh-color-icon-secondary-on-dark, #ffffff),
-            /** Play icon color in dark mode */
+            /** Play icon color for dark scheme */
             var(--rh-color-icon-secondary-on-light, #151515)
           );
     }
@@ -459,6 +448,50 @@ button {
     --_color: var(--_hover-color);
     --_background-color: var(--_hover-background-color);
     --_border-width: var(--_hover-border-width);
+  }
+
+  &:focus-visible {
+    --_color: var(--_focus-color);
+    --_background-color: var(--_focus-background-color);
+    --_border-width: var(--_focus-border-width);
+
+    &:after {
+      border-width:
+        var(--_border-width,
+          /** Focus pseudo-element border width fallback */
+          var(--rh-border-width-md, 2px));
+    }
+  }
+
+  &:is(:focus-visible, :active) {
+    outline:
+      /** Focus outline width */
+      var(--rh-border-width-lg, 3px)
+      solid
+      /** Focus outline color; theme-adaptive */
+      var(--rh-color-border-focus);
+
+    /** Focus outline offset */
+    outline-offset: var(--rh-border-width-lg, 3px);
+    transition: none;
+  }
+
+  &:active {
+    --_color: var(--_active-color);
+    --_background-color: var(--_active-background-color);
+    --_border-width: var(--_active-border-width);
+  }
+
+  /*
+   * A focused disabled secondary or tertiary button keeps its 1px border.
+   * The focus ring is the only added indicator.
+   */
+  &[aria-disabled='true']:is(.secondary, .tertiary):is(:focus-visible, :active) {
+    --_border-width: var(--rh-border-width-sm, 1px);
+  }
+
+  &:focus:not(:focus-visible, :active) {
+    outline: none;
   }
 
   & > span {
@@ -499,16 +532,16 @@ button[disabled] {
   /* Remove these two re-declarations when the `status-disabled` variables are defined in tokens */
   --rh-color-text-status-disabled:
     light-dark(
-        /** Disabled text color in light mode */
+        /** Disabled text color for light scheme */
         var(--rh-color-gray-50, #707070),
-        /** Disabled text color in dark mode */
+        /** Disabled text color for dark scheme */
         var(--rh-color-gray-60, #4d4d4d)
       );
   --rh-color-status-disabled:
     light-dark(
-        /** Disabled background color in light mode */
+        /** Disabled background color for light scheme */
         var(--rh-color-gray-30, #c7c7c7),
-        /** Disabled background color in dark mode */
+        /** Disabled background color for dark scheme */
         var(--rh-color-gray-40, #a3a3a3)
       );
 

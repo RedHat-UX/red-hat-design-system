@@ -95,10 +95,10 @@
 
           color:
             light-dark(
-                /** Toggle caret color in light mode */
+                /** Toggle caret color for light scheme */
                 var(--rh-color-gray-40, #a3a3a3),
-                /** Toggle caret color in dark mode */
-                var(--rh-color-icon-subtle)
+                /** Toggle caret color for dark scheme */
+                var(--rh-color-icon-subtle, #707070)
               );
           transition: rotate 0.2s;
         }
@@ -142,12 +142,12 @@
       @container (min-width: 1200px) {
         border-block-end: 4px solid transparent; /* Non standard border width */
 
-        &:hover {
+        &:is(:hover, :focus-visible, :focus-within) {
           /** Hamburger item hover indicator color at containers >= xl */
           border-block-end-color: var(--rh-color-border-subtle);
         }
 
-        &:is(:active, :focus-within, :has(details[open])) {
+        &:is(:active, :has(details[open])) {
           /** Hamburger item active indicator color at containers >= xl */
           border-block-end-color: var(--rh-color-accent-brand);
         }
@@ -240,10 +240,10 @@
               background-color:
                 light-dark(
                     /** Open hamburger dropdown content background
-                    in light mode at containers >= xl */
+                    for light scheme at containers >= xl */
                     var(--rh-color-surface-lightest, #ffffff),
                     /** Open hamburger dropdown content background
-                    in dark mode at containers >= xl */
+                    for dark scheme at containers >= xl */
                     var(--rh-color-surface-darkest, #151515)
                   );
               box-shadow: 0 2px 4px 0 var(--_box-shadow-color);
@@ -289,14 +289,14 @@
             border-block-end: 4px solid transparent;
           }
 
-          &:is(:hover, :focus-visible) {
+          &:is(:hover, :focus-visible, :focus-within) {
             &:after {
               /** Secondary area slotted item hover indicator color */
               border-block-end-color: var(--rh-color-border-subtle);
             }
           }
 
-          &:is(:active, :focus-within) {
+          &:is(:active) {
             &:after {
               /** Secondary area slotted item active indicator color */
               border-block-end-color: var(--rh-color-accent-brand);
@@ -328,9 +328,9 @@
           z-index: -1;
           background-color:
             light-dark(
-                /** Standalone dropdown content background in light mode */
+                /** Standalone dropdown content background for light scheme */
                 var(--rh-color-surface-lightest, #ffffff),
-                /** Standalone dropdown content background in dark mode */
+                /** Standalone dropdown content background for dark scheme */
                 var(--rh-color-surface-darkest, #151515)
               );
           box-shadow: 0 2px 4px 0 var(--_box-shadow-color);
@@ -380,9 +380,9 @@
       text-decoration-color:
         var(--_navigation-link-text-decoration-color,
           light-dark(
-            /** Link variant hover decoration color in light mode */
+            /** Link variant hover decoration color for light scheme */
             var(--rh-color-gray-50, #707070),
-            /** Link variant hover decoration color in dark mode */
+            /** Link variant hover decoration color for dark scheme */
             var(--rh-color-gray-40, #a3a3a3))) !important;
       text-decoration-line: var(--_navigation-link-text-decoration-line, underline) !important;
       text-decoration-style: var(--_navigation-link-text-decoration-style, dashed) !important;
@@ -471,14 +471,12 @@
 
 :host([slot='links']) {
   & #container {
-    &.compact {
-      min-inline-size: 188px;
+    min-inline-size: 188px;
 
-      /** Compact links slot inline end padding */
-      padding-inline-end: var(--rh-space-xl, 24px);
-    }
+    /** Links slot inline end padding */
+    padding-inline-end: var(--rh-space-xl, 24px);
 
-    @container navigation-primary (min-width: 1200px) {
+    @container navigation-primary (min-width: 1440px) {
       min-inline-size: unset;
       padding-inline-end: 0;
     }

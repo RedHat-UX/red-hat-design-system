@@ -7,6 +7,8 @@ import { query } from 'lit/decorators/query.js';
 
 import { RhChip, ChipChangeEvent } from './rh-chip.js';
 
+import { themable } from '@rhds/elements/lib/themable.js';
+
 import styles from './rh-chip-group.css' with { type: 'css' };
 
 /**
@@ -22,6 +24,7 @@ import styles from './rh-chip-group.css' with { type: 'css' };
  *          accessible label, styled with `--rh-font-size-body-text-md`.
  */
 @customElement('rh-chip-group')
+@themable
 export class RhChipGroup extends LitElement {
   static readonly styles = [styles];
 
@@ -70,7 +73,7 @@ export class RhChipGroup extends LitElement {
             Each chip must have a unique text label for screen readers.
         -->
         <slot></slot>
-        <button class="btn-link" type="button" @click="${this.#uncheckAllChips}">
+        <button class="btn-link" part="btn-link" type="button" @click="${this.#uncheckAllChips}">
           <!--
             summary: Clear all button label
             description: |

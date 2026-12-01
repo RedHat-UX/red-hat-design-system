@@ -120,8 +120,8 @@ const isStatusPageResponse = (data: unknown): data is SummaryResponse => {
 
 /**
  * Provides live operational status for a website or domain using a status
- * icon and link. Authors SHOULD place this element in the footer. Screen
- * reader users receive updates via `aria-live="polite"`. Users MAY
+ * icon and link. Authors should place this element in the footer. Screen
+ * reader users receive updates via `aria-live="polite"`. Users may
  * activate the link with Enter or Tab to focus it.
  *
  * @summary Communicates operational status of a website or domain
@@ -160,12 +160,12 @@ export class RhSiteStatus extends LitElement {
         return { icon: 'check-circle-fill', status: 'success' };
       case 'degraded_performance':
       case 'partial_outage':
-      case 'major_outage':
-      case 'major':
       case 'minor':
         return { icon: 'warning-fill', status: 'warning' };
+      case 'major_outage':
+      case 'major':
       default:
-        return { icon: 'error-fill', status: 'danger' };
+        return { icon: 'ban-fill', status: 'danger' };
     }
   }
 

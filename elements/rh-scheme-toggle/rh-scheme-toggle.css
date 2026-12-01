@@ -3,13 +3,28 @@
 }
 
 fieldset {
-  align-items: center;
+  /**
+   * Fieldset flex layout direction.
+   * Set to `column` to position the legend "stacked" above the button group.
+   * @cssprop --rh-scheme-toggle-flex-flow
+   */
+  flex-flow: var(--rh-scheme-toggle-flex-flow, row nowrap);
+
+  /**
+   * Cross-axis alignment of legend and button group.
+   * In row layout, this vertically centers the legend with the buttons.
+   * In column layout, controls horizontal alignment.
+   * @cssprop --rh-scheme-toggle-align-items
+   */
+  align-items: var(--rh-scheme-toggle-align-items, center);
+
+  /**
+   * Gap between the legend and the button group.
+   * @cssprop --rh-scheme-toggle-gap
+   */
+  gap: var(--rh-scheme-toggle-gap, var(--rh-space-lg, 16px));
   border: 0;
   display: flex;
-  flex-flow: row nowrap;
-
-  /** Fieldset legend-to-group gap */
-  gap: var(--rh-space-lg, 16px);
   margin: 0;
   padding: 0;
 
@@ -67,55 +82,49 @@ label {
 
   &:focus-within,
   &:hover {
-    /** Toggle button hover/focus background */
-    background-color: var(--rh-color-interactive-secondary-focus);
-    color:
+    background-color:
       light-dark(
-          /** Toggle button icon color in light mode */
-          var(--rh-color-text-primary-on-dark, #ffffff),
-          /** Toggle button icon color in dark mode */
-          var(--rh-color-text-primary-on-light, #151515)
+          /** Toggle button hover/focus background for light scheme */
+          var(--rh-color-surface-light, #e0e0e0),
+          /** Toggle button hover/focus background for dark scheme */
+          var(--rh-color-surface-dark, #383838)
         );
   }
 
   &:has(input:checked) {
     /** Selected toggle button background */
-    background-color: var(--rh-color-interactive-primary-active);
+    background-color: var(--rh-color-interactive-primary-default);
 
     /** Selected toggle button border color */
     border-color: var(--rh-color-border-interactive);
     color:
       light-dark(
-          /** Selected toggle button icon color in light mode */
+          /** Selected toggle button icon color for light scheme */
           var(--rh-color-text-primary-on-dark, #ffffff),
-          /** Selected toggle button icon color in dark mode */
+          /** Selected toggle button icon color for dark scheme */
           var(--rh-color-text-primary-on-light, #151515)
         );
     z-index: 1;
-
-    &:focus-within,
-    &:hover {
-      /** Selected toggle button hover/focus background */
-      background-color: var(--rh-color-interactive-primary-focus);
-    }
   }
 }
 
 input {
   appearance: none;
+  border-radius: inherit;
   inset: 0;
   margin: 0;
-  outline-offset: 2px;
+  outline-offset: 4px;
   padding: 0;
   position: absolute;
 
   &:focus-visible {
     outline:
       /** Focus outline width */
-      var(--rh-border-width-sm, 1px)
+      var(--rh-border-width-lg, 3px)
       solid
       /** Focus outline color */
-      var(--rh-color-interactive-primary-focus);
+      var(--rh-color-border-interactive);
+    transition: none;
   }
 }
 

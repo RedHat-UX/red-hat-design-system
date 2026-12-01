@@ -42,54 +42,54 @@ label {
     font-size: var(--rh-font-size-body-text-xs, 0.75rem) !important;
   }
 
-  &:hover,
-  &:focus-within {
+  &:hover {
     cursor: pointer;
 
-    /** Chip hover/focus outline width */
+    /** Chip hover outline width */
     outline-width: var(--rh-border-width-md, 2px);
   }
 
-  &:focus-within:after {
+  &:is(:active, :has(input:is(:focus-visible, :active))):after {
     content: '';
 
-    /** Focus ring border radius */
-    border-radius: var(--rh-border-radius-default, 3px);
-    inset:
-      /** Focus ring block inset */
-      var(--rh-length-3xs, 2px)
-      /** Focus ring inline inset */
-      var(--rh-length-md, 8px);
+    /** Focus ring pill radius */
+    border-radius: var(--rh-border-radius-pill, 64px);
+    inset: 0;
     outline:
       /** Focus ring outline width */
-      var(--rh-border-width-md, 2px)
+      var(--rh-border-width-lg, 3px)
       solid
       /** Focus ring outline color */
-      var(--rh-color-border-interactive);
+      var(--rh-color-border-focus);
+
+    /** Focus ring outline offset */
+    outline-offset: var(--rh-border-width-lg, 3px);
+    pointer-events: none;
     position: absolute;
+    transition: none;
   }
 
   &:has(input[aria-disabled='true']),
   &:has(input[aria-disabled='true']:checked) {
     background-color:
       light-dark(
-          /** Disabled chip background in light mode */
+          /** Disabled chip background for light scheme */
           var(--rh-color-gray-30, #c7c7c7),
-          /** Disabled chip background in dark mode */
+          /** Disabled chip background for dark scheme */
           var(--rh-color-surface-dark, #383838)
         );
     color:
       light-dark(
-          /** Disabled chip text color in light mode */
+          /** Disabled chip text color for light scheme */
           var(--rh-color-text-secondary),
-          /** Disabled chip text color in dark mode */
+          /** Disabled chip text color for dark scheme */
           var(--rh-color-gray-40, #a3a3a3)
         );
     outline-color:
       light-dark(
-          /** Disabled chip outline in light mode */
+          /** Disabled chip outline for light scheme */
           var(--rh-color-gray-30, #c7c7c7),
-          /** Disabled chip outline in dark mode */
+          /** Disabled chip outline for dark scheme */
           var(--rh-color-surface-dark, #383838)
         );
     pointer-events: none;
@@ -98,32 +98,32 @@ label {
   &:has(input:checked) {
     background-color:
       light-dark(
-          /** Checked chip background in light mode */
+          /** Checked chip background for light scheme */
           var(--rh-color-blue-10, #e0f0ff),
-          /** Checked chip background in dark mode */
+          /** Checked chip background for dark scheme */
           var(--rh-color-blue-70, #003366)
         );
     color:
       light-dark(
-          /** Checked chip text color in light mode */
+          /** Checked chip text color for light scheme */
           var(--rh-color-blue-70, #003366),
-          /** Checked chip text color in dark mode */
+          /** Checked chip text color for dark scheme */
           var(--rh-color-blue-10, #e0f0ff)
         );
     outline-color:
       light-dark(
-          /** Checked chip outline in light mode */
+          /** Checked chip outline for light scheme */
           var(--rh-color-blue-30, #92c5f9),
-          /** Checked chip outline in dark mode */
+          /** Checked chip outline for dark scheme */
           var(--rh-color-blue-50, #0066cc)
         );
 
     &:hover {
       outline-color:
         light-dark(
-            /** Checked chip hover outline in light mode */
+            /** Checked chip hover outline for light scheme */
             var(--rh-color-blue-30, #92c5f9),
-            /** Checked chip hover outline in dark mode */
+            /** Checked chip hover outline for dark scheme */
             var(--rh-color-blue-50, #0066cc)
           );
     }
@@ -131,12 +131,12 @@ label {
 }
 
 #close-icon {
-  block-size: 0;
+  block-size: auto;
   inline-size: 0;
   opacity: 0;
   transition-behavior: allow-discrete;
   transition-duration: 0.2s;
-  transition-property: inline-size, block-size, opacity, margin-inline-start;
+  transition-property: inline-size, opacity, margin-inline-start;
   transition-timing-function: ease-in-out;
 }
 

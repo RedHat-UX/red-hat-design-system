@@ -1,7 +1,7 @@
 // @ts-check
 import { pfeDevServerConfig } from '@patternfly/pfe-tools/dev-server/config.js';
 import { deslugify } from '@patternfly/pfe-tools/config.js';
-import { glob, readFile } from 'node:fs/promises';
+import { access, glob, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { makeDemoEnv } from './scripts/environment.js';
 import { parse, serialize } from 'parse5';
@@ -10,12 +10,42 @@ import {
   getAttribute,
   getTextContent,
   isElementNode,
+  isTextNode,
   query,
   removeAttribute,
   setAttribute,
   setTextContent,
   spliceChildren,
 } from '@parse5/tools';
+
+/**
+ * Light DOM files usually live at `elements/{tag}/{tag}-lightdom.css`.
+ * A second sheet in that same directory, such as
+ * `rh-footer-universal-lightdom.css`, still belongs to `rh-footer`.
+ * Request paths treat the whole filename stem as the tag, so walk shorter
+ * directory names until the file is found.
+ * @param {string} elementName
+ * @param {string} suffix
+ */
+export async function resolveLightdomPath(elementName, suffix) {
+  const filename = `${elementName}-${suffix}.css`;
+  // `rh-footer-universal` → ['rh', 'footer', 'universal']
+  // The light DOM suffix is already separate, so the full name is the first directory to try.
+  const segments = elementName.split('-');
+
+  while (segments.length >= 2) {
+    const dir = segments.join('-');
+    const candidate = join(process.cwd(), 'elements', dir, filename);
+    try {
+      await access(candidate);
+      return candidate;
+    } catch {
+      // Try the next shorter element directory.
+      segments.pop();
+    }
+  }
+  return join(process.cwd(), 'elements', elementName, filename);
+}
 
 /**
  * Find all modules in a glob pattern, relative to the repo root, and resolve them as package paths
@@ -124,6 +154,38 @@ function transformDevServerHTML(document) {
 }
 
 
+const FRONTMATTER_RE = /^\s*---\n[\s\S]*?\n---\n?/;
+
+/**
+ * Strip YAML frontmatter from demo HTML served by pfe-tools' template middleware.
+ * pfe-tools reads demo files raw, so frontmatter appears as visible text.
+ *
+ * NB: can be removed once we migrate to cem serve
+ */
+export function stripFrontmatterPlugin() {
+  return {
+    name: 'strip-frontmatter',
+    transform(context) {
+      if (!context.response.is('html') || typeof context.body !== 'string') {
+        return;
+      }
+      const document = parse(context.body);
+      const demoDiv = query(document, node =>
+        isElementNode(node)
+          && node.tagName === 'div'
+          && getAttribute(node, 'data-demo') != null);
+      if (!demoDiv || !isElementNode(demoDiv)) {
+        return;
+      }
+      const firstText = demoDiv.childNodes.find(n => isTextNode(n));
+      if (firstText && isTextNode(firstText) && FRONTMATTER_RE.test(firstText.value)) {
+        firstText.value = firstText.value.replace(FRONTMATTER_RE, '');
+        return { body: serialize(document) };
+      }
+    },
+  };
+}
+
 /**
  * Web dev server plugin to strip CSS import attributes from element source files
  * This runs BEFORE esbuild transforms the TypeScript
@@ -192,12 +254,12 @@ export default pfeDevServerConfig({
       }
     },
     /**
-     * redirect requests for /assets/ css to /docs/assets/
+     * redirect requests for /styles/ and /theming/ to /docs/
      * @param ctx koa context
      * @param next next koa middleware
      */
     function(ctx, next) {
-      if (ctx.path.startsWith('/styles/')) {
+      if (ctx.path.startsWith('/styles/') || ctx.path.startsWith('/theming/')) {
         ctx.redirect(`/docs${ctx.path}`);
       } else {
         return next();
@@ -222,7 +284,7 @@ export default pfeDevServerConfig({
       }
 
       const [, elementName, suffix] = match;
-      const filePath = join(process.cwd(), 'elements', elementName, `${elementName}-${suffix}.css`);
+      const filePath = await resolveLightdomPath(elementName, suffix);
 
       try {
         ctx.type = 'text/css';
@@ -280,6 +342,7 @@ export default pfeDevServerConfig({
     },
   ],
   plugins: [
+    stripFrontmatterPlugin(),
     stripCssImportAttributesPlugin(),
     {
       name: 'watch-demos',

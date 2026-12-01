@@ -2,87 +2,27 @@
   display: block;
 }
 
-:host([color-palette]) {
-  /** Theme surface color token for subnav background */
-  background-color: var(--rh-color-surface);
-}
-
 [part='container'] {
   display: flex;
 }
 
+[part='links'] {
+  display: contents;
+}
+
 #link-container {
   display: flex;
+  gap: 0;
   position: relative;
   bottom: 0;
   overflow-x: auto;
   scrollbar-width: none;
   max-width: 100%;
-}
-
-::slotted(a) {
-  display: block !important;
-  white-space: nowrap !important;
-  padding:
-    /** Link block padding */
-    var(--rh-space-lg, 16px)
-    /** Link inline padding */
-    var(--rh-space-2xl, 32px) !important;
-  text-decoration: none !important;
-
-  /** Theme secondary text token for inactive links */
-  color: var(--rh-color-text-secondary) !important;
-  position: relative !important;
-}
-
-::slotted(a):after {
-  content: '' !important;
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  border-block-end:
-    /** Link state indicator border block end width */
-    var(--rh-border-width-lg, 3px)
-    solid
-    transparent !important;
-}
-
-::slotted(a:hover),
-::slotted(a:active),
-::slotted(a:is([active], [aria-current='page'])) {
-  /** Theme primary text token for active links */
-  color: var(--rh-color-text-primary) !important;
-}
-
-::slotted(a:focus-visible):after,
-::slotted(a:hover):after {
-  /** Subtle border on hover and focus */
-  border-block-end-color: var(--rh-color-border-subtle) !important;
-}
-
-::slotted(a:active):after,
-::slotted(a:is([active], [aria-current='page'])):after {
-  /** Brand accent design token for current page */
-  border-block-end-color: var(--rh-color-accent-brand) !important;
-}
-
-::slotted(a:focus-visible) {
-  outline:
-    /** Focus outline width */
-    var(--rh-border-width-md, 2px)
-    solid
-    /** Focus outline color */
-    var(--rh-color-border-interactive) !important;
-  outline-offset: -2px !important;
-  border-radius: 10px !important;
-}
-
-::slotted(a:visited) {
-  /** Theme primary text token for visited links */
-  color: var(--rh-color-text-primary) !important;
+  padding: 0;
 }
 
 ::slotted(rh-navigation-link) {
+  --rh-navigation-link-white-space: nowrap;
   --_navigation-link-display: flex;
 
   /** Navigation link gap between text and icon */
@@ -91,12 +31,12 @@
   --_navigation-link-inline-size: 100%;
   --_navigation-link-padding:
     /** Navigation link block padding */
-    var(--rh-space-lg, 16px)
+    var(--rh-subnav-link-padding-block, var(--rh-space-lg, 16px))
     /** Navigation link inline padding */
-    var(--rh-space-2xl, 32px);
+    var(--rh-subnav-link-padding-inline, var(--rh-space-2xl, 32px));
 
   /** Navigation link font size */
-  --_navigation-link-font-size: var(--rh-font-size-body-text-md);
+  --_navigation-link-font-size: var(--rh-font-size-body-text-md, 1rem);
   --_navigation-link-text-decoration: none;
   --_navigation-link-text-decoration-style: none;
   --_navigation-link-text-decoration-line: none;
@@ -114,39 +54,39 @@
 
   position: relative;
   display: flex;
+  flex-direction: column;
 }
 
 ::slotted(rh-navigation-link):after {
+  display: block;
   content: '';
-  position: absolute;
   z-index: 1;
-  inset: 0;
   width: 100%;
-  border-block-end:
-    /** Navigation link state indicator border block */
-    var(--rh-border-width-lg, 3px)
-    solid
-    transparent;
+
+  /** Navigation link state indicator border block */
+  block-size: var(--rh-border-width-lg, 3px);
+  background-color: transparent;
   pointer-events: none;
 }
 
 ::slotted(rh-navigation-link:hover):after {
   /** Navigation link hover subtle border block end color */
-  border-block-end-color: var(--rh-color-border-subtle);
+  background-color: var(--rh-color-border-subtle);
 }
 
 ::slotted(rh-navigation-link:active):after,
 ::slotted(rh-navigation-link[current-page]):after {
   /** Current page border block end color */
-  border-block-end-color: var(--rh-color-brand-red);
+  background-color: var(--rh-color-brand-red);
 }
 
 button {
   position: relative;
   padding:
-    0
-    /** Scroll button inline padding */
-    var(--rh-space-lg, 16px);
+    var(--rh-subnav-scroll-buttons-padding,
+      0
+      /** Scroll button inline padding */
+      var(--rh-space-lg, 16px));
   margin: 0;
   background-color: transparent;
   border: none;
@@ -204,11 +144,12 @@ button {
 #next,
 #previous {
   border-block-end:
-    /** Scroll button border block end width */
-    var(--rh-border-width-sm, 1px)
-    solid
-    /** Scroll button border block end color */
-    var(--rh-color-border-subtle);
+    var(--rh-subnav-scroll-buttons-border-block-end,
+      /** Scroll button border block end width */
+      var(--rh-border-width-sm, 1px)
+      solid
+      /** Scroll button border block end color */
+      var(--rh-color-border-subtle));
 
   & rh-icon {
     pointer-events: none;

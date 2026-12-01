@@ -148,6 +148,7 @@ export default async function(
     { title: 'Elements', url: '/elements', collection: 'elementDocs' },
     { title: 'Theming', url: '/theming', collection: 'theming' },
     { title: 'Patterns', url: '/patterns', collection: 'pattern' },
+    { title: 'AI guidelines', url: '/ai-guidelines', collection: 'aiGuidelines' },
     { title: 'Personalization', url: '/personalization', collection: 'personalization' },
     { title: 'Accessibility', url: '/accessibility', collection: 'accessibility' },
   ]);
@@ -251,7 +252,11 @@ export default async function(
   });
 
   eleventyConfig.addCollection('sortedColor', async function(collectionApi) {
-    const colorCollection = collectionApi.getFilteredByTags('color');
+    // Keep this subnav to Foundations Color pages. Other sections can also
+    // tag pages `color` (e.g. AI guidelines Color), which would otherwise
+    // leak into Overview / Usage / Accessibility.
+    const colorCollection = collectionApi.getFilteredByTags('color')
+        .filter(item => typeof item.url === 'string' && item.url.startsWith('/foundations/color/'));
     return colorCollection.sort((a, b) => {
       if (a.data.order > b.data.order) {
         return 1;
@@ -303,8 +308,34 @@ export default async function(
   });
 
   eleventyConfig.addCollection('sortedDesigners', async function(collectionApi) {
-    const developersCollection = collectionApi.getFilteredByTags('designers');
-    return developersCollection.sort((a, b) => {
+    const designersCollection = collectionApi.getFilteredByTags('designers');
+    return designersCollection.sort((a, b) => {
+      if (a.data.order > b.data.order) {
+        return 1;
+      } else if (a.data.order < b.data.order) {
+        return -1;
+      } else {
+        return 0;
+      }
+    });
+  });
+
+  eleventyConfig.addCollection('sortedThemes', async function(collectionApi) {
+    const themesCollection = collectionApi.getFilteredByTags('themes');
+    return themesCollection.sort((a, b) => {
+      if (a.data.order > b.data.order) {
+        return 1;
+      } else if (a.data.order < b.data.order) {
+        return -1;
+      } else {
+        return 0;
+      }
+    });
+  });
+
+  eleventyConfig.addCollection('sortedProjectFelt', async function(collectionApi) {
+    const projectFeltCollection = collectionApi.getFilteredByTags('projectFelt');
+    return projectFeltCollection.sort((a, b) => {
       if (a.data.order > b.data.order) {
         return 1;
       } else if (a.data.order < b.data.order) {

@@ -32,7 +32,7 @@
 }
 
 .hidden {
-  display: none;
+  display: none !important;
 }
 
 .visually-hidden {
@@ -56,9 +56,9 @@
   grid-template-rows: var(--_navbar-height);
   background-color:
     light-dark(
-        /** Navigation bar background in light mode */
+        /** Navigation bar background for light scheme */
         var(--rh-color-surface-lightest, #ffffff),
-        /** Navigation bar background in dark mode */
+        /** Navigation bar background for dark scheme */
         var(--rh-color-surface-darkest, #151515)
       );
 
@@ -107,9 +107,19 @@
   display: flex;
   flex-direction: column;
   border-block-end: none;
+  block-size: 100%;
+  place-content: center;
 
   @container navigation-primary (min-width: 576px) {
     border-block-end-color: transparent;
+  }
+
+  & ::slotted(:is(svg, img, picture)),
+  & svg {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 0;
   }
 
   & svg {
@@ -142,6 +152,8 @@
   }
 
   & a {
+    line-height: 0;
+
     &:is(:hover, :focus) {
       & svg #fedora {
         @media (prefers-reduced-motion: no-preference) {
@@ -149,33 +161,19 @@
         }
       }
     }
-  }
 
-  & ::slotted(a),
-  & a {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    block-size: -webkit-fill-available;
-    block-size: -moz-available;
-    block-size: fill-available;
-    block-size: 100%;
-    line-height: 0;
-  }
+    &:is(:focus-visible, :hover:focus-visible) {
+      outline-offset: 4px;
+      outline:
+        /** Logo focus ring width */
+        var(--rh-border-width-md, 2px)
+        solid
+        /** Logo focus ring color */
+        var(--rh-color-interactive-primary-default);
 
-  & ::slotted(a:focus-visible),
-  & ::slotted(:hover:focus-visible),
-  & a:is(:focus-visible, :hover:focus-visible) {
-    outline-offset: -2px;
-    outline:
-      /** Logo focus ring width */
-      var(--rh-border-width-md, 2px)
-      solid
-      /** Logo focus ring color */
-      var(--rh-color-interactive-primary-default);
-
-    /** Logo focus ring radius */
-    border-radius: var(--rh-border-radius-default, 3px);
+      /** Logo focus ring radius */
+      border-radius: var(--rh-border-radius-default, 3px);
+    }
   }
 }
 
@@ -334,7 +332,7 @@
     margin-inline-start: var(--rh-space-lg, 16px);
   }
 
-  @container navigation-primary (min-width: 1200px) {
+  @container navigation-primary (min-width: 1440px) {
     /** Secondary area spacing between items at containers >= xl */
     gap: var(--rh-space-xl, 24px);
   }
@@ -355,7 +353,7 @@
       margin-inline-end: var(--rh-space-xl, 24px);
     }
 
-    @container navigation-primary (min-width: 1200px) {
+    @container navigation-primary (min-width: 1440px) {
       margin-inline-end: 0;
     }
 
@@ -400,7 +398,7 @@
         padding: var(--rh-space-lg, 16px);
       }
 
-      @container navigation-primary (min-width: 1200px) {
+      @container navigation-primary (min-width: 1440px) {
         display: none;
       }
 
@@ -472,20 +470,24 @@
         gap: var(--rh-space-lg, 16px);
         background-color:
           light-dark(
-              /** Open Links menu background in light mode */
+              /** Open Links menu background for light scheme */
               var(--rh-color-surface-lightest, #ffffff),
-              /** Open Links menu background in dark mode */
+              /** Open Links menu background for dark scheme */
               var(--rh-color-surface-darkest, #151515)
             );
         box-shadow: 0 2px 4px 0 var(--_box-shadow-color);
         padding-block:
-          /** Links menu content block start padding */
-          var(--rh-space-2xl, 32px)
-          /** Links menu content block end padding */
-          var(--rh-space-3xl, 48px);
+          /** Open links menu panel block start padding */
+          var(--rh-space-lg, 16px)
+          /** Open links menu panel block end padding */
+          var(--rh-space-2xl, 32px);
+        padding-inline: /** Open links menu panel inline padding */
+          var(--rh-space-lg, 16px);
 
-        /** Links menu content inline padding */
-        padding-inline: var(--rh-space-2xl, 32px);
+        @container navigation-primary (min-width: 576px) {
+          padding-block: var(--rh-space-2xl, 32px) var(--rh-space-3xl, 48px);
+          padding-inline: var(--rh-space-2xl, 32px);
+        }
 
         /** Open Links menu start rounded corner */
         border-end-start-radius: var(--rh-border-radius-default, 3px);
@@ -507,7 +509,7 @@
           --_navigation-link-font-size: var(--rh-font-size-body-text-md, 1rem);
         }
 
-        @container navigation-primary (min-width: 1200px) {
+        @container navigation-primary (min-width: 1440px) {
           position: static;
           z-index: unset;
           display: grid;
@@ -582,8 +584,6 @@
     }
 
     & #logo {
-      display: flex;
-
       & svg {
         block-size: 18px;
         inline-size: 24px;
@@ -601,12 +601,6 @@
         & #wordmark {
           display: none;
         }
-      }
-
-      & ::slotted(a:focus-visible),
-      & ::slotted(:hover:focus-visible),
-      & a:is(:focus-visible, :hover:focus-visible) {
-        outline-offset: 4px;
       }
     }
 
@@ -762,6 +756,23 @@
         }
       }
     }
+
+    & #links-menu[open] #links-menu-content {
+      @container navigation-primary (min-width: 1200px) {
+        padding-block:
+          /** Open compact links menu panel block start padding at containers >= xl */
+          var(--rh-space-2xl, 32px)
+          /** Open compact links menu panel block end padding at containers >= xl */
+          var(--rh-space-3xl, 48px);
+        padding-inline: /** Open compact links menu panel inline padding at containers >= xl */
+          var(--rh-space-2xl, 32px);
+      }
+
+      @container navigation-primary (min-width: 1440px) {
+        /* match #secondary open-panel rule at xl */
+        padding: 0;
+      }
+    }
   }
 
   &.compact {
@@ -785,20 +796,40 @@
           flex-direction: column;
           background-color:
             light-dark(
-                /** Open compact hamburger content background in light mode */
+                /** Open compact hamburger content background for light scheme */
                 var(--rh-color-surface-lightest, #ffffff),
-                /** Open compact hamburger content background in dark mode */
+                /** Open compact hamburger content background for dark scheme */
                 var(--rh-color-surface-darkest, #151515)
               );
           inline-size: 100%;
           block-size: auto;
           place-items: initial;
+          padding-block:
+            /** Open compact hamburger content block start padding */
+            var(--rh-space-lg, 16px)
+            /** Open compact hamburger content block end padding */
+            var(--rh-space-2xl, 32px);
+          padding-inline: /** Open compact hamburger content inline padding */
+            var(--rh-space-lg, 16px);
 
-          /** Open compact hamburger content padding */
-          padding: var(--rh-space-lg, 16px);
+          @container navigation-primary (min-width: 576px) {
+            padding-block:
+              /** Open compact hamburger content block start padding at containers >= 576px */
+              var(--rh-space-2xl, 32px)
+              /** Open compact hamburger content block end padding at containers >= 576px */
+              var(--rh-space-3xl, 48px);
+            padding-inline: var(--rh-space-2xl, 32px);
+          }
+
           box-shadow: 0 2px 4px 0 var(--_box-shadow-color);
           max-block-size: calc(100dvh - var(--_navbar-height));
           overflow-y: auto;
+
+          @container navigation-primary (min-width: 1200px) {
+            /** Open compact hamburger padding at containers >= xl */
+            padding-block: var(--rh-space-2xl, 32px) var(--rh-space-3xl, 48px);
+            padding-inline: var(--rh-space-2xl, 32px);
+          }
 
           & ::slotted(rh-navigation-primary-item) {
             border-block-start:
@@ -816,11 +847,6 @@
               solid
               /** Compact last item separator color */
               var(--rh-color-border-subtle);
-          }
-
-          @container navigation-primary (min-width: 320px) {
-            /** Open compact hamburger content padding at containers >= 320px (custom) */
-            padding: var(--rh-space-2xl, 32px);
           }
 
           @container navigation-primary (min-width: 1200px) {
@@ -849,12 +875,12 @@
     & #links-menu {
       /* stylelint-disable-next-line no-descending-specificity */
       & summary {
-        @container navigation-primary (min-width: 1200px) {
+        @container navigation-primary (min-width: 1440px) {
           display: flex;
         }
       }
 
-      @container navigation-primary (min-width: 1200px) {
+      @container navigation-primary (min-width: 1440px) {
         &[open] {
           #links-menu-content {
             position: absolute;
@@ -868,20 +894,19 @@
             gap: var(--rh-space-lg, 16px);
             background-color:
               light-dark(
-                  /** Open compact links menu background in light mode at containers >= xl */
+                  /** Open compact links menu background for light scheme at containers >= xl */
                   var(--rh-color-surface-lightest, #ffffff),
-                  /** Open compact links menu background in dark mode at containers >= xl */
+                  /** Open compact links menu background for dark scheme at containers >= xl */
                   var(--rh-color-surface-darkest, #151515)
                 );
             box-shadow: 0 2px 4px 0 var(--_box-shadow-color);
             padding-block:
-              /** Open compact links menu block start padding at containers >= xl */
+              /** Open compact links menu panel block start padding */
               var(--rh-space-2xl, 32px)
-              /** Open compact links menu block end padding at containers >= xl */
+              /** Open compact links menu panel block end padding */
               var(--rh-space-3xl, 48px);
-
-            /** Open compact links menu inline padding at containers >= xl */
-            padding-inline: var(--rh-space-2xl, 32px);
+            padding-inline: /** Open compact links menu panel inline padding */
+              var(--rh-space-2xl, 32px);
 
             /** Open compact links menu start rounded corner at containers >= xl */
             border-end-start-radius: var(--rh-border-radius-default, 3px);

@@ -16,11 +16,11 @@ layout: layouts/base.njk
 
 {% include 'partials/component/sidenav.njk' %}
 <main id="main">
-  <article class="has-toc">
+  <article class="{{ 'has-toc' if table.length > 0 else '' }}">
   {% include 'partials/component/header.njk' %}
   {% if table.length > 0 %}
   <div class="aside">
-    <uxdot-toc summary="On this page">
+    <uxdot-toc id="page-toc" summary="On this page">
       {{ table | safe }}
     </uxdot-toc>
   </div>

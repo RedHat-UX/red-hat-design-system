@@ -4,6 +4,9 @@
   z-index: 0;
   align-items: center;
   max-width: max-content;
+
+  /** Host border radius to match container (used by focus outline) */
+  border-radius: var(--rh-border-radius-default, 3px);
 }
 
 a,
@@ -86,26 +89,6 @@ a:after,
   text-align: right;
 }
 
-/** Inner border */
-#container:after {
-  --_offset: 2px;
-
-  content: '';
-  display: block;
-  height: calc(100% - var(--_offset) * 2);
-  width: calc(100% - var(--_offset) * 2);
-  box-sizing: border-box;
-  position: absolute;
-  top: var(--_offset);
-  left: var(--_offset);
-
-  /** Inner border thickness */
-  border-width: var(--rh-border-width-sm, 1px);
-  border-radius: 2px;
-  outline: none;
-  pointer-events: none;
-}
-
 /** Default variant trailing arrow icon */
 rh-icon {
   vertical-align: middle;
@@ -132,7 +115,6 @@ rh-icon {
  * FOCUS STATE                                                               *
  *****************************************************************************/
 
-:host(:is(:focus, :focus-within)),
 :host(:is(:focus, :focus-within)) ::slotted(:is(a, button, input)),
 a:focus,
 a:focus-within,
@@ -140,12 +122,24 @@ a:focus-within,
   outline: none !important;
 }
 
+:host(:is(:focus, :focus-within)) {
+  /** Outer focus ring */
+  outline:
+    var(--rh-border-width-md, 2px)
+    solid
+    /** Container outline color on keyboard focus */
+    var(--rh-cta-focus-container-outline-color,
+      /** Focus indicator outline color */
+      var(--rh-cta-focus-outline-color));
+  outline-offset: 2px;
+}
+
 :host(:is(:focus, :focus-within)) #container {
   --_background-color: var(--rh-cta-focus-background-color);
   --_color: var(--_focus-color);
 
   /** Focus text decoration */
-  --_text-decoration: var(--_focus-text-decoration);
+  --_text-decoration: var(--rh-cta-focus-text-decoration, var(--_focus-text-decoration));
   --_text-underline-offset:
     /** Focus text underline offset */
     var(--rh-cta-focus-text-underline-offset,
@@ -156,19 +150,10 @@ a:focus-within,
     var(--_focus-container-background-color,
       var(--_focus-background-color));
   color: var(--rh-cta-focus-color, var(--_color));
-  outline:
-    var(--rh-border-width-md, 2px)
-    solid
-    /** Container outline color on keyboard focus */
-    var(--rh-cta-focus-container-outline-color,
-      /** Inner focus indicator outline color */
-      var(--rh-cta-focus-outline-color));
-  outline-offset: 2px;
-}
 
-:host(:is(:focus, :focus-within)) #container:after {
-  border-style: solid;
-  border-color: var(--_focus-inner-border-color);
+  /** Inner focus ring */
+  outline: var(--rh-border-width-sm, 1px) solid var(--_focus-inner-border-color);
+  outline-offset: -3px;
 }
 
 /*****************************************************************************
@@ -178,7 +163,7 @@ a:focus-within,
 :host(:hover) #container {
   color: var(--_hover-color);
   border-color: var(--_hover-border-color);
-  background-color: var(--_hover-background-color);
+  background-color: var(--rh-cta-hover-background-color, var(--_hover-background-color));
 
   --_text-decoration: var(--rh-cta-hover-text-decoration, var(--_hover-text-decoration));
   --_text-underline-offset: /** Hover text underline offset */
@@ -205,11 +190,10 @@ a:focus-within,
     var(--rh-cta-background-color,
       var(--rh-cta-active-container-background-color,
       var(--rh-cta-active-background-color)));
-}
 
-:host(:active) #container:after {
-  border-style: solid;
-  border-color: var(--_active-inner-border-color) !important;
+  /** Inner active ring */
+  outline: var(--rh-border-width-sm, 1px) solid var(--_active-inner-border-color);
+  outline-offset: -3px;
 }
 
 /*****************************************************************************
@@ -372,32 +356,32 @@ a:focus-within,
     var(--rh-cta-border-color, var(--rh-color-border-strong));
   --_color:
     light-dark(
-        /** Secondary variant text color on light color schemes */
+        /** Secondary variant text color for light scheme */
         var(--rh-cta-color, var(--rh-color-text-primary-on-light, #151515)),
-        /** Secondary variant text color on dark color schemes */
+        /** Secondary variant text color for dark scheme */
         var(--rh-cta-color, var(--rh-color-text-primary-on-dark, #ffffff))
       );
   --_hover-background-color:
     light-dark(
-        /** Secondary variant hover background on light color schemes */
+        /** Secondary variant hover background for light scheme */
         var(--rh-cta-hover-background-color, var(--rh-color-surface-darkest, #151515)),
-        /** Secondary variant hover background on dark color schemes */
+        /** Secondary variant hover background for dark scheme */
         var(--rh-cta-hover-background-color, var(--rh-color-surface-lightest, #ffffff))
       );
   --_hover-border-color: /** Secondary variant hover border color */
     var(--rh-cta-hover-border-color, var(--rh-color-border-strong));
   --_hover-color:
     light-dark(
-        /** Secondary variant hover text color on light color schemes */
+        /** Secondary variant hover text color for light scheme */
         var(--rh-cta-hover-color, var(--rh-color-text-primary-on-dark, #ffffff)),
-        /** Secondary variant hover text color on dark color schemes */
+        /** Secondary variant hover text color for dark scheme */
         var(--rh-cta-hover-color, var(--rh-color-text-primary-on-light, #151515))
       );
   --_focus-background-color:
     light-dark(
-        /** Secondary variant focus background on light color schemes */
+        /** Secondary variant focus background for light scheme */
         var(--rh-cta-focus-background-color, var(--rh-color-surface-lighter, #f2f2f2)),
-        /** Secondary variant focus background on dark color schemes */
+        /** Secondary variant focus background for dark scheme */
         var(--rh-cta-focus-background-color, var(--rh-color-surface-dark, #383838))
       );
   --_focus-border-color: /** Secondary variant focus border color */
@@ -412,16 +396,16 @@ a:focus-within,
     var(--rh-cta-active-color, var(--rh-color-text-primary));
   --_active-background-color:
     light-dark(
-        /** Secondary variant active background on light color schemes */
+        /** Secondary variant active background for light scheme */
         var(--rh-cta-active-background-color, var(--rh-color-border-strong)),
-        /** Secondary variant active background on dark color schemes */
+        /** Secondary variant active background for dark scheme */
         var(--rh-cta-active-background-color, var(--rh-color-surface-lightest, #ffffff))
       );
   --_active-inner-border-color:
     light-dark(
-        /** Secondary variant active inner border on light color schemes */
+        /** Secondary variant active inner border for light scheme */
         var(--rh-cta-active-inner-border-color, var(--rh-color-surface-light, #e0e0e0)),
-        /** Secondary variant active inner border on dark color schemes */
+        /** Secondary variant active inner border for dark scheme */
         var(--rh-cta-active-inner-border-color, var(--rh-color-border-strong-on-light, #151515))
       );
 }
@@ -459,9 +443,9 @@ a:focus-within,
       var(--rh-cta-color, var(--rh-color-interactive-primary-default));
     --_hover-background-color:
       light-dark(
-          /** Brick variant hover background on light color schemes */
+          /** Brick variant hover background for light scheme */
           var(--rh-cta-hover-background-color, var(--rh-color-surface-lighter, #f2f2f2)),
-          /** Brick variant hover background on dark color schemes */
+          /** Brick variant hover background for dark scheme */
           var(--rh-cta-hover-background-color, var(--rh-color-surface-darker, #1f1f1f))
         );
     --_hover-border-color: /** Brick variant hover border color */
@@ -470,9 +454,9 @@ a:focus-within,
       var(--rh-cta-hover-color, var(--rh-color-interactive-primary-hover));
     --_hover-text-decoration:
       light-dark(
-          /** Brick variant hover text decoration on light color schemes */
+          /** Brick variant hover text decoration for light scheme */
           var(--rh-cta-hover-text-decoration, none),
-          /** Brick variant hover text decoration on dark color schemes */
+          /** Brick variant hover text decoration for dark scheme */
           var(--rh-cta-hover-text-decoration, underline)
         );
     --_focus-color: /** Brick variant focus text color */
@@ -484,16 +468,16 @@ a:focus-within,
         var(--rh-color-border-subtle));
     --_focus-text-decoration:
       light-dark(
-          /** Brick variant focus text decoration on light color schemes */
+          /** Brick variant focus text decoration for light scheme */
           var(--rh-cta-focus-text-decoration, none),
-          /** Brick variant focus text decoration on dark color schemes */
+          /** Brick variant focus text decoration for dark scheme */
           var(--rh-cta-focus-text-decoration, none)
         );
     --_active-background-color:
       light-dark(
-          /** Brick variant active background on light color schemes */
+          /** Brick variant active background for light scheme */
           var(--rh-cta-active-background-color, var(--rh-color-surface-lighter, #f2f2f2)),
-          /** Brick variant active background on dark color schemes */
+          /** Brick variant active background for dark scheme */
           var(--rh-cta-active-background-color, var(--rh-color-surface-darker, #1f1f1f))
         );
     --_active-inner-border-color: /** Brick variant active inner border color */
@@ -501,9 +485,9 @@ a:focus-within,
         var(--rh-color-border-subtle));
     --_active-text-decoration:
       light-dark(
-          /** Brick variant active text decoration on light color schemes */
+          /** Brick variant active text decoration for light scheme */
           var(--rh-cta-active-text-decoration, none),
-          /** Brick variant active text decoration on dark color schemes */
+          /** Brick variant active text decoration for dark scheme */
           var(--rh-cta-active-text-decoration, underline)
         );
 
