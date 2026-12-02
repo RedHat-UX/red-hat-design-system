@@ -210,10 +210,6 @@ button:is(:focus-visible, :active) {
   border-radius: var(--rh-border-radius-default, 3px);
 }
 
-button:focus:not(:focus-visible, :active) {
-  outline: none;
-}
-
 :host([color-palette='dark']) button {
   /** Navigation menu toggle background */
   background-color: var(--rh-color-surface);

@@ -194,11 +194,6 @@ rh-navigation-secondary-dropdown > a:is(:focus-visible, :active) {
   border-radius: var(--rh-border-radius-default, 3px);
 }
 
-rh-navigation-secondary > [slot='nav'] > li > a:focus:not(:focus-visible, :active),
-rh-navigation-secondary-dropdown > a:focus:not(:focus-visible, :active) {
-  outline: none;
-}
-
 rh-navigation-secondary > [slot='nav'] > li {
   border-block-start:
     var(--rh-border-width-sm, 1px)
