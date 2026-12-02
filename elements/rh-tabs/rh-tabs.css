@@ -293,14 +293,14 @@ button {
 }
 
 :is(#previous-tab, #next-tab):is(:focus-visible, :active) {
-  /* Border radius - offset = rounded focus ring. */
+  /* Radius is the token minus the offset, clamped at 0. */
   border-radius:
-    calc(
-        /** Overflow button focus ring corner radius */
-        var(--rh-border-radius-default, 3px)
-        -
-        /** Overflow button focus ring inset */
-        var(--rh-tabs-overflow-focus-outline-offset, -7px)
+    max(
+        0px,
+        calc(
+          var(--rh-border-radius-default, 3px)
+          - var(--rh-tabs-overflow-focus-outline-offset, -7px)
+        )
       );
 
   /** Overflow button focus outline */
