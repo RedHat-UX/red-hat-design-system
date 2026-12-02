@@ -137,7 +137,7 @@ Interaction states are visual representations used to communicate the status of 
 
 ### Focus
 
-Keyboard focus uses a 3px solid `--rh-color-border-focus` ring. On top-level navigation links the ring sits 3px outside the link, and on the menu button it is inset 3px so the navigation bar's scrolling container does not clip it.
+Keyboard focus uses a 3px solid `--rh-color-border-focus` ring. On top-level navigation links, and on the logo at large breakpoints, the ring sits 3px outside the link. On the menu button, and on the logo at smaller breakpoints, it is inset 3px so the navigation bar's scrolling container does not clip it.
 
 <uxdot-example color-palette="lightest" width-adjustment="992px">
   <img alt="Image of light scheme secondary navigation focus states"
