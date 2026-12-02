@@ -200,10 +200,7 @@ button:is(:focus-visible, :active) {
     /** Navigation menu toggle focus indicator color; theme-adaptive */
     var(--rh-color-border-focus);
 
-  /**
-   * Navigation menu toggle focus indicator offset
-   * inset so the ring is not clipped by the navigation bar's scrolling container
-   */
+  /** Navigation menu toggle focus indicator offset */
   outline-offset: calc(-1 * var(--rh-border-width-lg, 3px));
 
   /** Navigation menu toggle focus indicator radius */
