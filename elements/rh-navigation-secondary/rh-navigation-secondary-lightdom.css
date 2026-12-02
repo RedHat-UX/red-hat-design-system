@@ -57,6 +57,21 @@ rh-navigation-secondary {
       color: var(--_nav-link-color);
     }
 
+    &:is(:focus-visible, :active) {
+      position: relative;
+      z-index: 1;
+      outline:
+        var(--rh-border-width-lg, 3px)
+        solid
+        var(--rh-color-border-focus,
+          light-dark(
+            var(--rh-color-border-focus-on-light, #0066cc),
+            var(--rh-color-border-focus-on-dark, #92c5f9)
+          ));
+      outline-offset: calc(-1 * var(--rh-border-width-lg, 3px));
+      border-radius: var(--rh-border-radius-default, 3px);
+    }
+
     &[aria-current='page'] {
       border-block-start-color:
         var(--rh-color-brand-red,
@@ -268,6 +283,11 @@ rh-navigation-secondary > [slot='nav'] > li > rh-navigation-link {
   rh-navigation-secondary > [slot='logo'] {
     font-size: var(--rh-font-size-body-text-lg, 1.125rem);
     margin-inline-start: 2rem;
+  }
+
+  /* The bar no longer scrolls here, so the ring can sit outside the link. */
+  rh-navigation-secondary > [slot='logo']:is(:focus-visible, :active) {
+    outline-offset: var(--rh-border-width-lg, 3px);
   }
 
   rh-navigation-secondary > [slot='mobile-menu'] {
