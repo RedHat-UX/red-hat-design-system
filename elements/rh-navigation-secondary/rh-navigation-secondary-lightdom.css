@@ -178,11 +178,17 @@ rh-navigation-secondary-dropdown > a:hover {
   color: var(--_nav-link-color) !important;
 }
 
+/* A click focuses the link without showing the ring. Keep it above the open panel. */
+rh-navigation-secondary > [slot='nav'] > li > a:focus,
+rh-navigation-secondary-dropdown > a:focus,
+rh-navigation-secondary-menu :is(ul, ol) a:focus {
+  position: relative;
+  z-index: 1;
+}
+
 rh-navigation-secondary > [slot='nav'] > li > a:is(:focus-visible, :active),
 rh-navigation-secondary-dropdown > a:is(:focus-visible, :active),
 rh-navigation-secondary-menu :is(ul, ol) a:is(:focus-visible, :active) {
-  position: relative;
-  z-index: 1;
   outline:
     var(--rh-border-width-lg, 3px)
     solid
