@@ -2,37 +2,26 @@ rh-navigation-secondary {
   --_max-height: max-content;
   --_min-height: 80px;
   --_nav-link-color:
-    /** Navigation link text color; theme-adaptive */
     var(--rh-color-text-primary,
       light-dark(
-        /** Navigation link text color for light scheme */
         var(--rh-color-text-primary-on-light, #151515),
-        /** Navigation link text color for dark scheme */
         var(--rh-color-text-primary-on-dark, #ffffff)
       ));
   --_logo-link-color:
-    /** Navigation logo link text color */
     var(--rh-color-text-primary,
       light-dark(
-        /** Navigation logo link text color for light scheme */
         var(--rh-color-text-primary-on-light, #151515),
-        /** Navigation logo link text color for dark scheme */
         var(--rh-color-text-primary-on-dark, #ffffff)
       ));
   --_nav-chevron-color:
-    /** Navigation dropdown chevron indicators */
     var(--rh-color-text-primary,
       light-dark(
-        /** Navigation dropdown chevron indicators for light scheme */
         var(--rh-color-text-primary-on-light, #151515),
-        /** Navigation dropdown chevron indicators for dark scheme */
         var(--rh-color-text-primary-on-dark, #ffffff)
       ));
   --_nav-background:
     light-dark(
-        /** Navigation bar surface for light scheme  */
         var(--rh-color-surface-lighter, #f2f2f2),
-        /** Navigation bar surface for dark scheme */
         var(--rh-color-surface-dark, #383838)
       );
 
@@ -40,18 +29,10 @@ rh-navigation-secondary {
   position: sticky;
   top: 0;
   background-color: var(--_nav-background);
-  border-block-end:
-    /** Navigation bar block-end border width */
-    var(--rh-border-width-sm, 1px)
-    solid
-    transparent;
-
-  /** Navigation elevation shadow */
+  border-block-end: var(--rh-border-width-sm, 1px) solid transparent;
   box-shadow: var(--rh-box-shadow-sm, 0 2px 4px 0 rgba(21, 21, 21, 0.2));
   height: var(--_max-height);
   min-height: var(--_min-height);
-
-  /** Navigation typeface */
   font-family: var(--rh-font-family-body-text, RedHatText, 'Red Hat Text', Helvetica, Arial, sans-serif);
 
   & > [slot='logo'] {
@@ -60,31 +41,15 @@ rh-navigation-secondary {
     align-items: center;
     height: 100%;
     color: var(--_logo-link-color);
-
-    /** Navigation logo maximum width */
     max-width: var(--rh-navigation-secondary-logo-max-width, 10em);
     text-decoration: none;
-
-    /** Navigation logo text size */
     font-size: var(--rh-font-size-body-text-md, 1rem);
     letter-spacing: 0.01125em;
-
-    /** Navigation logo inline-start margin */
     margin-inline-start: var(--rh-space-lg, 16px);
-
-    /** Navigation logo typeface */
     font-family: var(--rh-font-family-heading, RedHatDisplay, 'Red Hat Display', Helvetica, Arial, sans-serif);
-
-    /** Navigation logo font weight */
     font-weight: var(--rh-font-weight-heading-medium, 500);
-
-    /** Navigation logo vertical spacing */
     padding-block: var(--rh-space-lg, 16px);
-    border-block-start:
-      /** Navigation logo block-start border width */
-      var(--rh-border-width-lg, 3px)
-      solid
-      transparent;
+    border-block-start: var(--rh-border-width-lg, 3px) solid transparent;
     width: max-content;
 
     &:hover {
@@ -94,12 +59,9 @@ rh-navigation-secondary {
 
     &[aria-current='page'] {
       border-block-start-color:
-        /** Navigation logo current-page block-start accent color */
         var(--rh-color-brand-red,
           light-dark(
-            /** Navigation logo current-page block-start accent color for light scheme */
             var(--rh-color-brand-red-on-light, #ee0000),
-            /** Navigation logo current-page block-start accent color for dark scheme */
             var(--rh-color-brand-red-on-dark, #ee0000)
           ));
     }
@@ -110,21 +72,12 @@ rh-navigation-secondary {
     display: none;
     flex-direction: column;
     list-style: none;
-
-    /** Navigation navigation slot background */
     background-color: var(--rh-color-surface-lightest, #ffffff);
     margin: 0;
-    padding:
-      /** Navigation nav slot top padding */
-      var(--rh-space-2xl, 32px)
-      /** Navigation nav slot inline padding */
-      var(--rh-space-lg, 16px)
-      /** Navigation nav slot bottom padding */
-      var(--rh-space-lg, 16px);
+    padding: var(--rh-space-2xl, 32px) var(--rh-space-lg, 16px) var(--rh-space-lg, 16px);
   }
 
   & > :is([slot='logo'], [slot='nav']) {
-    /** Navigation logo and navigation slots line height */
     line-height: var(--rh-line-height-heading, 1.3);
   }
 
@@ -133,16 +86,8 @@ rh-navigation-secondary {
     display: none;
     height: 100%;
     align-items: center;
-
-    /** Navigation cta slot background */
     background-color: var(--rh-color-surface-lightest, #ffffff);
-    padding:
-      /** Navigation CTA slot top padding */
-      var(--rh-space-lg, 16px)
-      /** Navigation CTA slot inline padding */
-      var(--rh-space-lg, 16px)
-      /** Navigation CTA slot bottom padding */
-      var(--rh-space-2xl, 32px);
+    padding: var(--rh-space-lg, 16px) var(--rh-space-lg, 16px) var(--rh-space-2xl, 32px);
     margin: 0;
     max-width: 100%;
   }
@@ -152,7 +97,6 @@ rh-navigation-secondary {
   }
 
   &[color-palette^='dark'] {
-    /** Navigation dark variant bar bottom border color */
     border-block-end-color: var(--rh-color-border-subtle-on-dark, #707070);
     box-shadow: none;
     color-scheme: only dark;
@@ -168,17 +112,14 @@ rh-navigation-secondary {
 }
 
 rh-navigation-secondary-menu a {
-  /** Navigation menu link text color */
   color: var(--rh-color-interactive-primary-default-on-light, #0066cc);
 }
 
 rh-navigation-secondary-menu a:hover {
-  /** Navigation menu hovered link text color */
   color: var(--rh-color-interactive-primary-hover-on-light, #003366) !important;
 }
 
 rh-navigation-secondary-menu {
-  /** Navigation menu text color */
   color: var(--rh-color-text-primary-on-light, #151515);
 }
 
@@ -189,32 +130,19 @@ rh-navigation-secondary-dropdown > a {
   align-items: center;
   height: max-content;
   color: var(--_nav-link-color) !important;
-
-  /** Navigation slotted link text size */
   font-size: var(--rh-font-size-body-text-md, 1rem);
   font-weight: 500;
-  padding:
-    /** Navigation slotted link block padding */
-    var(--rh-space-lg, 16px)
-    /** Navigation slotted link inline padding */
-    var(--rh-space-xl, 24px);
+  padding: var(--rh-space-lg, 16px) var(--rh-space-xl, 24px);
   text-decoration: none !important;
   text-align: center;
-  border-block-start:
-    /** Navigation slotted link block-start border width */
-    var(--rh-border-width-lg, 3px)
-    solid
-    transparent;
+  border-block-start: var(--rh-border-width-lg, 3px) solid transparent;
 }
 
 rh-navigation-secondary [slot='nav'] > li > a[aria-current='page'] {
   border-block-start-color:
-    /** Navigation current-page link block-start accent color */
     var(--rh-color-brand-red,
       light-dark(
-        /** Navigation current-page link block-start accent color for light scheme */
         var(--rh-color-brand-red-on-light, #ee0000),
-        /** Navigation current-page link block-start accent color for dark scheme */
         var(--rh-color-brand-red-on-dark, #ee0000)
       ));
 }
@@ -222,12 +150,9 @@ rh-navigation-secondary [slot='nav'] > li > a[aria-current='page'] {
 rh-navigation-secondary [slot='nav'] > li > rh-navigation-link[current-page],
 rh-navigation-secondary [slot='nav'] > li > rh-navigation-link:has(a[aria-current='page']) {
   border-block-start-color:
-    /** Navigation current-page link block-start accent color */
     var(--rh-color-brand-red,
       light-dark(
-        /** Navigation current-page link block-start accent color for light scheme */
         var(--rh-color-brand-red-on-light, #ee0000),
-        /** Navigation current-page link block-start accent color for dark scheme */
         var(--rh-color-brand-red-on-dark, #ee0000)
       ));
 }
@@ -242,25 +167,15 @@ rh-navigation-secondary > [slot='nav'] > li > a:is(:focus-visible, :active),
 rh-navigation-secondary-dropdown > a:is(:focus-visible, :active) {
   position: relative;
   z-index: 1;
-
-  /** Navigation slotted link focus indicator outline */
   outline:
-    /** Navigation slotted link focus indicator width */
     var(--rh-border-width-lg, 3px)
     solid
-    /** Navigation slotted link focus indicator color; theme-adaptive */
     var(--rh-color-border-focus,
       light-dark(
-        /** Navigation slotted link focus indicator color for light scheme */
         var(--rh-color-border-focus-on-light, #0066cc),
-        /** Navigation slotted link focus indicator color for dark scheme */
         var(--rh-color-border-focus-on-dark, #92c5f9)
       ));
-
-  /** Navigation slotted link focus indicator offset */
   outline-offset: var(--rh-border-width-lg, 3px);
-
-  /** Navigation slotted link focus indicator radius */
   border-radius: var(--rh-border-radius-default, 3px);
 }
 
@@ -271,19 +186,15 @@ rh-navigation-secondary-dropdown > a:focus:not(:focus-visible, :active) {
 
 rh-navigation-secondary > [slot='nav'] > li {
   border-block-start:
-    /** Navigation slotted listitem block-start border width */
     var(--rh-border-width-sm, 1px)
     solid
-    /** Navigation slotted listitem block-start border color */
     var(--rh-color-border-subtle-on-light, #c7c7c7);
 }
 
 rh-navigation-secondary > [slot='nav'] > li:last-of-type {
   border-block-end:
-    /** Navigation slotted last listitem block-end border width */
     var(--rh-border-width-sm, 1px)
     solid
-    /** Navigation slotted last listitem block-end border color */
     var(--rh-color-border-subtle-on-light, #c7c7c7);
 }
 
@@ -293,14 +204,9 @@ rh-navigation-secondary > [slot='nav'] > [slot='nav'] > li > a {
 }
 
 rh-navigation-secondary-menu-section > [slot='header'] {
-  /** Navigation menu section header slot text size */
   font-size: var(--rh-font-size-body-text-md, 1rem);
   font-weight: 500;
-  margin:
-    0
-    0
-    /** Navigation menu section header block-end margin */
-    var(--rh-space-lg, 16px);
+  margin: 0 0 var(--rh-space-lg, 16px);
 }
 
 rh-navigation-secondary > [slot='nav'] > li > rh-navigation-link {
@@ -311,20 +217,13 @@ rh-navigation-secondary > [slot='nav'] > li > rh-navigation-link {
   --_navigation-link-display: flex;
   --_navigation-link-inline-size: 100%;
   --_navigation-link-align-items: start;
-  --_navigation-link-padding:
-    /** Navigation slotted rh-navigation-link block padding */
-    var(--rh-space-lg, 16px)
-    /** Navigation slotted rh-navigation-link inline padding */
-    var(--rh-space-xl, 24px);
+  --_navigation-link-padding: var(--rh-space-lg, 16px) var(--rh-space-xl, 24px);
   --_navigation-link-font-weight: 500;
   --_navigation-link-text-decoration-line: none;
   --_navigation-link-color-hover:
-    /** Navigation slotted rh-navigation-link color */
     var(--rh-color-text-primary,
       light-dark(
-        /** Navigation slotted rh-navigation-link color for light scheme */
         var(--rh-color-text-primary-on-light, #151515),
-        /** Navigation slotted rh-navigation-link color for dark scheme */
         var(--rh-color-text-primary-on-dark, #ffffff)
       ));
 
@@ -336,25 +235,15 @@ rh-navigation-secondary > [slot='nav'] > li > rh-navigation-link {
     --_navigation-link-font-weight: 400;
     --_navigation-link-block-size: 100%;
     --_navigation-link-align-items: center;
-    --_navigation-link-padding:
-      0
-      /** Navigation link inline padding at viewport >= lg */
-      var(--rh-space-lg, 16px);
+    --_navigation-link-padding: 0 var(--rh-space-lg, 16px);
 
-    border-block-start:
-      /** Navigation link block-start border width at viewport >= lg */
-      var(--rh-border-width-lg, 3px)
-      solid
-      transparent;
+    border-block-start: var(--rh-border-width-lg, 3px) solid transparent;
 
     &:hover {
       border-block-start-color:
-        /** Navigation link hovered block-start accent color at viewport >= lg */
         var(--rh-color-text-brand,
           light-dark(
-            /** Navigation link hovered block-start accent for light scheme at viewport >= lg */
             var(--rh-color-text-brand-on-light, #ee0000),
-            /** Navigation link hovered block-start accent for dark scheme at viewport >= lg */
             var(--rh-color-text-brand-on-dark, #ee0000)
           ));
     }
@@ -363,7 +252,6 @@ rh-navigation-secondary > [slot='nav'] > li > rh-navigation-link {
 
 @media screen and (min-width: 768px) {
   rh-navigation-secondary > [slot='logo'] {
-    /** Navigation logo inline-start margin at viewport >= md */
     margin-inline-start: var(--rh-space-2xl, 32px);
   }
 }
@@ -378,7 +266,6 @@ rh-navigation-secondary > [slot='nav'] > li > rh-navigation-link {
   }
 
   rh-navigation-secondary > [slot='logo'] {
-    /** Navigation logo slot text size at viewport >= lg */
     font-size: var(--rh-font-size-body-text-lg, 1.125rem);
     margin-inline-start: 2rem;
   }
@@ -416,10 +303,7 @@ rh-navigation-secondary > [slot='nav'] > li > rh-navigation-link {
   rh-navigation-secondary-dropdown > a {
     height: 100%;
     font-weight: 400;
-    padding:
-      0
-      /** Navigation link inline spacing at viewport >= lg */
-      var(--rh-space-lg, 16px);
+    padding: 0 var(--rh-space-lg, 16px);
   }
 
   rh-navigation-secondary > [slot='nav'] > li > a:is(:focus-visible, :active),
@@ -427,7 +311,6 @@ rh-navigation-secondary > [slot='nav'] > li > rh-navigation-link {
   rh-navigation-secondary-dropdown > a[aria-expanded='true'],
   rh-navigation-secondary-dropdown > a:is(:focus-visible, :active),
   rh-navigation-secondary-dropdown > a:hover {
-    /** Navigation link and dropdown block-start accent color at viewport >= lg */
     border-block-start-color: var(--rh-color-text-brand-on-light, #ee0000);
   }
 
@@ -435,20 +318,16 @@ rh-navigation-secondary > [slot='nav'] > li > rh-navigation-link {
     display: flex;
     flex-direction: row-reverse;
     background-color: transparent;
-
-    /** Navigation CTA slot inline-end margin at viewport >= lg */
     margin-inline-end: var(--rh-space-2xl, 32px);
     padding: unset;
   }
 
   @media screen and (min-width: 1440px) {
     rh-navigation-secondary > [slot='logo'] {
-      /** Navigation logo slot inline-start margin at viewport >= 2xl */
       margin-inline-start: var(--rh-space-4xl, 64px);
     }
 
     rh-navigation-secondary > [slot='cta'] {
-      /** Navigation CTA slot inline-end margin at viewport >= 2xl */
       margin-inline-end: var(--rh-space-4xl, 64px);
     }
   }
