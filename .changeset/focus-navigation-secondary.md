@@ -2,4 +2,4 @@
 "@rhds/elements": patch
 ---
 
-`<rh-navigation-secondary>`: use `:focus-visible` and the shared focus ring token for focus indicators
+`<rh-navigation-secondary>`: corrected hover, focus, and active states
