@@ -14,9 +14,9 @@ Each tab is a focus stop. Pressing the <code>Arrow</code> keys moves the focus a
 
 <uxdot-example color-palette="lightest" width-adjustment="872px">
   <img alt="Image of horizontal tabs with diagrams of what happens when Arrow or Tab keys are pressed"
-       src="../tabs-a11y-keyboard-interactions.png"
+       src="../tabs-a11y-keyboard-interactions.svg"
        width="872"
-       height="618">
+       height="617">
 </uxdot-example>
 
 <rh-table>
