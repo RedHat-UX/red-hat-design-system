@@ -34,13 +34,12 @@ export default class IconsPage {
             width: 163.33px;
             flex-direction: column;
             flex-shrink: 0;
-            align-items: start;
+            align-items: center;
+            text-align: center;
             gap: var(--rh-space-md);
-            & rh-button::part(button) {
-              text-align: start;
-            }
-            & rh-icon {
-              margin-inline-start: var(--rh-space-lg);
+            & rh-button {
+              width: 100%;
+              max-width: 100%;
             }
           }
         }
