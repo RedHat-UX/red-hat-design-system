@@ -57,21 +57,6 @@ rh-navigation-secondary {
       color: var(--_nav-link-color);
     }
 
-    &:is(:focus-visible, :active) {
-      position: relative;
-      z-index: 1;
-      outline:
-        var(--rh-border-width-lg, 3px)
-        solid
-        var(--rh-color-border-focus,
-          light-dark(
-            var(--rh-color-border-focus-on-light, #0066cc),
-            var(--rh-color-border-focus-on-dark, #92c5f9)
-          ));
-      outline-offset: calc(-1 * var(--rh-border-width-lg, 3px));
-      border-radius: var(--rh-border-radius-default, 3px);
-    }
-
     &[aria-current='page'] {
       border-block-start-color:
         var(--rh-color-brand-red,
@@ -178,16 +163,49 @@ rh-navigation-secondary-dropdown > a:hover {
   color: var(--_nav-link-color) !important;
 }
 
-/* A click focuses the link without showing the ring. Keep it above the open panel. */
+rh-navigation-secondary > [slot='logo']:focus,
 rh-navigation-secondary > [slot='nav'] > li > a:focus,
 rh-navigation-secondary-dropdown > a:focus,
 rh-navigation-secondary-menu :is(ul, ol) a:focus {
   position: relative;
   z-index: 1;
+  outline: none;
+}
+
+rh-navigation-secondary > [slot='logo']:is(:focus-visible, :active):before,
+rh-navigation-secondary > [slot='nav'] > li > a:is(:focus-visible, :active):before,
+rh-navigation-secondary-dropdown > a:is(:focus-visible, :active):before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  transition: none;
+  inset-block: var(--_focus-ring-inset-block-start, 0) 0;
+  inset-inline:
+    var(--_focus-ring-inset-inline-start, 0)
+    var(--_focus-ring-inset-inline-end, 0);
+  border-radius: var(--rh-border-radius-default, 3px);
+  outline:
+    var(--rh-border-width-lg, 3px)
+    solid
+    var(--rh-color-border-focus,
+      light-dark(
+        var(--rh-color-border-focus-on-light, #0066cc),
+        var(--rh-color-border-focus-on-dark, #92c5f9)
+      ));
+  outline-offset: calc(-1 * var(--rh-border-width-lg, 3px));
 }
 
 rh-navigation-secondary > [slot='nav'] > li > a:is(:focus-visible, :active),
-rh-navigation-secondary-dropdown > a:is(:focus-visible, :active),
+rh-navigation-secondary-dropdown > a:is(:focus-visible, :active) {
+  --_focus-ring-inset-block-start: calc(-1 * var(--rh-border-width-lg, 3px));
+}
+
+rh-navigation-secondary-dropdown > a:is(:focus-visible, :active) {
+  --_focus-ring-inset-inline-start: calc(-1 * var(--rh-border-width-lg, 3px));
+  --_focus-ring-inset-inline-end: calc(-1 * var(--rh-border-width-sm, 1px));
+}
+
 rh-navigation-secondary-menu :is(ul, ol) a:is(:focus-visible, :active) {
   outline:
     var(--rh-border-width-lg, 3px)
@@ -287,9 +305,11 @@ rh-navigation-secondary > [slot='nav'] > li > rh-navigation-link {
     margin-inline-start: 2rem;
   }
 
-  /* The bar no longer scrolls here, so the ring can sit outside the link. */
-  rh-navigation-secondary > [slot='logo']:is(:focus-visible, :active) {
-    outline-offset: var(--rh-border-width-lg, 3px);
+  rh-navigation-secondary > [slot='nav'] > li > a:is(:focus-visible, :active),
+  rh-navigation-secondary-dropdown > a:is(:focus-visible, :active) {
+    --_focus-ring-inset-block-start: 0;
+    --_focus-ring-inset-inline-start: 0;
+    --_focus-ring-inset-inline-end: 0;
   }
 
   rh-navigation-secondary > [slot='mobile-menu'] {

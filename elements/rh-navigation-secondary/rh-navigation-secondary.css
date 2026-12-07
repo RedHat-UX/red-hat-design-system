@@ -137,6 +137,7 @@ rh-surface {
 }
 
 button {
+  position: relative;
   grid-area: menu;
   border: none;
   display: flex;
@@ -191,8 +192,16 @@ button[aria-expanded='true']:after {
 button:is(:focus-visible, :active) {
   /** Navigation menu toggle top accent color */
   border-block-start-color: var(--rh-color-text-brand-on-light, #ee0000);
+  outline: none;
+}
 
-  /** Navigation menu toggle focus indicator outline */
+button:is(:focus-visible, :active):before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  transition: none;
   outline:
     /** Navigation menu toggle focus indicator width */
     var(--rh-border-width-lg, 3px)
