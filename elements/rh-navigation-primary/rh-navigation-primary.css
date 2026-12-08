@@ -562,13 +562,20 @@
   block-size: var(--_navbar-height);
   z-index: 2;
 
-  /** Compact layout state for scripts, so the breakpoints live in CSS only */
+  /*
+   * Layout state sentinels (layout state flags) read by `rh-navigation-primary.ts`
+   * (`1` is true, `0` is false). The `@container` rules below own the
+   * breakpoints; these flags let the component mirror that state without
+   * duplicating the thresholds in JavaScript.
+   */
+
+  /* Compact layout, below 1200px */
   --_compact: 1;
 
-  /** Compact links menu state for scripts, so the breakpoints live in CSS only */
+  /* Compact links menu, below 1440px */
   --_links-compact: 1;
 
-  /** Links menu visibility for scripts, so the breakpoints live in CSS only */
+  /* Links menu toggle visible, at or above 320px */
   --_links-menu-visible: 0;
 
   @container navigation-primary (min-width: 320px) {
