@@ -553,8 +553,11 @@ _RhNavigationPrimary_linksMenuToggle = function _RhNavigationPrimary_linksMenuTo
             if (this.compact && this._hamburgerOpen) {
                 __classPrivateFieldGet(this, _RhNavigationPrimary_instances, "m", _RhNavigationPrimary_closeHamburger).call(this);
             }
-            // close any open primary dropdowns when links menu opens
-            __classPrivateFieldGet(this, _RhNavigationPrimary_instances, "m", _RhNavigationPrimary_closePrimaryDropdowns).call(this);
+            // Close open primary dropdowns only while the links menu is a popup. At
+            // desktop the links menu is inline, so an open dropdown stays open.
+            if (this.linksCompact) {
+                __classPrivateFieldGet(this, _RhNavigationPrimary_instances, "m", _RhNavigationPrimary_closePrimaryDropdowns).call(this);
+            }
             // close any open secondary dropdowns when links menu opens
             if (this.linksCompact && __classPrivateFieldGet(this, _RhNavigationPrimary_openSecondaryDropdowns, "f").size > 0) {
                 __classPrivateFieldGet(this, _RhNavigationPrimary_instances, "m", _RhNavigationPrimary_closeSecondaryDropdowns).call(this);
