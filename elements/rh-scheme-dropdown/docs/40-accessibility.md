@@ -50,8 +50,8 @@ Users should have the ability to move focus to each color scheme button using a 
 
 <uxdot-example color-palette="lightest">
   <img alt="A diagram showing a blue focus ring when tabbing to the control, then the focus ring after hitting arrow keys, and what the control looks like after hitting Enter or Space. See table below for more information."
-       src="../scheme-dropdown-a11y-keyboard-navigation.svg"
-       width="783"
+       src="../scheme-dropdown-a11y-keyboard-navigation.avif"
+       width="837"
        height="231">
 </uxdot-example>
 
@@ -74,9 +74,9 @@ The scheme dropdown receives focus first. When the menu is expanded, up and down
 
 <uxdot-example color-palette="lightest">
   <img alt="A collapsed and expanded scheme dropdown. Users tab to focus the control, then use their arrow keys to focus individual options."
-       src="../scheme-dropdown-a11y-focus-order.svg"
+       src="../scheme-dropdown-a11y-focus-order.avif"
        width="332"
-       height="192">
+       height="193">
 </uxdot-example>
 
 ## Touch targets
@@ -85,9 +85,9 @@ All interactive elements meet minimum touch target requirements.
 
 <uxdot-example color-palette="lightest">
   <img alt="A collapsed and expanded scheme dropdown with touch targets over the center of the control and each item in the control."
-       src="../scheme-dropdown-a11y-touch-targets.svg"
+       src="../scheme-dropdown-a11y-touch-targets.avif"
        width="299"
-       height="192">
+       height="193">
 </uxdot-example>
 
 {% include 'partials/accessibility/ariaguide.md' %}
