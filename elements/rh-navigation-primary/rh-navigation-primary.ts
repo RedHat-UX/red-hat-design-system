@@ -184,20 +184,15 @@ export class RhNavigationPrimary extends LitElement {
           return;
         }
         const {
-          compact: newState,
-          linksCompact: linksNewState,
+          compact,
+          linksCompact,
           linksMenuVisible,
         } = this.#readBreakpointState();
-        const oldState = this.compact;
-        if (oldState !== newState) {
-          this.compact = newState;
-          if (this.#openPrimaryDropdowns.size === 0
-            && this.#openSecondaryDropdowns.size === 0 && !this.compact) {
-            this.#closeOverlay();
-          }
+        if (this.compact !== compact) {
+          this.compact = compact;
         }
-        if (this.linksCompact !== linksNewState) {
-          this.linksCompact = linksNewState;
+        if (this.linksCompact !== linksCompact) {
+          this.linksCompact = linksCompact;
         }
         // Close links menu when its toggle is hidden by the container queries
         if (!linksMenuVisible && this._linksMenuOpen) {
@@ -708,6 +703,12 @@ export class RhNavigationPrimary extends LitElement {
     // transition into desktop
     if (oldVal && !newVal) {
       this.#openHamburger();
+      // The overlay was opened by the compact-mode menus; close it unless an
+      // open dropdown still needs it.
+      if (this.#openPrimaryDropdowns.size === 0
+        && this.#openSecondaryDropdowns.size === 0) {
+        this.#closeOverlay();
+      }
     }
     // transition into compact
     if (!oldVal && newVal) {
