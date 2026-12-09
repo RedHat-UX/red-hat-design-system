@@ -5761,28 +5761,33 @@ announce this content as the CTA label. For long words, supply wbr at appropriat
                 </tr>
                 <tr>
                   <td><code>--rh-cta-focus-container-outline-color</code></td>
-                  <td><p>Container outline color on keyboard focus</p></td>
+                  <td><p>Focus ring color override</p></td>
                   <td>
-                    <code>var(--rh-cta-focus-outline-color)</code>
+                    <code>var(--rh-color-border-focus)</code>
                   </td>
                 </tr>
                 <tr>
-                  <td><code>--rh-cta-focus-outline-color</code></td>
-                  <td><p>Focus indicator outline color</p></td>
+                  <td><code>--rh-cta-active-text-underline-offset</code></td>
+                  <td><p>Active text underline offset</p></td>
                   <td>
-                    <code>—</code>
+                    <code>var(--rh-cta-focus-text-underline-offset,
+      /** Hover text underline offset */
+      var(--rh-cta-hover-text-underline-offset))</code>
                   </td>
                 </tr>
                 <tr>
                   <td><code>--rh-cta-focus-text-underline-offset</code></td>
-                  <td><p>Focus text underline offset</p></td>
+                  <td><p>Focus text underline offset</p>
+<p>Focus text underline offset</p></td>
                   <td>
                     <code>var(--rh-cta-hover-text-underline-offset)</code>
                   </td>
                 </tr>
                 <tr>
                   <td><code>--rh-cta-hover-text-underline-offset</code></td>
-                  <td><p>Hover text underline offset</p></td>
+                  <td><p>Hover text underline offset</p>
+<p>Hover text underline offset</p>
+<p>Hover text underline offset</p></td>
                   <td>
                     <code>—</code>
                   </td>
@@ -5805,24 +5810,7 @@ announce this content as the CTA label. For long words, supply wbr at appropriat
                   <td><code>--rh-cta-active-container-background-color</code></td>
                   <td><p>Default active container background</p></td>
                   <td>
-                    <code data-color="#73bcf740" style="--color:#73bcf740">#73bcf740</code>
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>--rh-cta-focus-background-color</code></td>
-                  <td><p>Default focus background</p>
-<p>Primary variant focus background</p>
-<p>Secondary variant focus background for light scheme</p>
-<p>Secondary variant focus background for dark scheme</p></td>
-                  <td>
-                    <code>var(--rh-color-surface-dark, #383838)</code>
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>--rh-cta-active-color</code></td>
-                  <td><p>Secondary variant active text color</p></td>
-                  <td>
-                    <code>var(--rh-color-text-primary)</code>
+                    <code>transparent</code>
                   </td>
                 </tr>
                 <tr>
@@ -5833,16 +5821,6 @@ announce this content as the CTA label. For long words, supply wbr at appropriat
 <p>Brick variant background color</p></td>
                   <td>
                     <code>transparent</code>
-                  </td>
-                </tr>
-                <tr>
-                  <td><code>--rh-cta-border-color</code></td>
-                  <td><p>Default border color</p>
-<p>Primary variant border color</p>
-<p>Secondary variant border color</p>
-<p>Brick variant border color</p></td>
-                  <td>
-                    <code>var(--rh-color-border-subtle)</code>
                   </td>
                 </tr>
                 <tr>
@@ -5900,12 +5878,23 @@ announce this content as the CTA label. For long words, supply wbr at appropriat
                   </td>
                 </tr>
                 <tr>
+                  <td><code>--rh-cta-focus-background-color</code></td>
+                  <td><p>Default focus background</p>
+<p>Primary variant focus background</p>
+<p>Secondary variant focus background override</p>
+<p>Brick variant focus background override</p></td>
+                  <td>
+                    <code>var(--_hover-background-color)</code>
+                  </td>
+                </tr>
+                <tr>
                   <td><code>--rh-cta-focus-color</code></td>
                   <td><p>Default focus text color</p>
 <p>Primary variant focus text color</p>
+<p>Secondary variant focus text color override</p>
 <p>Brick variant focus text color</p></td>
                   <td>
-                    <code>var(--rh-color-interactive-primary-default)</code>
+                    <code>var(--_hover-color)</code>
                   </td>
                 </tr>
                 <tr>
@@ -5930,7 +5919,8 @@ announce this content as the CTA label. For long words, supply wbr at appropriat
                 </tr>
                 <tr>
                   <td><code>--rh-cta-focus-text-decoration</code></td>
-                  <td><p>Default focus text decoration</p>
+                  <td><p>Focus text decoration</p>
+<p>Default focus text decoration</p>
 <p>Primary variant focus text decoration</p>
 <p>Secondary variant focus text decoration</p>
 <p>Brick variant focus text decoration for light scheme</p>
@@ -5942,12 +5932,32 @@ announce this content as the CTA label. For long words, supply wbr at appropriat
                 <tr>
                   <td><code>--rh-cta-active-background-color</code></td>
                   <td><p>Primary variant active background color</p>
-<p>Secondary variant active background for light scheme</p>
-<p>Secondary variant active background for dark scheme</p>
+<p>Secondary variant active background override</p>
 <p>Brick variant active background for light scheme</p>
 <p>Brick variant active background for dark scheme</p></td>
                   <td>
                     <code>var(--rh-color-surface-darker, #1f1f1f)</code>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>--rh-cta-border-color</code></td>
+                  <td><p>Default border color</p>
+<p>Primary variant border color</p>
+<p>Secondary variant border color</p>
+<p>Secondary variant border color override</p>
+<p>Brick variant border color</p>
+<p>Brick variant border color override</p></td>
+                  <td>
+                    <code>var(--rh-color-border-subtle)</code>
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>--rh-cta-active-color</code></td>
+                  <td><p>Default active text color</p>
+<p>Secondary variant active text color override</p>
+<p>Brick variant active text color override</p></td>
+                  <td>
+                    <code>var(--_hover-color)</code>
                   </td>
                 </tr>
                 <tr>
@@ -5963,7 +5973,8 @@ announce this content as the CTA label. For long words, supply wbr at appropriat
                 </tr>
                 <tr>
                   <td><code>--rh-cta-active-text-decoration</code></td>
-                  <td><p>Default active text decoration</p>
+                  <td><p>Active text decoration</p>
+<p>Default active text decoration</p>
 <p>Brick variant active text decoration for light scheme</p>
 <p>Brick variant active text decoration for dark scheme</p></td>
                   <td>
@@ -6012,7 +6023,7 @@ announce this content as the CTA label. For long words, supply wbr at appropriat
           use rh-tag instead.
       -->
       <!--lit-node 3--><slot class=" neutral "></slot>
-    <!--/lit-part--></template>32</rh-badge></a>
+    <!--/lit-part--></template>31</rh-badge></a>
             </h3>
           </uxdot-copy-permalink>
           
@@ -6748,16 +6759,16 @@ announce this content as the CTA label. For long words, supply wbr at appropriat
                 </tr>
                 <tr>
                   <td>
-                    <a href="https://ux.redhat.com/tokens/border/#--rh-border-width-md">
-                      <code>--rh-border-width-md</code>
+                    <a href="https://ux.redhat.com/tokens/color/#--rh-color-border-focus">
+                      <code>--rh-color-border-focus</code>
                     </a>
                   </td>
                   <td>
-                    <p>Applies a 2px border width to at least 1 side of a container. It should be used to add emphasis or visual separation beyond a 1px border. Recommended for elements needing extra thickness like Alert or Progress stepper. It must be used to ensure hover, focus, and active states are discernible by more than color alone per WCAG. Applying to all 4 sides at once is optional.</p>
+                    <p>Focus ring color</p>
                   </td>
                   <td data-label="Copy">
       <div>
-        <uxdot-copy-button   class="icon-only" copy="var(--rh-border-width-md, 2px)"><template shadowroot="open" shadowrootmode="open"><style>button{color:inherit;border-radius:var(--rh-border-radius-default,3px);align-items:center;gap:var(--rh-space-xs,4px);padding-inline:var(--rh-space-xs,4px);background:0 0;border-width:0;display:inline-flex}code{padding:var(--rh-space-xs,4px) var(--rh-space-md,8px);background:light-dark(var(--rh-color-surface-light,#e0e0e0),var(--rh-color-surface-dark,#383838));font-size:var(--rh-font-size-code-md,1rem);font-weight:var(--rh-font-weight-code-regular,400);font-family:var(--rh-font-family-code,RedHatMono, "Red Hat Mono", "Courier New", Courier, monospace);line-height:var(--rh-line-height-code,1.5)}:host(.icon-only) code,:host(:empty) code,:is(rh-icon,#caption){display:none}:host(:state(--rendered)) button:is(:focus,:active,:hover),:host(:state(--rendered)) button:is(:focus,:active,:hover) code{color:var(--rh-color-text-primary);background:light-dark(var(--rh-color-blue-20,#b9dafc),var(--rh-color-blue-70,#036));opacity:1}:host(:state(--rendered)) :is(rh-icon,#caption){display:initial}.visually-hidden{clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;block-size:1px;inline-size:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}</style><!--lit-part zk+fFwx/8Tw=-->
+        <uxdot-copy-button   class="icon-only" copy="var(--rh-color-border-focus, undefined)"><template shadowroot="open" shadowrootmode="open"><style>button{color:inherit;border-radius:var(--rh-border-radius-default,3px);align-items:center;gap:var(--rh-space-xs,4px);padding-inline:var(--rh-space-xs,4px);background:0 0;border-width:0;display:inline-flex}code{padding:var(--rh-space-xs,4px) var(--rh-space-md,8px);background:light-dark(var(--rh-color-surface-light,#e0e0e0),var(--rh-color-surface-dark,#383838));font-size:var(--rh-font-size-code-md,1rem);font-weight:var(--rh-font-weight-code-regular,400);font-family:var(--rh-font-family-code,RedHatMono, "Red Hat Mono", "Courier New", Courier, monospace);line-height:var(--rh-line-height-code,1.5)}:host(.icon-only) code,:host(:empty) code,:is(rh-icon,#caption){display:none}:host(:state(--rendered)) button:is(:focus,:active,:hover),:host(:state(--rendered)) button:is(:focus,:active,:hover) code{color:var(--rh-color-text-primary);background:light-dark(var(--rh-color-blue-20,#b9dafc),var(--rh-color-blue-70,#036));opacity:1}:host(:state(--rendered)) :is(rh-icon,#caption){display:initial}.visually-hidden{clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;block-size:1px;inline-size:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}</style><!--lit-part zk+fFwx/8Tw=-->
       <!--lit-node 0--><rh-tooltip  position="left-start" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{display:inline}#container{--_floating-arrow-size:var(--rh-tooltip-arrow-size,11px);max-width:100%;display:inline-flex;position:relative}#tooltip,#tooltip:after{position:absolute}#tooltip{opacity:0;pointer-events:none;z-index:10000;transition:opacity 0s 0s, display 0s 0s allow-discrete;text-align:var(--_text-alignment,center);word-break:break-word;translate:var(--_floating-content-translate);transform:translateX(var(--_rh-tooltip-shake-x,0));will-change:opacity;width:max-content;line-height:var(--rh-line-height-body-text,1.5);box-shadow:var(--rh-box-shadow-sm,0 2px 4px 0 #15151533);max-width:var(--rh-tooltip-max-width,18.75rem);border-radius:var(--rh-border-radius-default,3px);padding-block: var(--rh-tooltip-content-padding-block-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-block-end,var(--rh-space-lg,16px));padding-inline: var(--rh-tooltip-content-padding-inline-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-inline-end,var(--rh-space-lg,16px));font-size:var(--rh-tooltip-content-font-size,var(--rh-font-size-body-text-sm,.875rem));color:light-dark( var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-light,#151515)), var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-dark,#fff)));background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:none;top:0;left:0}#tooltip.dark{color-scheme:dark}#tooltip.light{color-scheme:light}.initialized #tooltip{display:block}#tooltip:after{content:"";width:var(--_floating-arrow-size);height:var(--_floating-arrow-size);will-change:left top right bottom;background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:block;rotate:45deg}.open #tooltip{opacity:1;transition:opacity .3s cubic-bezier(.54, 1.5, .38, 1.11) .3s, display .3s .3s allow-discrete}@starting-style{.open #tooltip{opacity:0}}.left #tooltip:after{inset-inline-end:calc(-.5 * var(--_floating-arrow-size))}.top #tooltip:after{inset-block-end:calc(-.5 * var(--_floating-arrow-size))}.right #tooltip:after{inset-inline-start:calc(-.5 * var(--_floating-arrow-size))}.bottom #tooltip:after{inset-block-start:calc(-.5 * var(--_floating-arrow-size))}.left.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.top.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.right.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.bottom.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.left.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.top.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.right.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.bottom.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.left.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.top.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}.right.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.bottom.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}:host([position=left]),:host([position=right]){--_text-alignment:"start"}#container:dir(rtl).left #tooltip:after{inset-inline:calc(-.5 * var(--_floating-arrow-size)) auto}#container:dir(rtl).right #tooltip:after{inset-inline:auto calc(-.5 * var(--_floating-arrow-size))}</style><!--lit-part 98+Q3SU39hY=-->
       <!--lit-node 0--><div id="container"
            style=""
@@ -6781,7 +6792,7 @@ announce this content as the CTA label. For long words, supply wbr at appropriat
         </div>
       </div>
     <!--/lit-part--></template>
-        <span id="caption" slot="content"><!--lit-part-->var(--rh-border-width-md, 2px)<!--/lit-part--></span>
+        <span id="caption" slot="content"><!--lit-part-->var(--rh-color-border-focus, undefined)<!--/lit-part--></span>
         <!--lit-node 3--><button >
           <code><slot></slot></code>
           <slot name="extra-content"></slot>
@@ -6808,7 +6819,7 @@ announce this content as the CTA label. For long words, supply wbr at appropriat
             Full CSS Variable
           </span>
         </uxdot-copy-button>
-        <uxdot-copy-button    class="icon-only" copy="https://ux.redhat.com/tokens/border/#--rh-border-width-md" icon="link"><template shadowroot="open" shadowrootmode="open"><style>button{color:inherit;border-radius:var(--rh-border-radius-default,3px);align-items:center;gap:var(--rh-space-xs,4px);padding-inline:var(--rh-space-xs,4px);background:0 0;border-width:0;display:inline-flex}code{padding:var(--rh-space-xs,4px) var(--rh-space-md,8px);background:light-dark(var(--rh-color-surface-light,#e0e0e0),var(--rh-color-surface-dark,#383838));font-size:var(--rh-font-size-code-md,1rem);font-weight:var(--rh-font-weight-code-regular,400);font-family:var(--rh-font-family-code,RedHatMono, "Red Hat Mono", "Courier New", Courier, monospace);line-height:var(--rh-line-height-code,1.5)}:host(.icon-only) code,:host(:empty) code,:is(rh-icon,#caption){display:none}:host(:state(--rendered)) button:is(:focus,:active,:hover),:host(:state(--rendered)) button:is(:focus,:active,:hover) code{color:var(--rh-color-text-primary);background:light-dark(var(--rh-color-blue-20,#b9dafc),var(--rh-color-blue-70,#036));opacity:1}:host(:state(--rendered)) :is(rh-icon,#caption){display:initial}.visually-hidden{clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;block-size:1px;inline-size:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}</style><!--lit-part zk+fFwx/8Tw=-->
+        <uxdot-copy-button    class="icon-only" copy="https://ux.redhat.com/tokens/color/#--rh-color-border-focus" icon="link"><template shadowroot="open" shadowrootmode="open"><style>button{color:inherit;border-radius:var(--rh-border-radius-default,3px);align-items:center;gap:var(--rh-space-xs,4px);padding-inline:var(--rh-space-xs,4px);background:0 0;border-width:0;display:inline-flex}code{padding:var(--rh-space-xs,4px) var(--rh-space-md,8px);background:light-dark(var(--rh-color-surface-light,#e0e0e0),var(--rh-color-surface-dark,#383838));font-size:var(--rh-font-size-code-md,1rem);font-weight:var(--rh-font-weight-code-regular,400);font-family:var(--rh-font-family-code,RedHatMono, "Red Hat Mono", "Courier New", Courier, monospace);line-height:var(--rh-line-height-code,1.5)}:host(.icon-only) code,:host(:empty) code,:is(rh-icon,#caption){display:none}:host(:state(--rendered)) button:is(:focus,:active,:hover),:host(:state(--rendered)) button:is(:focus,:active,:hover) code{color:var(--rh-color-text-primary);background:light-dark(var(--rh-color-blue-20,#b9dafc),var(--rh-color-blue-70,#036));opacity:1}:host(:state(--rendered)) :is(rh-icon,#caption){display:initial}.visually-hidden{clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;block-size:1px;inline-size:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}</style><!--lit-part zk+fFwx/8Tw=-->
       <!--lit-node 0--><rh-tooltip  position="left-start" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{display:inline}#container{--_floating-arrow-size:var(--rh-tooltip-arrow-size,11px);max-width:100%;display:inline-flex;position:relative}#tooltip,#tooltip:after{position:absolute}#tooltip{opacity:0;pointer-events:none;z-index:10000;transition:opacity 0s 0s, display 0s 0s allow-discrete;text-align:var(--_text-alignment,center);word-break:break-word;translate:var(--_floating-content-translate);transform:translateX(var(--_rh-tooltip-shake-x,0));will-change:opacity;width:max-content;line-height:var(--rh-line-height-body-text,1.5);box-shadow:var(--rh-box-shadow-sm,0 2px 4px 0 #15151533);max-width:var(--rh-tooltip-max-width,18.75rem);border-radius:var(--rh-border-radius-default,3px);padding-block: var(--rh-tooltip-content-padding-block-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-block-end,var(--rh-space-lg,16px));padding-inline: var(--rh-tooltip-content-padding-inline-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-inline-end,var(--rh-space-lg,16px));font-size:var(--rh-tooltip-content-font-size,var(--rh-font-size-body-text-sm,.875rem));color:light-dark( var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-light,#151515)), var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-dark,#fff)));background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:none;top:0;left:0}#tooltip.dark{color-scheme:dark}#tooltip.light{color-scheme:light}.initialized #tooltip{display:block}#tooltip:after{content:"";width:var(--_floating-arrow-size);height:var(--_floating-arrow-size);will-change:left top right bottom;background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:block;rotate:45deg}.open #tooltip{opacity:1;transition:opacity .3s cubic-bezier(.54, 1.5, .38, 1.11) .3s, display .3s .3s allow-discrete}@starting-style{.open #tooltip{opacity:0}}.left #tooltip:after{inset-inline-end:calc(-.5 * var(--_floating-arrow-size))}.top #tooltip:after{inset-block-end:calc(-.5 * var(--_floating-arrow-size))}.right #tooltip:after{inset-inline-start:calc(-.5 * var(--_floating-arrow-size))}.bottom #tooltip:after{inset-block-start:calc(-.5 * var(--_floating-arrow-size))}.left.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.top.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.right.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.bottom.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.left.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.top.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.right.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.bottom.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.left.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.top.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}.right.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.bottom.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}:host([position=left]),:host([position=right]){--_text-alignment:"start"}#container:dir(rtl).left #tooltip:after{inset-inline:calc(-.5 * var(--_floating-arrow-size)) auto}#container:dir(rtl).right #tooltip:after{inset-inline:auto calc(-.5 * var(--_floating-arrow-size))}</style><!--lit-part 98+Q3SU39hY=-->
       <!--lit-node 0--><div id="container"
            style=""
@@ -6832,7 +6843,124 @@ announce this content as the CTA label. For long words, supply wbr at appropriat
         </div>
       </div>
     <!--/lit-part--></template>
-        <span id="caption" slot="content"><!--lit-part-->https://ux.redhat.com/tokens/border/#--rh-border-width-md<!--/lit-part--></span>
+        <span id="caption" slot="content"><!--lit-part-->https://ux.redhat.com/tokens/color/#--rh-color-border-focus<!--/lit-part--></span>
+        <!--lit-node 3--><button >
+          <code><slot></slot></code>
+          <slot name="extra-content"></slot>
+          <span class="visually-hidden">Click to copy</span>
+          <!--lit-node 8--><rh-icon    aria-hidden="true" set="ui" icon="link" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{aspect-ratio:1;place-content:center;line-height:0;display:inline-flex}#container{display:contents}svg{width: var(--rh-icon-size, var(--rh-size-icon-01,16px));fill:currentColor;aspect-ratio:1}.standard svg{width: var(--rh-icon-size, var(--rh-size-icon-04,40px))}.microns svg{min-width:8px;max-width:12px;width:var(--rh-icon-size,12px)}</style><!--lit-part fYEDUe8xiro=-->
+      <!--lit-node 0--><div id="container"
+           aria-hidden="true"
+           class=" ui "><!--lit-part 5v6yQu9Xxog=--><!-- © Red Hat, Inc. CC-BY-4.0 licensed --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M19.204 12.793c1.417 1.417 2.198 3.3 2.198 5.302s-.781 3.884-2.198 5.302l-5.398 5.41C12.378 30.223 10.494 31 8.497 31s-3.88-.778-5.304-2.19C.274 25.88.274 21.12 3.189 18.194l2.912-2.903a1 1 0 1 1 1.412 1.417l-2.91 2.9c-2.137 2.145-2.137 5.639.002 7.786a5.5 5.5 0 0 0 3.892 1.605c1.465 0 2.85-.572 3.896-1.61l5.396-5.407c1.04-1.04 1.613-2.421 1.613-3.888s-.573-2.849-1.612-3.888a5.356 5.356 0 0 0-1.267-.946 1 1 0 0 1 .947-1.762c.63.338 1.214.774 1.733 1.294Zm9.603-9.603C27.383 1.778 25.499 1 23.503 1s-3.881.778-5.309 2.193l-5.398 5.41c-1.417 1.417-2.198 3.3-2.198 5.302s.781 3.885 2.198 5.302c.52.52 1.104.956 1.733 1.294a1.001 1.001 0 0 0 .948-1.762 5.356 5.356 0 0 1-1.267-.946c-1.039-1.04-1.612-2.42-1.612-3.888s.573-2.848 1.613-3.888l5.396-5.407C20.654 3.572 22.038 3 23.503 3s2.849.572 3.892 1.605c2.139 2.147 2.139 5.642.002 7.786l-2.91 2.9a1 1 0 1 0 1.412 1.417l2.912-2.903c2.915-2.925 2.915-7.686-.004-10.616Z"/></svg><!--/lit-part--><!--
+           Container for the fallback (i.e. slotted) content
+        --><!--lit-node 3--><span part="fallback" hidden><!--
+          summary: Fallback content when icon fails to load
+          description: |
+            Displayed only when the icon SVG cannot be resolved.
+            Should contain meaningful text or an alternative image
+            for screen readers if the icon conveys information.
+            Hidden automatically when icon loads successfully.
+        --><slot></slot></span>
+      </div>
+    <!--/lit-part--></template></rh-icon>
+        </button>
+      </rh-tooltip>
+    <!--/lit-part--></template>
+          <span slot="extra-content" class="visually-hidden">
+            Permalink to this token
+          </span>
+        </uxdot-copy-button>
+      </div>
+    </td>
+                </tr>
+                <tr>
+                  <td>
+                    <a href="https://ux.redhat.com/tokens/border/#--rh-border-width-lg">
+                      <code>--rh-border-width-lg</code>
+                    </a>
+                  </td>
+                  <td>
+                    <p>Focus ring width</p>
+<p>Applies a 3px border width to 1 side of a container. It should be used for strong directional emphasis like indicating a current page, expanded, or selected state. Recommended for elements needing heavy visual weight like Accordion, Navigation, or Tabs. It must also be used for the focus indicator border per WCAG. Except for the focus indicator, it should not be applied to all 4 sides at once.</p>
+                  </td>
+                  <td data-label="Copy">
+      <div>
+        <uxdot-copy-button   class="icon-only" copy="var(--rh-border-width-lg, 3px)"><template shadowroot="open" shadowrootmode="open"><style>button{color:inherit;border-radius:var(--rh-border-radius-default,3px);align-items:center;gap:var(--rh-space-xs,4px);padding-inline:var(--rh-space-xs,4px);background:0 0;border-width:0;display:inline-flex}code{padding:var(--rh-space-xs,4px) var(--rh-space-md,8px);background:light-dark(var(--rh-color-surface-light,#e0e0e0),var(--rh-color-surface-dark,#383838));font-size:var(--rh-font-size-code-md,1rem);font-weight:var(--rh-font-weight-code-regular,400);font-family:var(--rh-font-family-code,RedHatMono, "Red Hat Mono", "Courier New", Courier, monospace);line-height:var(--rh-line-height-code,1.5)}:host(.icon-only) code,:host(:empty) code,:is(rh-icon,#caption){display:none}:host(:state(--rendered)) button:is(:focus,:active,:hover),:host(:state(--rendered)) button:is(:focus,:active,:hover) code{color:var(--rh-color-text-primary);background:light-dark(var(--rh-color-blue-20,#b9dafc),var(--rh-color-blue-70,#036));opacity:1}:host(:state(--rendered)) :is(rh-icon,#caption){display:initial}.visually-hidden{clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;block-size:1px;inline-size:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}</style><!--lit-part zk+fFwx/8Tw=-->
+      <!--lit-node 0--><rh-tooltip  position="left-start" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{display:inline}#container{--_floating-arrow-size:var(--rh-tooltip-arrow-size,11px);max-width:100%;display:inline-flex;position:relative}#tooltip,#tooltip:after{position:absolute}#tooltip{opacity:0;pointer-events:none;z-index:10000;transition:opacity 0s 0s, display 0s 0s allow-discrete;text-align:var(--_text-alignment,center);word-break:break-word;translate:var(--_floating-content-translate);transform:translateX(var(--_rh-tooltip-shake-x,0));will-change:opacity;width:max-content;line-height:var(--rh-line-height-body-text,1.5);box-shadow:var(--rh-box-shadow-sm,0 2px 4px 0 #15151533);max-width:var(--rh-tooltip-max-width,18.75rem);border-radius:var(--rh-border-radius-default,3px);padding-block: var(--rh-tooltip-content-padding-block-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-block-end,var(--rh-space-lg,16px));padding-inline: var(--rh-tooltip-content-padding-inline-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-inline-end,var(--rh-space-lg,16px));font-size:var(--rh-tooltip-content-font-size,var(--rh-font-size-body-text-sm,.875rem));color:light-dark( var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-light,#151515)), var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-dark,#fff)));background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:none;top:0;left:0}#tooltip.dark{color-scheme:dark}#tooltip.light{color-scheme:light}.initialized #tooltip{display:block}#tooltip:after{content:"";width:var(--_floating-arrow-size);height:var(--_floating-arrow-size);will-change:left top right bottom;background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:block;rotate:45deg}.open #tooltip{opacity:1;transition:opacity .3s cubic-bezier(.54, 1.5, .38, 1.11) .3s, display .3s .3s allow-discrete}@starting-style{.open #tooltip{opacity:0}}.left #tooltip:after{inset-inline-end:calc(-.5 * var(--_floating-arrow-size))}.top #tooltip:after{inset-block-end:calc(-.5 * var(--_floating-arrow-size))}.right #tooltip:after{inset-inline-start:calc(-.5 * var(--_floating-arrow-size))}.bottom #tooltip:after{inset-block-start:calc(-.5 * var(--_floating-arrow-size))}.left.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.top.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.right.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.bottom.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.left.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.top.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.right.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.bottom.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.left.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.top.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}.right.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.bottom.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}:host([position=left]),:host([position=right]){--_text-alignment:"start"}#container:dir(rtl).left #tooltip:after{inset-inline:calc(-.5 * var(--_floating-arrow-size)) auto}#container:dir(rtl).right #tooltip:after{inset-inline:auto calc(-.5 * var(--_floating-arrow-size))}</style><!--lit-part 98+Q3SU39hY=-->
+      <!--lit-node 0--><div id="container"
+           style=""
+           class=" center ">
+        <div id="invoker">
+          <!-- summary: Invoking element
+               description: |
+                 Place the invoking element here, i.e. the element which
+                 when hovered or focused causes the tooltip to display.
+                 Must be inline, focusable content so that keyboard and
+                 screen reader users can activate the tooltip. -->
+          <slot id="invoker-slot"></slot>
+        </div>
+        <!--lit-node 4--><div id="tooltip" role="status" class=" dark ">
+          <!-- summary: Tooltip content
+               description: |
+                 Place tooltip content here. Overrides the `content`
+                 attribute. Content is announced to screen readers via
+                 a live region unless the `silent` attribute is set. -->
+          <slot id="content" name="content"><!--lit-part--><!--/lit-part--></slot>
+        </div>
+      </div>
+    <!--/lit-part--></template>
+        <span id="caption" slot="content"><!--lit-part-->var(--rh-border-width-lg, 3px)<!--/lit-part--></span>
+        <!--lit-node 3--><button >
+          <code><slot></slot></code>
+          <slot name="extra-content"></slot>
+          <span class="visually-hidden">Click to copy</span>
+          <!--lit-node 8--><rh-icon    aria-hidden="true" set="ui" icon="copy" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{aspect-ratio:1;place-content:center;line-height:0;display:inline-flex}#container{display:contents}svg{width: var(--rh-icon-size, var(--rh-size-icon-01,16px));fill:currentColor;aspect-ratio:1}.standard svg{width: var(--rh-icon-size, var(--rh-size-icon-04,40px))}.microns svg{min-width:8px;max-width:12px;width:var(--rh-icon-size,12px)}</style><!--lit-part fYEDUe8xiro=-->
+      <!--lit-node 0--><div id="container"
+           aria-hidden="true"
+           class=" ui "><!--lit-part giAImwWJlo8=--><!-- © Red Hat, Inc. CC-BY-4.0 licensed --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M28 7v22.607c0 .768-.622 1.393-1.387 1.393H10a1 1 0 1 1 0-2h16V7a1 1 0 1 1 2 0Zm-6.5 19h-16c-.827 0-1.5-.673-1.5-1.5V8a1.001 1.001 0 0 1 .294-.708l5.998-5.998A1.001 1.001 0 0 1 11 1h10.5c.827 0 1.5.673 1.5 1.5v22c0 .827-.673 1.5-1.5 1.5ZM7.414 7H10V4.414L7.414 7ZM21 3h-9v4.614C12 8.378 11.378 9 10.613 9H6v15h15V3Z"/></svg><!--/lit-part--><!--
+           Container for the fallback (i.e. slotted) content
+        --><!--lit-node 3--><span part="fallback" hidden><!--
+          summary: Fallback content when icon fails to load
+          description: |
+            Displayed only when the icon SVG cannot be resolved.
+            Should contain meaningful text or an alternative image
+            for screen readers if the icon conveys information.
+            Hidden automatically when icon loads successfully.
+        --><slot></slot></span>
+      </div>
+    <!--/lit-part--></template></rh-icon>
+        </button>
+      </rh-tooltip>
+    <!--/lit-part--></template>
+          <span slot="extra-content" class="visually-hidden">
+            Full CSS Variable
+          </span>
+        </uxdot-copy-button>
+        <uxdot-copy-button    class="icon-only" copy="https://ux.redhat.com/tokens/border/#--rh-border-width-lg" icon="link"><template shadowroot="open" shadowrootmode="open"><style>button{color:inherit;border-radius:var(--rh-border-radius-default,3px);align-items:center;gap:var(--rh-space-xs,4px);padding-inline:var(--rh-space-xs,4px);background:0 0;border-width:0;display:inline-flex}code{padding:var(--rh-space-xs,4px) var(--rh-space-md,8px);background:light-dark(var(--rh-color-surface-light,#e0e0e0),var(--rh-color-surface-dark,#383838));font-size:var(--rh-font-size-code-md,1rem);font-weight:var(--rh-font-weight-code-regular,400);font-family:var(--rh-font-family-code,RedHatMono, "Red Hat Mono", "Courier New", Courier, monospace);line-height:var(--rh-line-height-code,1.5)}:host(.icon-only) code,:host(:empty) code,:is(rh-icon,#caption){display:none}:host(:state(--rendered)) button:is(:focus,:active,:hover),:host(:state(--rendered)) button:is(:focus,:active,:hover) code{color:var(--rh-color-text-primary);background:light-dark(var(--rh-color-blue-20,#b9dafc),var(--rh-color-blue-70,#036));opacity:1}:host(:state(--rendered)) :is(rh-icon,#caption){display:initial}.visually-hidden{clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;block-size:1px;inline-size:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}</style><!--lit-part zk+fFwx/8Tw=-->
+      <!--lit-node 0--><rh-tooltip  position="left-start" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{display:inline}#container{--_floating-arrow-size:var(--rh-tooltip-arrow-size,11px);max-width:100%;display:inline-flex;position:relative}#tooltip,#tooltip:after{position:absolute}#tooltip{opacity:0;pointer-events:none;z-index:10000;transition:opacity 0s 0s, display 0s 0s allow-discrete;text-align:var(--_text-alignment,center);word-break:break-word;translate:var(--_floating-content-translate);transform:translateX(var(--_rh-tooltip-shake-x,0));will-change:opacity;width:max-content;line-height:var(--rh-line-height-body-text,1.5);box-shadow:var(--rh-box-shadow-sm,0 2px 4px 0 #15151533);max-width:var(--rh-tooltip-max-width,18.75rem);border-radius:var(--rh-border-radius-default,3px);padding-block: var(--rh-tooltip-content-padding-block-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-block-end,var(--rh-space-lg,16px));padding-inline: var(--rh-tooltip-content-padding-inline-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-inline-end,var(--rh-space-lg,16px));font-size:var(--rh-tooltip-content-font-size,var(--rh-font-size-body-text-sm,.875rem));color:light-dark( var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-light,#151515)), var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-dark,#fff)));background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:none;top:0;left:0}#tooltip.dark{color-scheme:dark}#tooltip.light{color-scheme:light}.initialized #tooltip{display:block}#tooltip:after{content:"";width:var(--_floating-arrow-size);height:var(--_floating-arrow-size);will-change:left top right bottom;background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:block;rotate:45deg}.open #tooltip{opacity:1;transition:opacity .3s cubic-bezier(.54, 1.5, .38, 1.11) .3s, display .3s .3s allow-discrete}@starting-style{.open #tooltip{opacity:0}}.left #tooltip:after{inset-inline-end:calc(-.5 * var(--_floating-arrow-size))}.top #tooltip:after{inset-block-end:calc(-.5 * var(--_floating-arrow-size))}.right #tooltip:after{inset-inline-start:calc(-.5 * var(--_floating-arrow-size))}.bottom #tooltip:after{inset-block-start:calc(-.5 * var(--_floating-arrow-size))}.left.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.top.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.right.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.bottom.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.left.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.top.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.right.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.bottom.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.left.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.top.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}.right.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.bottom.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}:host([position=left]),:host([position=right]){--_text-alignment:"start"}#container:dir(rtl).left #tooltip:after{inset-inline:calc(-.5 * var(--_floating-arrow-size)) auto}#container:dir(rtl).right #tooltip:after{inset-inline:auto calc(-.5 * var(--_floating-arrow-size))}</style><!--lit-part 98+Q3SU39hY=-->
+      <!--lit-node 0--><div id="container"
+           style=""
+           class=" center ">
+        <div id="invoker">
+          <!-- summary: Invoking element
+               description: |
+                 Place the invoking element here, i.e. the element which
+                 when hovered or focused causes the tooltip to display.
+                 Must be inline, focusable content so that keyboard and
+                 screen reader users can activate the tooltip. -->
+          <slot id="invoker-slot"></slot>
+        </div>
+        <!--lit-node 4--><div id="tooltip" role="status" class=" dark ">
+          <!-- summary: Tooltip content
+               description: |
+                 Place tooltip content here. Overrides the `content`
+                 attribute. Content is announced to screen readers via
+                 a live region unless the `silent` attribute is set. -->
+          <slot id="content" name="content"><!--lit-part--><!--/lit-part--></slot>
+        </div>
+      </div>
+    <!--/lit-part--></template>
+        <span id="caption" slot="content"><!--lit-part-->https://ux.redhat.com/tokens/border/#--rh-border-width-lg<!--/lit-part--></span>
         <!--lit-node 3--><button >
           <code><slot></slot></code>
           <slot name="extra-content"></slot>
@@ -7911,6 +8039,122 @@ announce this content as the CTA label. For long words, supply wbr at appropriat
                 </tr>
                 <tr>
                   <td>
+                    <a href="https://ux.redhat.com/tokens/color/#--rh-color-surface-lightest">
+                      <code>--rh-color-surface-lightest</code>
+                    </a>
+                  </td>
+                  <td>
+                    <p>Primary surface (light theme)</p>
+                  </td>
+                  <td data-label="Copy">
+      <div>
+        <uxdot-copy-button   class="icon-only" copy="var(--rh-color-surface-lightest, #ffffff)"><template shadowroot="open" shadowrootmode="open"><style>button{color:inherit;border-radius:var(--rh-border-radius-default,3px);align-items:center;gap:var(--rh-space-xs,4px);padding-inline:var(--rh-space-xs,4px);background:0 0;border-width:0;display:inline-flex}code{padding:var(--rh-space-xs,4px) var(--rh-space-md,8px);background:light-dark(var(--rh-color-surface-light,#e0e0e0),var(--rh-color-surface-dark,#383838));font-size:var(--rh-font-size-code-md,1rem);font-weight:var(--rh-font-weight-code-regular,400);font-family:var(--rh-font-family-code,RedHatMono, "Red Hat Mono", "Courier New", Courier, monospace);line-height:var(--rh-line-height-code,1.5)}:host(.icon-only) code,:host(:empty) code,:is(rh-icon,#caption){display:none}:host(:state(--rendered)) button:is(:focus,:active,:hover),:host(:state(--rendered)) button:is(:focus,:active,:hover) code{color:var(--rh-color-text-primary);background:light-dark(var(--rh-color-blue-20,#b9dafc),var(--rh-color-blue-70,#036));opacity:1}:host(:state(--rendered)) :is(rh-icon,#caption){display:initial}.visually-hidden{clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;block-size:1px;inline-size:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}</style><!--lit-part zk+fFwx/8Tw=-->
+      <!--lit-node 0--><rh-tooltip  position="left-start" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{display:inline}#container{--_floating-arrow-size:var(--rh-tooltip-arrow-size,11px);max-width:100%;display:inline-flex;position:relative}#tooltip,#tooltip:after{position:absolute}#tooltip{opacity:0;pointer-events:none;z-index:10000;transition:opacity 0s 0s, display 0s 0s allow-discrete;text-align:var(--_text-alignment,center);word-break:break-word;translate:var(--_floating-content-translate);transform:translateX(var(--_rh-tooltip-shake-x,0));will-change:opacity;width:max-content;line-height:var(--rh-line-height-body-text,1.5);box-shadow:var(--rh-box-shadow-sm,0 2px 4px 0 #15151533);max-width:var(--rh-tooltip-max-width,18.75rem);border-radius:var(--rh-border-radius-default,3px);padding-block: var(--rh-tooltip-content-padding-block-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-block-end,var(--rh-space-lg,16px));padding-inline: var(--rh-tooltip-content-padding-inline-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-inline-end,var(--rh-space-lg,16px));font-size:var(--rh-tooltip-content-font-size,var(--rh-font-size-body-text-sm,.875rem));color:light-dark( var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-light,#151515)), var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-dark,#fff)));background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:none;top:0;left:0}#tooltip.dark{color-scheme:dark}#tooltip.light{color-scheme:light}.initialized #tooltip{display:block}#tooltip:after{content:"";width:var(--_floating-arrow-size);height:var(--_floating-arrow-size);will-change:left top right bottom;background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:block;rotate:45deg}.open #tooltip{opacity:1;transition:opacity .3s cubic-bezier(.54, 1.5, .38, 1.11) .3s, display .3s .3s allow-discrete}@starting-style{.open #tooltip{opacity:0}}.left #tooltip:after{inset-inline-end:calc(-.5 * var(--_floating-arrow-size))}.top #tooltip:after{inset-block-end:calc(-.5 * var(--_floating-arrow-size))}.right #tooltip:after{inset-inline-start:calc(-.5 * var(--_floating-arrow-size))}.bottom #tooltip:after{inset-block-start:calc(-.5 * var(--_floating-arrow-size))}.left.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.top.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.right.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.bottom.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.left.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.top.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.right.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.bottom.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.left.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.top.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}.right.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.bottom.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}:host([position=left]),:host([position=right]){--_text-alignment:"start"}#container:dir(rtl).left #tooltip:after{inset-inline:calc(-.5 * var(--_floating-arrow-size)) auto}#container:dir(rtl).right #tooltip:after{inset-inline:auto calc(-.5 * var(--_floating-arrow-size))}</style><!--lit-part 98+Q3SU39hY=-->
+      <!--lit-node 0--><div id="container"
+           style=""
+           class=" center ">
+        <div id="invoker">
+          <!-- summary: Invoking element
+               description: |
+                 Place the invoking element here, i.e. the element which
+                 when hovered or focused causes the tooltip to display.
+                 Must be inline, focusable content so that keyboard and
+                 screen reader users can activate the tooltip. -->
+          <slot id="invoker-slot"></slot>
+        </div>
+        <!--lit-node 4--><div id="tooltip" role="status" class=" dark ">
+          <!-- summary: Tooltip content
+               description: |
+                 Place tooltip content here. Overrides the `content`
+                 attribute. Content is announced to screen readers via
+                 a live region unless the `silent` attribute is set. -->
+          <slot id="content" name="content"><!--lit-part--><!--/lit-part--></slot>
+        </div>
+      </div>
+    <!--/lit-part--></template>
+        <span id="caption" slot="content"><!--lit-part-->var(--rh-color-surface-lightest, #ffffff)<!--/lit-part--></span>
+        <!--lit-node 3--><button >
+          <code><slot></slot></code>
+          <slot name="extra-content"></slot>
+          <span class="visually-hidden">Click to copy</span>
+          <!--lit-node 8--><rh-icon    aria-hidden="true" set="ui" icon="copy" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{aspect-ratio:1;place-content:center;line-height:0;display:inline-flex}#container{display:contents}svg{width: var(--rh-icon-size, var(--rh-size-icon-01,16px));fill:currentColor;aspect-ratio:1}.standard svg{width: var(--rh-icon-size, var(--rh-size-icon-04,40px))}.microns svg{min-width:8px;max-width:12px;width:var(--rh-icon-size,12px)}</style><!--lit-part fYEDUe8xiro=-->
+      <!--lit-node 0--><div id="container"
+           aria-hidden="true"
+           class=" ui "><!--lit-part giAImwWJlo8=--><!-- © Red Hat, Inc. CC-BY-4.0 licensed --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M28 7v22.607c0 .768-.622 1.393-1.387 1.393H10a1 1 0 1 1 0-2h16V7a1 1 0 1 1 2 0Zm-6.5 19h-16c-.827 0-1.5-.673-1.5-1.5V8a1.001 1.001 0 0 1 .294-.708l5.998-5.998A1.001 1.001 0 0 1 11 1h10.5c.827 0 1.5.673 1.5 1.5v22c0 .827-.673 1.5-1.5 1.5ZM7.414 7H10V4.414L7.414 7ZM21 3h-9v4.614C12 8.378 11.378 9 10.613 9H6v15h15V3Z"/></svg><!--/lit-part--><!--
+           Container for the fallback (i.e. slotted) content
+        --><!--lit-node 3--><span part="fallback" hidden><!--
+          summary: Fallback content when icon fails to load
+          description: |
+            Displayed only when the icon SVG cannot be resolved.
+            Should contain meaningful text or an alternative image
+            for screen readers if the icon conveys information.
+            Hidden automatically when icon loads successfully.
+        --><slot></slot></span>
+      </div>
+    <!--/lit-part--></template></rh-icon>
+        </button>
+      </rh-tooltip>
+    <!--/lit-part--></template>
+          <span slot="extra-content" class="visually-hidden">
+            Full CSS Variable
+          </span>
+        </uxdot-copy-button>
+        <uxdot-copy-button    class="icon-only" copy="https://ux.redhat.com/tokens/color/#--rh-color-surface-lightest" icon="link"><template shadowroot="open" shadowrootmode="open"><style>button{color:inherit;border-radius:var(--rh-border-radius-default,3px);align-items:center;gap:var(--rh-space-xs,4px);padding-inline:var(--rh-space-xs,4px);background:0 0;border-width:0;display:inline-flex}code{padding:var(--rh-space-xs,4px) var(--rh-space-md,8px);background:light-dark(var(--rh-color-surface-light,#e0e0e0),var(--rh-color-surface-dark,#383838));font-size:var(--rh-font-size-code-md,1rem);font-weight:var(--rh-font-weight-code-regular,400);font-family:var(--rh-font-family-code,RedHatMono, "Red Hat Mono", "Courier New", Courier, monospace);line-height:var(--rh-line-height-code,1.5)}:host(.icon-only) code,:host(:empty) code,:is(rh-icon,#caption){display:none}:host(:state(--rendered)) button:is(:focus,:active,:hover),:host(:state(--rendered)) button:is(:focus,:active,:hover) code{color:var(--rh-color-text-primary);background:light-dark(var(--rh-color-blue-20,#b9dafc),var(--rh-color-blue-70,#036));opacity:1}:host(:state(--rendered)) :is(rh-icon,#caption){display:initial}.visually-hidden{clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;block-size:1px;inline-size:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}</style><!--lit-part zk+fFwx/8Tw=-->
+      <!--lit-node 0--><rh-tooltip  position="left-start" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{display:inline}#container{--_floating-arrow-size:var(--rh-tooltip-arrow-size,11px);max-width:100%;display:inline-flex;position:relative}#tooltip,#tooltip:after{position:absolute}#tooltip{opacity:0;pointer-events:none;z-index:10000;transition:opacity 0s 0s, display 0s 0s allow-discrete;text-align:var(--_text-alignment,center);word-break:break-word;translate:var(--_floating-content-translate);transform:translateX(var(--_rh-tooltip-shake-x,0));will-change:opacity;width:max-content;line-height:var(--rh-line-height-body-text,1.5);box-shadow:var(--rh-box-shadow-sm,0 2px 4px 0 #15151533);max-width:var(--rh-tooltip-max-width,18.75rem);border-radius:var(--rh-border-radius-default,3px);padding-block: var(--rh-tooltip-content-padding-block-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-block-end,var(--rh-space-lg,16px));padding-inline: var(--rh-tooltip-content-padding-inline-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-inline-end,var(--rh-space-lg,16px));font-size:var(--rh-tooltip-content-font-size,var(--rh-font-size-body-text-sm,.875rem));color:light-dark( var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-light,#151515)), var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-dark,#fff)));background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:none;top:0;left:0}#tooltip.dark{color-scheme:dark}#tooltip.light{color-scheme:light}.initialized #tooltip{display:block}#tooltip:after{content:"";width:var(--_floating-arrow-size);height:var(--_floating-arrow-size);will-change:left top right bottom;background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:block;rotate:45deg}.open #tooltip{opacity:1;transition:opacity .3s cubic-bezier(.54, 1.5, .38, 1.11) .3s, display .3s .3s allow-discrete}@starting-style{.open #tooltip{opacity:0}}.left #tooltip:after{inset-inline-end:calc(-.5 * var(--_floating-arrow-size))}.top #tooltip:after{inset-block-end:calc(-.5 * var(--_floating-arrow-size))}.right #tooltip:after{inset-inline-start:calc(-.5 * var(--_floating-arrow-size))}.bottom #tooltip:after{inset-block-start:calc(-.5 * var(--_floating-arrow-size))}.left.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.top.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.right.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.bottom.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.left.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.top.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.right.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.bottom.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.left.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.top.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}.right.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.bottom.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}:host([position=left]),:host([position=right]){--_text-alignment:"start"}#container:dir(rtl).left #tooltip:after{inset-inline:calc(-.5 * var(--_floating-arrow-size)) auto}#container:dir(rtl).right #tooltip:after{inset-inline:auto calc(-.5 * var(--_floating-arrow-size))}</style><!--lit-part 98+Q3SU39hY=-->
+      <!--lit-node 0--><div id="container"
+           style=""
+           class=" center ">
+        <div id="invoker">
+          <!-- summary: Invoking element
+               description: |
+                 Place the invoking element here, i.e. the element which
+                 when hovered or focused causes the tooltip to display.
+                 Must be inline, focusable content so that keyboard and
+                 screen reader users can activate the tooltip. -->
+          <slot id="invoker-slot"></slot>
+        </div>
+        <!--lit-node 4--><div id="tooltip" role="status" class=" dark ">
+          <!-- summary: Tooltip content
+               description: |
+                 Place tooltip content here. Overrides the `content`
+                 attribute. Content is announced to screen readers via
+                 a live region unless the `silent` attribute is set. -->
+          <slot id="content" name="content"><!--lit-part--><!--/lit-part--></slot>
+        </div>
+      </div>
+    <!--/lit-part--></template>
+        <span id="caption" slot="content"><!--lit-part-->https://ux.redhat.com/tokens/color/#--rh-color-surface-lightest<!--/lit-part--></span>
+        <!--lit-node 3--><button >
+          <code><slot></slot></code>
+          <slot name="extra-content"></slot>
+          <span class="visually-hidden">Click to copy</span>
+          <!--lit-node 8--><rh-icon    aria-hidden="true" set="ui" icon="link" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{aspect-ratio:1;place-content:center;line-height:0;display:inline-flex}#container{display:contents}svg{width: var(--rh-icon-size, var(--rh-size-icon-01,16px));fill:currentColor;aspect-ratio:1}.standard svg{width: var(--rh-icon-size, var(--rh-size-icon-04,40px))}.microns svg{min-width:8px;max-width:12px;width:var(--rh-icon-size,12px)}</style><!--lit-part fYEDUe8xiro=-->
+      <!--lit-node 0--><div id="container"
+           aria-hidden="true"
+           class=" ui "><!--lit-part 5v6yQu9Xxog=--><!-- © Red Hat, Inc. CC-BY-4.0 licensed --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M19.204 12.793c1.417 1.417 2.198 3.3 2.198 5.302s-.781 3.884-2.198 5.302l-5.398 5.41C12.378 30.223 10.494 31 8.497 31s-3.88-.778-5.304-2.19C.274 25.88.274 21.12 3.189 18.194l2.912-2.903a1 1 0 1 1 1.412 1.417l-2.91 2.9c-2.137 2.145-2.137 5.639.002 7.786a5.5 5.5 0 0 0 3.892 1.605c1.465 0 2.85-.572 3.896-1.61l5.396-5.407c1.04-1.04 1.613-2.421 1.613-3.888s-.573-2.849-1.612-3.888a5.356 5.356 0 0 0-1.267-.946 1 1 0 0 1 .947-1.762c.63.338 1.214.774 1.733 1.294Zm9.603-9.603C27.383 1.778 25.499 1 23.503 1s-3.881.778-5.309 2.193l-5.398 5.41c-1.417 1.417-2.198 3.3-2.198 5.302s.781 3.885 2.198 5.302c.52.52 1.104.956 1.733 1.294a1.001 1.001 0 0 0 .948-1.762 5.356 5.356 0 0 1-1.267-.946c-1.039-1.04-1.612-2.42-1.612-3.888s.573-2.848 1.613-3.888l5.396-5.407C20.654 3.572 22.038 3 23.503 3s2.849.572 3.892 1.605c2.139 2.147 2.139 5.642.002 7.786l-2.91 2.9a1 1 0 1 0 1.412 1.417l2.912-2.903c2.915-2.925 2.915-7.686-.004-10.616Z"/></svg><!--/lit-part--><!--
+           Container for the fallback (i.e. slotted) content
+        --><!--lit-node 3--><span part="fallback" hidden><!--
+          summary: Fallback content when icon fails to load
+          description: |
+            Displayed only when the icon SVG cannot be resolved.
+            Should contain meaningful text or an alternative image
+            for screen readers if the icon conveys information.
+            Hidden automatically when icon loads successfully.
+        --><slot></slot></span>
+      </div>
+    <!--/lit-part--></template></rh-icon>
+        </button>
+      </rh-tooltip>
+    <!--/lit-part--></template>
+          <span slot="extra-content" class="visually-hidden">
+            Permalink to this token
+          </span>
+        </uxdot-copy-button>
+      </div>
+    </td>
+                </tr>
+                <tr>
+                  <td>
                     <a href="https://ux.redhat.com/tokens/typography/#--rh-color-text-primary-on-dark">
                       <code>--rh-color-text-primary-on-dark</code>
                     </a>
@@ -8143,244 +8387,12 @@ announce this content as the CTA label. For long words, supply wbr at appropriat
                 </tr>
                 <tr>
                   <td>
-                    <a href="https://ux.redhat.com/tokens/color/#--rh-color-surface-dark">
-                      <code>--rh-color-surface-dark</code>
-                    </a>
-                  </td>
-                  <td>
-                    <p>Tertiary surface (dark theme)</p>
-                  </td>
-                  <td data-label="Copy">
-      <div>
-        <uxdot-copy-button   class="icon-only" copy="var(--rh-color-surface-dark, #383838)"><template shadowroot="open" shadowrootmode="open"><style>button{color:inherit;border-radius:var(--rh-border-radius-default,3px);align-items:center;gap:var(--rh-space-xs,4px);padding-inline:var(--rh-space-xs,4px);background:0 0;border-width:0;display:inline-flex}code{padding:var(--rh-space-xs,4px) var(--rh-space-md,8px);background:light-dark(var(--rh-color-surface-light,#e0e0e0),var(--rh-color-surface-dark,#383838));font-size:var(--rh-font-size-code-md,1rem);font-weight:var(--rh-font-weight-code-regular,400);font-family:var(--rh-font-family-code,RedHatMono, "Red Hat Mono", "Courier New", Courier, monospace);line-height:var(--rh-line-height-code,1.5)}:host(.icon-only) code,:host(:empty) code,:is(rh-icon,#caption){display:none}:host(:state(--rendered)) button:is(:focus,:active,:hover),:host(:state(--rendered)) button:is(:focus,:active,:hover) code{color:var(--rh-color-text-primary);background:light-dark(var(--rh-color-blue-20,#b9dafc),var(--rh-color-blue-70,#036));opacity:1}:host(:state(--rendered)) :is(rh-icon,#caption){display:initial}.visually-hidden{clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;block-size:1px;inline-size:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}</style><!--lit-part zk+fFwx/8Tw=-->
-      <!--lit-node 0--><rh-tooltip  position="left-start" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{display:inline}#container{--_floating-arrow-size:var(--rh-tooltip-arrow-size,11px);max-width:100%;display:inline-flex;position:relative}#tooltip,#tooltip:after{position:absolute}#tooltip{opacity:0;pointer-events:none;z-index:10000;transition:opacity 0s 0s, display 0s 0s allow-discrete;text-align:var(--_text-alignment,center);word-break:break-word;translate:var(--_floating-content-translate);transform:translateX(var(--_rh-tooltip-shake-x,0));will-change:opacity;width:max-content;line-height:var(--rh-line-height-body-text,1.5);box-shadow:var(--rh-box-shadow-sm,0 2px 4px 0 #15151533);max-width:var(--rh-tooltip-max-width,18.75rem);border-radius:var(--rh-border-radius-default,3px);padding-block: var(--rh-tooltip-content-padding-block-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-block-end,var(--rh-space-lg,16px));padding-inline: var(--rh-tooltip-content-padding-inline-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-inline-end,var(--rh-space-lg,16px));font-size:var(--rh-tooltip-content-font-size,var(--rh-font-size-body-text-sm,.875rem));color:light-dark( var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-light,#151515)), var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-dark,#fff)));background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:none;top:0;left:0}#tooltip.dark{color-scheme:dark}#tooltip.light{color-scheme:light}.initialized #tooltip{display:block}#tooltip:after{content:"";width:var(--_floating-arrow-size);height:var(--_floating-arrow-size);will-change:left top right bottom;background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:block;rotate:45deg}.open #tooltip{opacity:1;transition:opacity .3s cubic-bezier(.54, 1.5, .38, 1.11) .3s, display .3s .3s allow-discrete}@starting-style{.open #tooltip{opacity:0}}.left #tooltip:after{inset-inline-end:calc(-.5 * var(--_floating-arrow-size))}.top #tooltip:after{inset-block-end:calc(-.5 * var(--_floating-arrow-size))}.right #tooltip:after{inset-inline-start:calc(-.5 * var(--_floating-arrow-size))}.bottom #tooltip:after{inset-block-start:calc(-.5 * var(--_floating-arrow-size))}.left.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.top.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.right.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.bottom.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.left.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.top.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.right.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.bottom.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.left.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.top.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}.right.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.bottom.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}:host([position=left]),:host([position=right]){--_text-alignment:"start"}#container:dir(rtl).left #tooltip:after{inset-inline:calc(-.5 * var(--_floating-arrow-size)) auto}#container:dir(rtl).right #tooltip:after{inset-inline:auto calc(-.5 * var(--_floating-arrow-size))}</style><!--lit-part 98+Q3SU39hY=-->
-      <!--lit-node 0--><div id="container"
-           style=""
-           class=" center ">
-        <div id="invoker">
-          <!-- summary: Invoking element
-               description: |
-                 Place the invoking element here, i.e. the element which
-                 when hovered or focused causes the tooltip to display.
-                 Must be inline, focusable content so that keyboard and
-                 screen reader users can activate the tooltip. -->
-          <slot id="invoker-slot"></slot>
-        </div>
-        <!--lit-node 4--><div id="tooltip" role="status" class=" dark ">
-          <!-- summary: Tooltip content
-               description: |
-                 Place tooltip content here. Overrides the `content`
-                 attribute. Content is announced to screen readers via
-                 a live region unless the `silent` attribute is set. -->
-          <slot id="content" name="content"><!--lit-part--><!--/lit-part--></slot>
-        </div>
-      </div>
-    <!--/lit-part--></template>
-        <span id="caption" slot="content"><!--lit-part-->var(--rh-color-surface-dark, #383838)<!--/lit-part--></span>
-        <!--lit-node 3--><button >
-          <code><slot></slot></code>
-          <slot name="extra-content"></slot>
-          <span class="visually-hidden">Click to copy</span>
-          <!--lit-node 8--><rh-icon    aria-hidden="true" set="ui" icon="copy" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{aspect-ratio:1;place-content:center;line-height:0;display:inline-flex}#container{display:contents}svg{width: var(--rh-icon-size, var(--rh-size-icon-01,16px));fill:currentColor;aspect-ratio:1}.standard svg{width: var(--rh-icon-size, var(--rh-size-icon-04,40px))}.microns svg{min-width:8px;max-width:12px;width:var(--rh-icon-size,12px)}</style><!--lit-part fYEDUe8xiro=-->
-      <!--lit-node 0--><div id="container"
-           aria-hidden="true"
-           class=" ui "><!--lit-part giAImwWJlo8=--><!-- © Red Hat, Inc. CC-BY-4.0 licensed --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M28 7v22.607c0 .768-.622 1.393-1.387 1.393H10a1 1 0 1 1 0-2h16V7a1 1 0 1 1 2 0Zm-6.5 19h-16c-.827 0-1.5-.673-1.5-1.5V8a1.001 1.001 0 0 1 .294-.708l5.998-5.998A1.001 1.001 0 0 1 11 1h10.5c.827 0 1.5.673 1.5 1.5v22c0 .827-.673 1.5-1.5 1.5ZM7.414 7H10V4.414L7.414 7ZM21 3h-9v4.614C12 8.378 11.378 9 10.613 9H6v15h15V3Z"/></svg><!--/lit-part--><!--
-           Container for the fallback (i.e. slotted) content
-        --><!--lit-node 3--><span part="fallback" hidden><!--
-          summary: Fallback content when icon fails to load
-          description: |
-            Displayed only when the icon SVG cannot be resolved.
-            Should contain meaningful text or an alternative image
-            for screen readers if the icon conveys information.
-            Hidden automatically when icon loads successfully.
-        --><slot></slot></span>
-      </div>
-    <!--/lit-part--></template></rh-icon>
-        </button>
-      </rh-tooltip>
-    <!--/lit-part--></template>
-          <span slot="extra-content" class="visually-hidden">
-            Full CSS Variable
-          </span>
-        </uxdot-copy-button>
-        <uxdot-copy-button    class="icon-only" copy="https://ux.redhat.com/tokens/color/#--rh-color-surface-dark" icon="link"><template shadowroot="open" shadowrootmode="open"><style>button{color:inherit;border-radius:var(--rh-border-radius-default,3px);align-items:center;gap:var(--rh-space-xs,4px);padding-inline:var(--rh-space-xs,4px);background:0 0;border-width:0;display:inline-flex}code{padding:var(--rh-space-xs,4px) var(--rh-space-md,8px);background:light-dark(var(--rh-color-surface-light,#e0e0e0),var(--rh-color-surface-dark,#383838));font-size:var(--rh-font-size-code-md,1rem);font-weight:var(--rh-font-weight-code-regular,400);font-family:var(--rh-font-family-code,RedHatMono, "Red Hat Mono", "Courier New", Courier, monospace);line-height:var(--rh-line-height-code,1.5)}:host(.icon-only) code,:host(:empty) code,:is(rh-icon,#caption){display:none}:host(:state(--rendered)) button:is(:focus,:active,:hover),:host(:state(--rendered)) button:is(:focus,:active,:hover) code{color:var(--rh-color-text-primary);background:light-dark(var(--rh-color-blue-20,#b9dafc),var(--rh-color-blue-70,#036));opacity:1}:host(:state(--rendered)) :is(rh-icon,#caption){display:initial}.visually-hidden{clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;block-size:1px;inline-size:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}</style><!--lit-part zk+fFwx/8Tw=-->
-      <!--lit-node 0--><rh-tooltip  position="left-start" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{display:inline}#container{--_floating-arrow-size:var(--rh-tooltip-arrow-size,11px);max-width:100%;display:inline-flex;position:relative}#tooltip,#tooltip:after{position:absolute}#tooltip{opacity:0;pointer-events:none;z-index:10000;transition:opacity 0s 0s, display 0s 0s allow-discrete;text-align:var(--_text-alignment,center);word-break:break-word;translate:var(--_floating-content-translate);transform:translateX(var(--_rh-tooltip-shake-x,0));will-change:opacity;width:max-content;line-height:var(--rh-line-height-body-text,1.5);box-shadow:var(--rh-box-shadow-sm,0 2px 4px 0 #15151533);max-width:var(--rh-tooltip-max-width,18.75rem);border-radius:var(--rh-border-radius-default,3px);padding-block: var(--rh-tooltip-content-padding-block-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-block-end,var(--rh-space-lg,16px));padding-inline: var(--rh-tooltip-content-padding-inline-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-inline-end,var(--rh-space-lg,16px));font-size:var(--rh-tooltip-content-font-size,var(--rh-font-size-body-text-sm,.875rem));color:light-dark( var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-light,#151515)), var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-dark,#fff)));background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:none;top:0;left:0}#tooltip.dark{color-scheme:dark}#tooltip.light{color-scheme:light}.initialized #tooltip{display:block}#tooltip:after{content:"";width:var(--_floating-arrow-size);height:var(--_floating-arrow-size);will-change:left top right bottom;background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:block;rotate:45deg}.open #tooltip{opacity:1;transition:opacity .3s cubic-bezier(.54, 1.5, .38, 1.11) .3s, display .3s .3s allow-discrete}@starting-style{.open #tooltip{opacity:0}}.left #tooltip:after{inset-inline-end:calc(-.5 * var(--_floating-arrow-size))}.top #tooltip:after{inset-block-end:calc(-.5 * var(--_floating-arrow-size))}.right #tooltip:after{inset-inline-start:calc(-.5 * var(--_floating-arrow-size))}.bottom #tooltip:after{inset-block-start:calc(-.5 * var(--_floating-arrow-size))}.left.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.top.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.right.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.bottom.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.left.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.top.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.right.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.bottom.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.left.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.top.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}.right.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.bottom.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}:host([position=left]),:host([position=right]){--_text-alignment:"start"}#container:dir(rtl).left #tooltip:after{inset-inline:calc(-.5 * var(--_floating-arrow-size)) auto}#container:dir(rtl).right #tooltip:after{inset-inline:auto calc(-.5 * var(--_floating-arrow-size))}</style><!--lit-part 98+Q3SU39hY=-->
-      <!--lit-node 0--><div id="container"
-           style=""
-           class=" center ">
-        <div id="invoker">
-          <!-- summary: Invoking element
-               description: |
-                 Place the invoking element here, i.e. the element which
-                 when hovered or focused causes the tooltip to display.
-                 Must be inline, focusable content so that keyboard and
-                 screen reader users can activate the tooltip. -->
-          <slot id="invoker-slot"></slot>
-        </div>
-        <!--lit-node 4--><div id="tooltip" role="status" class=" dark ">
-          <!-- summary: Tooltip content
-               description: |
-                 Place tooltip content here. Overrides the `content`
-                 attribute. Content is announced to screen readers via
-                 a live region unless the `silent` attribute is set. -->
-          <slot id="content" name="content"><!--lit-part--><!--/lit-part--></slot>
-        </div>
-      </div>
-    <!--/lit-part--></template>
-        <span id="caption" slot="content"><!--lit-part-->https://ux.redhat.com/tokens/color/#--rh-color-surface-dark<!--/lit-part--></span>
-        <!--lit-node 3--><button >
-          <code><slot></slot></code>
-          <slot name="extra-content"></slot>
-          <span class="visually-hidden">Click to copy</span>
-          <!--lit-node 8--><rh-icon    aria-hidden="true" set="ui" icon="link" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{aspect-ratio:1;place-content:center;line-height:0;display:inline-flex}#container{display:contents}svg{width: var(--rh-icon-size, var(--rh-size-icon-01,16px));fill:currentColor;aspect-ratio:1}.standard svg{width: var(--rh-icon-size, var(--rh-size-icon-04,40px))}.microns svg{min-width:8px;max-width:12px;width:var(--rh-icon-size,12px)}</style><!--lit-part fYEDUe8xiro=-->
-      <!--lit-node 0--><div id="container"
-           aria-hidden="true"
-           class=" ui "><!--lit-part 5v6yQu9Xxog=--><!-- © Red Hat, Inc. CC-BY-4.0 licensed --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M19.204 12.793c1.417 1.417 2.198 3.3 2.198 5.302s-.781 3.884-2.198 5.302l-5.398 5.41C12.378 30.223 10.494 31 8.497 31s-3.88-.778-5.304-2.19C.274 25.88.274 21.12 3.189 18.194l2.912-2.903a1 1 0 1 1 1.412 1.417l-2.91 2.9c-2.137 2.145-2.137 5.639.002 7.786a5.5 5.5 0 0 0 3.892 1.605c1.465 0 2.85-.572 3.896-1.61l5.396-5.407c1.04-1.04 1.613-2.421 1.613-3.888s-.573-2.849-1.612-3.888a5.356 5.356 0 0 0-1.267-.946 1 1 0 0 1 .947-1.762c.63.338 1.214.774 1.733 1.294Zm9.603-9.603C27.383 1.778 25.499 1 23.503 1s-3.881.778-5.309 2.193l-5.398 5.41c-1.417 1.417-2.198 3.3-2.198 5.302s.781 3.885 2.198 5.302c.52.52 1.104.956 1.733 1.294a1.001 1.001 0 0 0 .948-1.762 5.356 5.356 0 0 1-1.267-.946c-1.039-1.04-1.612-2.42-1.612-3.888s.573-2.848 1.613-3.888l5.396-5.407C20.654 3.572 22.038 3 23.503 3s2.849.572 3.892 1.605c2.139 2.147 2.139 5.642.002 7.786l-2.91 2.9a1 1 0 1 0 1.412 1.417l2.912-2.903c2.915-2.925 2.915-7.686-.004-10.616Z"/></svg><!--/lit-part--><!--
-           Container for the fallback (i.e. slotted) content
-        --><!--lit-node 3--><span part="fallback" hidden><!--
-          summary: Fallback content when icon fails to load
-          description: |
-            Displayed only when the icon SVG cannot be resolved.
-            Should contain meaningful text or an alternative image
-            for screen readers if the icon conveys information.
-            Hidden automatically when icon loads successfully.
-        --><slot></slot></span>
-      </div>
-    <!--/lit-part--></template></rh-icon>
-        </button>
-      </rh-tooltip>
-    <!--/lit-part--></template>
-          <span slot="extra-content" class="visually-hidden">
-            Permalink to this token
-          </span>
-        </uxdot-copy-button>
-      </div>
-    </td>
-                </tr>
-                <tr>
-                  <td>
-                    <a href="https://ux.redhat.com/tokens/color/#--rh-color-text-primary">
-                      <code>--rh-color-text-primary</code>
-                    </a>
-                  </td>
-                  <td>
-                    
-                  </td>
-                  <td data-label="Copy">
-      <div>
-        <uxdot-copy-button   class="icon-only" copy="var(--rh-color-text-primary, undefined)"><template shadowroot="open" shadowrootmode="open"><style>button{color:inherit;border-radius:var(--rh-border-radius-default,3px);align-items:center;gap:var(--rh-space-xs,4px);padding-inline:var(--rh-space-xs,4px);background:0 0;border-width:0;display:inline-flex}code{padding:var(--rh-space-xs,4px) var(--rh-space-md,8px);background:light-dark(var(--rh-color-surface-light,#e0e0e0),var(--rh-color-surface-dark,#383838));font-size:var(--rh-font-size-code-md,1rem);font-weight:var(--rh-font-weight-code-regular,400);font-family:var(--rh-font-family-code,RedHatMono, "Red Hat Mono", "Courier New", Courier, monospace);line-height:var(--rh-line-height-code,1.5)}:host(.icon-only) code,:host(:empty) code,:is(rh-icon,#caption){display:none}:host(:state(--rendered)) button:is(:focus,:active,:hover),:host(:state(--rendered)) button:is(:focus,:active,:hover) code{color:var(--rh-color-text-primary);background:light-dark(var(--rh-color-blue-20,#b9dafc),var(--rh-color-blue-70,#036));opacity:1}:host(:state(--rendered)) :is(rh-icon,#caption){display:initial}.visually-hidden{clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;block-size:1px;inline-size:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}</style><!--lit-part zk+fFwx/8Tw=-->
-      <!--lit-node 0--><rh-tooltip  position="left-start" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{display:inline}#container{--_floating-arrow-size:var(--rh-tooltip-arrow-size,11px);max-width:100%;display:inline-flex;position:relative}#tooltip,#tooltip:after{position:absolute}#tooltip{opacity:0;pointer-events:none;z-index:10000;transition:opacity 0s 0s, display 0s 0s allow-discrete;text-align:var(--_text-alignment,center);word-break:break-word;translate:var(--_floating-content-translate);transform:translateX(var(--_rh-tooltip-shake-x,0));will-change:opacity;width:max-content;line-height:var(--rh-line-height-body-text,1.5);box-shadow:var(--rh-box-shadow-sm,0 2px 4px 0 #15151533);max-width:var(--rh-tooltip-max-width,18.75rem);border-radius:var(--rh-border-radius-default,3px);padding-block: var(--rh-tooltip-content-padding-block-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-block-end,var(--rh-space-lg,16px));padding-inline: var(--rh-tooltip-content-padding-inline-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-inline-end,var(--rh-space-lg,16px));font-size:var(--rh-tooltip-content-font-size,var(--rh-font-size-body-text-sm,.875rem));color:light-dark( var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-light,#151515)), var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-dark,#fff)));background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:none;top:0;left:0}#tooltip.dark{color-scheme:dark}#tooltip.light{color-scheme:light}.initialized #tooltip{display:block}#tooltip:after{content:"";width:var(--_floating-arrow-size);height:var(--_floating-arrow-size);will-change:left top right bottom;background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:block;rotate:45deg}.open #tooltip{opacity:1;transition:opacity .3s cubic-bezier(.54, 1.5, .38, 1.11) .3s, display .3s .3s allow-discrete}@starting-style{.open #tooltip{opacity:0}}.left #tooltip:after{inset-inline-end:calc(-.5 * var(--_floating-arrow-size))}.top #tooltip:after{inset-block-end:calc(-.5 * var(--_floating-arrow-size))}.right #tooltip:after{inset-inline-start:calc(-.5 * var(--_floating-arrow-size))}.bottom #tooltip:after{inset-block-start:calc(-.5 * var(--_floating-arrow-size))}.left.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.top.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.right.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.bottom.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.left.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.top.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.right.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.bottom.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.left.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.top.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}.right.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.bottom.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}:host([position=left]),:host([position=right]){--_text-alignment:"start"}#container:dir(rtl).left #tooltip:after{inset-inline:calc(-.5 * var(--_floating-arrow-size)) auto}#container:dir(rtl).right #tooltip:after{inset-inline:auto calc(-.5 * var(--_floating-arrow-size))}</style><!--lit-part 98+Q3SU39hY=-->
-      <!--lit-node 0--><div id="container"
-           style=""
-           class=" center ">
-        <div id="invoker">
-          <!-- summary: Invoking element
-               description: |
-                 Place the invoking element here, i.e. the element which
-                 when hovered or focused causes the tooltip to display.
-                 Must be inline, focusable content so that keyboard and
-                 screen reader users can activate the tooltip. -->
-          <slot id="invoker-slot"></slot>
-        </div>
-        <!--lit-node 4--><div id="tooltip" role="status" class=" dark ">
-          <!-- summary: Tooltip content
-               description: |
-                 Place tooltip content here. Overrides the `content`
-                 attribute. Content is announced to screen readers via
-                 a live region unless the `silent` attribute is set. -->
-          <slot id="content" name="content"><!--lit-part--><!--/lit-part--></slot>
-        </div>
-      </div>
-    <!--/lit-part--></template>
-        <span id="caption" slot="content"><!--lit-part-->var(--rh-color-text-primary, undefined)<!--/lit-part--></span>
-        <!--lit-node 3--><button >
-          <code><slot></slot></code>
-          <slot name="extra-content"></slot>
-          <span class="visually-hidden">Click to copy</span>
-          <!--lit-node 8--><rh-icon    aria-hidden="true" set="ui" icon="copy" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{aspect-ratio:1;place-content:center;line-height:0;display:inline-flex}#container{display:contents}svg{width: var(--rh-icon-size, var(--rh-size-icon-01,16px));fill:currentColor;aspect-ratio:1}.standard svg{width: var(--rh-icon-size, var(--rh-size-icon-04,40px))}.microns svg{min-width:8px;max-width:12px;width:var(--rh-icon-size,12px)}</style><!--lit-part fYEDUe8xiro=-->
-      <!--lit-node 0--><div id="container"
-           aria-hidden="true"
-           class=" ui "><!--lit-part giAImwWJlo8=--><!-- © Red Hat, Inc. CC-BY-4.0 licensed --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M28 7v22.607c0 .768-.622 1.393-1.387 1.393H10a1 1 0 1 1 0-2h16V7a1 1 0 1 1 2 0Zm-6.5 19h-16c-.827 0-1.5-.673-1.5-1.5V8a1.001 1.001 0 0 1 .294-.708l5.998-5.998A1.001 1.001 0 0 1 11 1h10.5c.827 0 1.5.673 1.5 1.5v22c0 .827-.673 1.5-1.5 1.5ZM7.414 7H10V4.414L7.414 7ZM21 3h-9v4.614C12 8.378 11.378 9 10.613 9H6v15h15V3Z"/></svg><!--/lit-part--><!--
-           Container for the fallback (i.e. slotted) content
-        --><!--lit-node 3--><span part="fallback" hidden><!--
-          summary: Fallback content when icon fails to load
-          description: |
-            Displayed only when the icon SVG cannot be resolved.
-            Should contain meaningful text or an alternative image
-            for screen readers if the icon conveys information.
-            Hidden automatically when icon loads successfully.
-        --><slot></slot></span>
-      </div>
-    <!--/lit-part--></template></rh-icon>
-        </button>
-      </rh-tooltip>
-    <!--/lit-part--></template>
-          <span slot="extra-content" class="visually-hidden">
-            Full CSS Variable
-          </span>
-        </uxdot-copy-button>
-        <uxdot-copy-button    class="icon-only" copy="https://ux.redhat.com/tokens/color/#--rh-color-text-primary" icon="link"><template shadowroot="open" shadowrootmode="open"><style>button{color:inherit;border-radius:var(--rh-border-radius-default,3px);align-items:center;gap:var(--rh-space-xs,4px);padding-inline:var(--rh-space-xs,4px);background:0 0;border-width:0;display:inline-flex}code{padding:var(--rh-space-xs,4px) var(--rh-space-md,8px);background:light-dark(var(--rh-color-surface-light,#e0e0e0),var(--rh-color-surface-dark,#383838));font-size:var(--rh-font-size-code-md,1rem);font-weight:var(--rh-font-weight-code-regular,400);font-family:var(--rh-font-family-code,RedHatMono, "Red Hat Mono", "Courier New", Courier, monospace);line-height:var(--rh-line-height-code,1.5)}:host(.icon-only) code,:host(:empty) code,:is(rh-icon,#caption){display:none}:host(:state(--rendered)) button:is(:focus,:active,:hover),:host(:state(--rendered)) button:is(:focus,:active,:hover) code{color:var(--rh-color-text-primary);background:light-dark(var(--rh-color-blue-20,#b9dafc),var(--rh-color-blue-70,#036));opacity:1}:host(:state(--rendered)) :is(rh-icon,#caption){display:initial}.visually-hidden{clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;block-size:1px;inline-size:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}</style><!--lit-part zk+fFwx/8Tw=-->
-      <!--lit-node 0--><rh-tooltip  position="left-start" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{display:inline}#container{--_floating-arrow-size:var(--rh-tooltip-arrow-size,11px);max-width:100%;display:inline-flex;position:relative}#tooltip,#tooltip:after{position:absolute}#tooltip{opacity:0;pointer-events:none;z-index:10000;transition:opacity 0s 0s, display 0s 0s allow-discrete;text-align:var(--_text-alignment,center);word-break:break-word;translate:var(--_floating-content-translate);transform:translateX(var(--_rh-tooltip-shake-x,0));will-change:opacity;width:max-content;line-height:var(--rh-line-height-body-text,1.5);box-shadow:var(--rh-box-shadow-sm,0 2px 4px 0 #15151533);max-width:var(--rh-tooltip-max-width,18.75rem);border-radius:var(--rh-border-radius-default,3px);padding-block: var(--rh-tooltip-content-padding-block-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-block-end,var(--rh-space-lg,16px));padding-inline: var(--rh-tooltip-content-padding-inline-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-inline-end,var(--rh-space-lg,16px));font-size:var(--rh-tooltip-content-font-size,var(--rh-font-size-body-text-sm,.875rem));color:light-dark( var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-light,#151515)), var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-dark,#fff)));background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:none;top:0;left:0}#tooltip.dark{color-scheme:dark}#tooltip.light{color-scheme:light}.initialized #tooltip{display:block}#tooltip:after{content:"";width:var(--_floating-arrow-size);height:var(--_floating-arrow-size);will-change:left top right bottom;background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:block;rotate:45deg}.open #tooltip{opacity:1;transition:opacity .3s cubic-bezier(.54, 1.5, .38, 1.11) .3s, display .3s .3s allow-discrete}@starting-style{.open #tooltip{opacity:0}}.left #tooltip:after{inset-inline-end:calc(-.5 * var(--_floating-arrow-size))}.top #tooltip:after{inset-block-end:calc(-.5 * var(--_floating-arrow-size))}.right #tooltip:after{inset-inline-start:calc(-.5 * var(--_floating-arrow-size))}.bottom #tooltip:after{inset-block-start:calc(-.5 * var(--_floating-arrow-size))}.left.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.top.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.right.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.bottom.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.left.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.top.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.right.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.bottom.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.left.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.top.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}.right.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.bottom.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}:host([position=left]),:host([position=right]){--_text-alignment:"start"}#container:dir(rtl).left #tooltip:after{inset-inline:calc(-.5 * var(--_floating-arrow-size)) auto}#container:dir(rtl).right #tooltip:after{inset-inline:auto calc(-.5 * var(--_floating-arrow-size))}</style><!--lit-part 98+Q3SU39hY=-->
-      <!--lit-node 0--><div id="container"
-           style=""
-           class=" center ">
-        <div id="invoker">
-          <!-- summary: Invoking element
-               description: |
-                 Place the invoking element here, i.e. the element which
-                 when hovered or focused causes the tooltip to display.
-                 Must be inline, focusable content so that keyboard and
-                 screen reader users can activate the tooltip. -->
-          <slot id="invoker-slot"></slot>
-        </div>
-        <!--lit-node 4--><div id="tooltip" role="status" class=" dark ">
-          <!-- summary: Tooltip content
-               description: |
-                 Place tooltip content here. Overrides the `content`
-                 attribute. Content is announced to screen readers via
-                 a live region unless the `silent` attribute is set. -->
-          <slot id="content" name="content"><!--lit-part--><!--/lit-part--></slot>
-        </div>
-      </div>
-    <!--/lit-part--></template>
-        <span id="caption" slot="content"><!--lit-part-->https://ux.redhat.com/tokens/color/#--rh-color-text-primary<!--/lit-part--></span>
-        <!--lit-node 3--><button >
-          <code><slot></slot></code>
-          <slot name="extra-content"></slot>
-          <span class="visually-hidden">Click to copy</span>
-          <!--lit-node 8--><rh-icon    aria-hidden="true" set="ui" icon="link" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{aspect-ratio:1;place-content:center;line-height:0;display:inline-flex}#container{display:contents}svg{width: var(--rh-icon-size, var(--rh-size-icon-01,16px));fill:currentColor;aspect-ratio:1}.standard svg{width: var(--rh-icon-size, var(--rh-size-icon-04,40px))}.microns svg{min-width:8px;max-width:12px;width:var(--rh-icon-size,12px)}</style><!--lit-part fYEDUe8xiro=-->
-      <!--lit-node 0--><div id="container"
-           aria-hidden="true"
-           class=" ui "><!--lit-part 5v6yQu9Xxog=--><!-- © Red Hat, Inc. CC-BY-4.0 licensed --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M19.204 12.793c1.417 1.417 2.198 3.3 2.198 5.302s-.781 3.884-2.198 5.302l-5.398 5.41C12.378 30.223 10.494 31 8.497 31s-3.88-.778-5.304-2.19C.274 25.88.274 21.12 3.189 18.194l2.912-2.903a1 1 0 1 1 1.412 1.417l-2.91 2.9c-2.137 2.145-2.137 5.639.002 7.786a5.5 5.5 0 0 0 3.892 1.605c1.465 0 2.85-.572 3.896-1.61l5.396-5.407c1.04-1.04 1.613-2.421 1.613-3.888s-.573-2.849-1.612-3.888a5.356 5.356 0 0 0-1.267-.946 1 1 0 0 1 .947-1.762c.63.338 1.214.774 1.733 1.294Zm9.603-9.603C27.383 1.778 25.499 1 23.503 1s-3.881.778-5.309 2.193l-5.398 5.41c-1.417 1.417-2.198 3.3-2.198 5.302s.781 3.885 2.198 5.302c.52.52 1.104.956 1.733 1.294a1.001 1.001 0 0 0 .948-1.762 5.356 5.356 0 0 1-1.267-.946c-1.039-1.04-1.612-2.42-1.612-3.888s.573-2.848 1.613-3.888l5.396-5.407C20.654 3.572 22.038 3 23.503 3s2.849.572 3.892 1.605c2.139 2.147 2.139 5.642.002 7.786l-2.91 2.9a1 1 0 1 0 1.412 1.417l2.912-2.903c2.915-2.925 2.915-7.686-.004-10.616Z"/></svg><!--/lit-part--><!--
-           Container for the fallback (i.e. slotted) content
-        --><!--lit-node 3--><span part="fallback" hidden><!--
-          summary: Fallback content when icon fails to load
-          description: |
-            Displayed only when the icon SVG cannot be resolved.
-            Should contain meaningful text or an alternative image
-            for screen readers if the icon conveys information.
-            Hidden automatically when icon loads successfully.
-        --><slot></slot></span>
-      </div>
-    <!--/lit-part--></template></rh-icon>
-        </button>
-      </rh-tooltip>
-    <!--/lit-part--></template>
-          <span slot="extra-content" class="visually-hidden">
-            Permalink to this token
-          </span>
-        </uxdot-copy-button>
-      </div>
-    </td>
-                </tr>
-                <tr>
-                  <td>
                     <a href="https://ux.redhat.com/tokens/color/#--rh-color-border-strong">
                       <code>--rh-color-border-strong</code>
                     </a>
                   </td>
                   <td>
-                    
+                    <p>Secondary variant border color</p>
                   </td>
                   <td data-label="Copy">
       <div>
@@ -8460,122 +8472,6 @@ announce this content as the CTA label. For long words, supply wbr at appropriat
       </div>
     <!--/lit-part--></template>
         <span id="caption" slot="content"><!--lit-part-->https://ux.redhat.com/tokens/color/#--rh-color-border-strong<!--/lit-part--></span>
-        <!--lit-node 3--><button >
-          <code><slot></slot></code>
-          <slot name="extra-content"></slot>
-          <span class="visually-hidden">Click to copy</span>
-          <!--lit-node 8--><rh-icon    aria-hidden="true" set="ui" icon="link" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{aspect-ratio:1;place-content:center;line-height:0;display:inline-flex}#container{display:contents}svg{width: var(--rh-icon-size, var(--rh-size-icon-01,16px));fill:currentColor;aspect-ratio:1}.standard svg{width: var(--rh-icon-size, var(--rh-size-icon-04,40px))}.microns svg{min-width:8px;max-width:12px;width:var(--rh-icon-size,12px)}</style><!--lit-part fYEDUe8xiro=-->
-      <!--lit-node 0--><div id="container"
-           aria-hidden="true"
-           class=" ui "><!--lit-part 5v6yQu9Xxog=--><!-- © Red Hat, Inc. CC-BY-4.0 licensed --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M19.204 12.793c1.417 1.417 2.198 3.3 2.198 5.302s-.781 3.884-2.198 5.302l-5.398 5.41C12.378 30.223 10.494 31 8.497 31s-3.88-.778-5.304-2.19C.274 25.88.274 21.12 3.189 18.194l2.912-2.903a1 1 0 1 1 1.412 1.417l-2.91 2.9c-2.137 2.145-2.137 5.639.002 7.786a5.5 5.5 0 0 0 3.892 1.605c1.465 0 2.85-.572 3.896-1.61l5.396-5.407c1.04-1.04 1.613-2.421 1.613-3.888s-.573-2.849-1.612-3.888a5.356 5.356 0 0 0-1.267-.946 1 1 0 0 1 .947-1.762c.63.338 1.214.774 1.733 1.294Zm9.603-9.603C27.383 1.778 25.499 1 23.503 1s-3.881.778-5.309 2.193l-5.398 5.41c-1.417 1.417-2.198 3.3-2.198 5.302s.781 3.885 2.198 5.302c.52.52 1.104.956 1.733 1.294a1.001 1.001 0 0 0 .948-1.762 5.356 5.356 0 0 1-1.267-.946c-1.039-1.04-1.612-2.42-1.612-3.888s.573-2.848 1.613-3.888l5.396-5.407C20.654 3.572 22.038 3 23.503 3s2.849.572 3.892 1.605c2.139 2.147 2.139 5.642.002 7.786l-2.91 2.9a1 1 0 1 0 1.412 1.417l2.912-2.903c2.915-2.925 2.915-7.686-.004-10.616Z"/></svg><!--/lit-part--><!--
-           Container for the fallback (i.e. slotted) content
-        --><!--lit-node 3--><span part="fallback" hidden><!--
-          summary: Fallback content when icon fails to load
-          description: |
-            Displayed only when the icon SVG cannot be resolved.
-            Should contain meaningful text or an alternative image
-            for screen readers if the icon conveys information.
-            Hidden automatically when icon loads successfully.
-        --><slot></slot></span>
-      </div>
-    <!--/lit-part--></template></rh-icon>
-        </button>
-      </rh-tooltip>
-    <!--/lit-part--></template>
-          <span slot="extra-content" class="visually-hidden">
-            Permalink to this token
-          </span>
-        </uxdot-copy-button>
-      </div>
-    </td>
-                </tr>
-                <tr>
-                  <td>
-                    <a href="https://ux.redhat.com/tokens/color/#--rh-color-surface-lightest">
-                      <code>--rh-color-surface-lightest</code>
-                    </a>
-                  </td>
-                  <td>
-                    <p>Primary surface (light theme)</p>
-                  </td>
-                  <td data-label="Copy">
-      <div>
-        <uxdot-copy-button   class="icon-only" copy="var(--rh-color-surface-lightest, #ffffff)"><template shadowroot="open" shadowrootmode="open"><style>button{color:inherit;border-radius:var(--rh-border-radius-default,3px);align-items:center;gap:var(--rh-space-xs,4px);padding-inline:var(--rh-space-xs,4px);background:0 0;border-width:0;display:inline-flex}code{padding:var(--rh-space-xs,4px) var(--rh-space-md,8px);background:light-dark(var(--rh-color-surface-light,#e0e0e0),var(--rh-color-surface-dark,#383838));font-size:var(--rh-font-size-code-md,1rem);font-weight:var(--rh-font-weight-code-regular,400);font-family:var(--rh-font-family-code,RedHatMono, "Red Hat Mono", "Courier New", Courier, monospace);line-height:var(--rh-line-height-code,1.5)}:host(.icon-only) code,:host(:empty) code,:is(rh-icon,#caption){display:none}:host(:state(--rendered)) button:is(:focus,:active,:hover),:host(:state(--rendered)) button:is(:focus,:active,:hover) code{color:var(--rh-color-text-primary);background:light-dark(var(--rh-color-blue-20,#b9dafc),var(--rh-color-blue-70,#036));opacity:1}:host(:state(--rendered)) :is(rh-icon,#caption){display:initial}.visually-hidden{clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;block-size:1px;inline-size:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}</style><!--lit-part zk+fFwx/8Tw=-->
-      <!--lit-node 0--><rh-tooltip  position="left-start" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{display:inline}#container{--_floating-arrow-size:var(--rh-tooltip-arrow-size,11px);max-width:100%;display:inline-flex;position:relative}#tooltip,#tooltip:after{position:absolute}#tooltip{opacity:0;pointer-events:none;z-index:10000;transition:opacity 0s 0s, display 0s 0s allow-discrete;text-align:var(--_text-alignment,center);word-break:break-word;translate:var(--_floating-content-translate);transform:translateX(var(--_rh-tooltip-shake-x,0));will-change:opacity;width:max-content;line-height:var(--rh-line-height-body-text,1.5);box-shadow:var(--rh-box-shadow-sm,0 2px 4px 0 #15151533);max-width:var(--rh-tooltip-max-width,18.75rem);border-radius:var(--rh-border-radius-default,3px);padding-block: var(--rh-tooltip-content-padding-block-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-block-end,var(--rh-space-lg,16px));padding-inline: var(--rh-tooltip-content-padding-inline-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-inline-end,var(--rh-space-lg,16px));font-size:var(--rh-tooltip-content-font-size,var(--rh-font-size-body-text-sm,.875rem));color:light-dark( var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-light,#151515)), var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-dark,#fff)));background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:none;top:0;left:0}#tooltip.dark{color-scheme:dark}#tooltip.light{color-scheme:light}.initialized #tooltip{display:block}#tooltip:after{content:"";width:var(--_floating-arrow-size);height:var(--_floating-arrow-size);will-change:left top right bottom;background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:block;rotate:45deg}.open #tooltip{opacity:1;transition:opacity .3s cubic-bezier(.54, 1.5, .38, 1.11) .3s, display .3s .3s allow-discrete}@starting-style{.open #tooltip{opacity:0}}.left #tooltip:after{inset-inline-end:calc(-.5 * var(--_floating-arrow-size))}.top #tooltip:after{inset-block-end:calc(-.5 * var(--_floating-arrow-size))}.right #tooltip:after{inset-inline-start:calc(-.5 * var(--_floating-arrow-size))}.bottom #tooltip:after{inset-block-start:calc(-.5 * var(--_floating-arrow-size))}.left.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.top.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.right.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.bottom.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.left.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.top.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.right.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.bottom.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.left.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.top.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}.right.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.bottom.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}:host([position=left]),:host([position=right]){--_text-alignment:"start"}#container:dir(rtl).left #tooltip:after{inset-inline:calc(-.5 * var(--_floating-arrow-size)) auto}#container:dir(rtl).right #tooltip:after{inset-inline:auto calc(-.5 * var(--_floating-arrow-size))}</style><!--lit-part 98+Q3SU39hY=-->
-      <!--lit-node 0--><div id="container"
-           style=""
-           class=" center ">
-        <div id="invoker">
-          <!-- summary: Invoking element
-               description: |
-                 Place the invoking element here, i.e. the element which
-                 when hovered or focused causes the tooltip to display.
-                 Must be inline, focusable content so that keyboard and
-                 screen reader users can activate the tooltip. -->
-          <slot id="invoker-slot"></slot>
-        </div>
-        <!--lit-node 4--><div id="tooltip" role="status" class=" dark ">
-          <!-- summary: Tooltip content
-               description: |
-                 Place tooltip content here. Overrides the `content`
-                 attribute. Content is announced to screen readers via
-                 a live region unless the `silent` attribute is set. -->
-          <slot id="content" name="content"><!--lit-part--><!--/lit-part--></slot>
-        </div>
-      </div>
-    <!--/lit-part--></template>
-        <span id="caption" slot="content"><!--lit-part-->var(--rh-color-surface-lightest, #ffffff)<!--/lit-part--></span>
-        <!--lit-node 3--><button >
-          <code><slot></slot></code>
-          <slot name="extra-content"></slot>
-          <span class="visually-hidden">Click to copy</span>
-          <!--lit-node 8--><rh-icon    aria-hidden="true" set="ui" icon="copy" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{aspect-ratio:1;place-content:center;line-height:0;display:inline-flex}#container{display:contents}svg{width: var(--rh-icon-size, var(--rh-size-icon-01,16px));fill:currentColor;aspect-ratio:1}.standard svg{width: var(--rh-icon-size, var(--rh-size-icon-04,40px))}.microns svg{min-width:8px;max-width:12px;width:var(--rh-icon-size,12px)}</style><!--lit-part fYEDUe8xiro=-->
-      <!--lit-node 0--><div id="container"
-           aria-hidden="true"
-           class=" ui "><!--lit-part giAImwWJlo8=--><!-- © Red Hat, Inc. CC-BY-4.0 licensed --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M28 7v22.607c0 .768-.622 1.393-1.387 1.393H10a1 1 0 1 1 0-2h16V7a1 1 0 1 1 2 0Zm-6.5 19h-16c-.827 0-1.5-.673-1.5-1.5V8a1.001 1.001 0 0 1 .294-.708l5.998-5.998A1.001 1.001 0 0 1 11 1h10.5c.827 0 1.5.673 1.5 1.5v22c0 .827-.673 1.5-1.5 1.5ZM7.414 7H10V4.414L7.414 7ZM21 3h-9v4.614C12 8.378 11.378 9 10.613 9H6v15h15V3Z"/></svg><!--/lit-part--><!--
-           Container for the fallback (i.e. slotted) content
-        --><!--lit-node 3--><span part="fallback" hidden><!--
-          summary: Fallback content when icon fails to load
-          description: |
-            Displayed only when the icon SVG cannot be resolved.
-            Should contain meaningful text or an alternative image
-            for screen readers if the icon conveys information.
-            Hidden automatically when icon loads successfully.
-        --><slot></slot></span>
-      </div>
-    <!--/lit-part--></template></rh-icon>
-        </button>
-      </rh-tooltip>
-    <!--/lit-part--></template>
-          <span slot="extra-content" class="visually-hidden">
-            Full CSS Variable
-          </span>
-        </uxdot-copy-button>
-        <uxdot-copy-button    class="icon-only" copy="https://ux.redhat.com/tokens/color/#--rh-color-surface-lightest" icon="link"><template shadowroot="open" shadowrootmode="open"><style>button{color:inherit;border-radius:var(--rh-border-radius-default,3px);align-items:center;gap:var(--rh-space-xs,4px);padding-inline:var(--rh-space-xs,4px);background:0 0;border-width:0;display:inline-flex}code{padding:var(--rh-space-xs,4px) var(--rh-space-md,8px);background:light-dark(var(--rh-color-surface-light,#e0e0e0),var(--rh-color-surface-dark,#383838));font-size:var(--rh-font-size-code-md,1rem);font-weight:var(--rh-font-weight-code-regular,400);font-family:var(--rh-font-family-code,RedHatMono, "Red Hat Mono", "Courier New", Courier, monospace);line-height:var(--rh-line-height-code,1.5)}:host(.icon-only) code,:host(:empty) code,:is(rh-icon,#caption){display:none}:host(:state(--rendered)) button:is(:focus,:active,:hover),:host(:state(--rendered)) button:is(:focus,:active,:hover) code{color:var(--rh-color-text-primary);background:light-dark(var(--rh-color-blue-20,#b9dafc),var(--rh-color-blue-70,#036));opacity:1}:host(:state(--rendered)) :is(rh-icon,#caption){display:initial}.visually-hidden{clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;block-size:1px;inline-size:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}</style><!--lit-part zk+fFwx/8Tw=-->
-      <!--lit-node 0--><rh-tooltip  position="left-start" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{display:inline}#container{--_floating-arrow-size:var(--rh-tooltip-arrow-size,11px);max-width:100%;display:inline-flex;position:relative}#tooltip,#tooltip:after{position:absolute}#tooltip{opacity:0;pointer-events:none;z-index:10000;transition:opacity 0s 0s, display 0s 0s allow-discrete;text-align:var(--_text-alignment,center);word-break:break-word;translate:var(--_floating-content-translate);transform:translateX(var(--_rh-tooltip-shake-x,0));will-change:opacity;width:max-content;line-height:var(--rh-line-height-body-text,1.5);box-shadow:var(--rh-box-shadow-sm,0 2px 4px 0 #15151533);max-width:var(--rh-tooltip-max-width,18.75rem);border-radius:var(--rh-border-radius-default,3px);padding-block: var(--rh-tooltip-content-padding-block-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-block-end,var(--rh-space-lg,16px));padding-inline: var(--rh-tooltip-content-padding-inline-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-inline-end,var(--rh-space-lg,16px));font-size:var(--rh-tooltip-content-font-size,var(--rh-font-size-body-text-sm,.875rem));color:light-dark( var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-light,#151515)), var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-dark,#fff)));background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:none;top:0;left:0}#tooltip.dark{color-scheme:dark}#tooltip.light{color-scheme:light}.initialized #tooltip{display:block}#tooltip:after{content:"";width:var(--_floating-arrow-size);height:var(--_floating-arrow-size);will-change:left top right bottom;background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:block;rotate:45deg}.open #tooltip{opacity:1;transition:opacity .3s cubic-bezier(.54, 1.5, .38, 1.11) .3s, display .3s .3s allow-discrete}@starting-style{.open #tooltip{opacity:0}}.left #tooltip:after{inset-inline-end:calc(-.5 * var(--_floating-arrow-size))}.top #tooltip:after{inset-block-end:calc(-.5 * var(--_floating-arrow-size))}.right #tooltip:after{inset-inline-start:calc(-.5 * var(--_floating-arrow-size))}.bottom #tooltip:after{inset-block-start:calc(-.5 * var(--_floating-arrow-size))}.left.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.top.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.right.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.bottom.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.left.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.top.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.right.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.bottom.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.left.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.top.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}.right.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.bottom.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}:host([position=left]),:host([position=right]){--_text-alignment:"start"}#container:dir(rtl).left #tooltip:after{inset-inline:calc(-.5 * var(--_floating-arrow-size)) auto}#container:dir(rtl).right #tooltip:after{inset-inline:auto calc(-.5 * var(--_floating-arrow-size))}</style><!--lit-part 98+Q3SU39hY=-->
-      <!--lit-node 0--><div id="container"
-           style=""
-           class=" center ">
-        <div id="invoker">
-          <!-- summary: Invoking element
-               description: |
-                 Place the invoking element here, i.e. the element which
-                 when hovered or focused causes the tooltip to display.
-                 Must be inline, focusable content so that keyboard and
-                 screen reader users can activate the tooltip. -->
-          <slot id="invoker-slot"></slot>
-        </div>
-        <!--lit-node 4--><div id="tooltip" role="status" class=" dark ">
-          <!-- summary: Tooltip content
-               description: |
-                 Place tooltip content here. Overrides the `content`
-                 attribute. Content is announced to screen readers via
-                 a live region unless the `silent` attribute is set. -->
-          <slot id="content" name="content"><!--lit-part--><!--/lit-part--></slot>
-        </div>
-      </div>
-    <!--/lit-part--></template>
-        <span id="caption" slot="content"><!--lit-part-->https://ux.redhat.com/tokens/color/#--rh-color-surface-lightest<!--/lit-part--></span>
         <!--lit-node 3--><button >
           <code><slot></slot></code>
           <slot name="extra-content"></slot>
@@ -9192,122 +9088,6 @@ announce this content as the CTA label. For long words, supply wbr at appropriat
                 </tr>
                 <tr>
                   <td>
-                    <a href="https://ux.redhat.com/tokens/color/#--rh-color-interactive-primary-hover">
-                      <code>--rh-color-interactive-primary-hover</code>
-                    </a>
-                  </td>
-                  <td>
-                    
-                  </td>
-                  <td data-label="Copy">
-      <div>
-        <uxdot-copy-button   class="icon-only" copy="var(--rh-color-interactive-primary-hover, undefined)"><template shadowroot="open" shadowrootmode="open"><style>button{color:inherit;border-radius:var(--rh-border-radius-default,3px);align-items:center;gap:var(--rh-space-xs,4px);padding-inline:var(--rh-space-xs,4px);background:0 0;border-width:0;display:inline-flex}code{padding:var(--rh-space-xs,4px) var(--rh-space-md,8px);background:light-dark(var(--rh-color-surface-light,#e0e0e0),var(--rh-color-surface-dark,#383838));font-size:var(--rh-font-size-code-md,1rem);font-weight:var(--rh-font-weight-code-regular,400);font-family:var(--rh-font-family-code,RedHatMono, "Red Hat Mono", "Courier New", Courier, monospace);line-height:var(--rh-line-height-code,1.5)}:host(.icon-only) code,:host(:empty) code,:is(rh-icon,#caption){display:none}:host(:state(--rendered)) button:is(:focus,:active,:hover),:host(:state(--rendered)) button:is(:focus,:active,:hover) code{color:var(--rh-color-text-primary);background:light-dark(var(--rh-color-blue-20,#b9dafc),var(--rh-color-blue-70,#036));opacity:1}:host(:state(--rendered)) :is(rh-icon,#caption){display:initial}.visually-hidden{clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;block-size:1px;inline-size:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}</style><!--lit-part zk+fFwx/8Tw=-->
-      <!--lit-node 0--><rh-tooltip  position="left-start" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{display:inline}#container{--_floating-arrow-size:var(--rh-tooltip-arrow-size,11px);max-width:100%;display:inline-flex;position:relative}#tooltip,#tooltip:after{position:absolute}#tooltip{opacity:0;pointer-events:none;z-index:10000;transition:opacity 0s 0s, display 0s 0s allow-discrete;text-align:var(--_text-alignment,center);word-break:break-word;translate:var(--_floating-content-translate);transform:translateX(var(--_rh-tooltip-shake-x,0));will-change:opacity;width:max-content;line-height:var(--rh-line-height-body-text,1.5);box-shadow:var(--rh-box-shadow-sm,0 2px 4px 0 #15151533);max-width:var(--rh-tooltip-max-width,18.75rem);border-radius:var(--rh-border-radius-default,3px);padding-block: var(--rh-tooltip-content-padding-block-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-block-end,var(--rh-space-lg,16px));padding-inline: var(--rh-tooltip-content-padding-inline-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-inline-end,var(--rh-space-lg,16px));font-size:var(--rh-tooltip-content-font-size,var(--rh-font-size-body-text-sm,.875rem));color:light-dark( var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-light,#151515)), var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-dark,#fff)));background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:none;top:0;left:0}#tooltip.dark{color-scheme:dark}#tooltip.light{color-scheme:light}.initialized #tooltip{display:block}#tooltip:after{content:"";width:var(--_floating-arrow-size);height:var(--_floating-arrow-size);will-change:left top right bottom;background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:block;rotate:45deg}.open #tooltip{opacity:1;transition:opacity .3s cubic-bezier(.54, 1.5, .38, 1.11) .3s, display .3s .3s allow-discrete}@starting-style{.open #tooltip{opacity:0}}.left #tooltip:after{inset-inline-end:calc(-.5 * var(--_floating-arrow-size))}.top #tooltip:after{inset-block-end:calc(-.5 * var(--_floating-arrow-size))}.right #tooltip:after{inset-inline-start:calc(-.5 * var(--_floating-arrow-size))}.bottom #tooltip:after{inset-block-start:calc(-.5 * var(--_floating-arrow-size))}.left.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.top.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.right.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.bottom.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.left.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.top.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.right.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.bottom.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.left.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.top.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}.right.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.bottom.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}:host([position=left]),:host([position=right]){--_text-alignment:"start"}#container:dir(rtl).left #tooltip:after{inset-inline:calc(-.5 * var(--_floating-arrow-size)) auto}#container:dir(rtl).right #tooltip:after{inset-inline:auto calc(-.5 * var(--_floating-arrow-size))}</style><!--lit-part 98+Q3SU39hY=-->
-      <!--lit-node 0--><div id="container"
-           style=""
-           class=" center ">
-        <div id="invoker">
-          <!-- summary: Invoking element
-               description: |
-                 Place the invoking element here, i.e. the element which
-                 when hovered or focused causes the tooltip to display.
-                 Must be inline, focusable content so that keyboard and
-                 screen reader users can activate the tooltip. -->
-          <slot id="invoker-slot"></slot>
-        </div>
-        <!--lit-node 4--><div id="tooltip" role="status" class=" dark ">
-          <!-- summary: Tooltip content
-               description: |
-                 Place tooltip content here. Overrides the `content`
-                 attribute. Content is announced to screen readers via
-                 a live region unless the `silent` attribute is set. -->
-          <slot id="content" name="content"><!--lit-part--><!--/lit-part--></slot>
-        </div>
-      </div>
-    <!--/lit-part--></template>
-        <span id="caption" slot="content"><!--lit-part-->var(--rh-color-interactive-primary-hover, undefined)<!--/lit-part--></span>
-        <!--lit-node 3--><button >
-          <code><slot></slot></code>
-          <slot name="extra-content"></slot>
-          <span class="visually-hidden">Click to copy</span>
-          <!--lit-node 8--><rh-icon    aria-hidden="true" set="ui" icon="copy" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{aspect-ratio:1;place-content:center;line-height:0;display:inline-flex}#container{display:contents}svg{width: var(--rh-icon-size, var(--rh-size-icon-01,16px));fill:currentColor;aspect-ratio:1}.standard svg{width: var(--rh-icon-size, var(--rh-size-icon-04,40px))}.microns svg{min-width:8px;max-width:12px;width:var(--rh-icon-size,12px)}</style><!--lit-part fYEDUe8xiro=-->
-      <!--lit-node 0--><div id="container"
-           aria-hidden="true"
-           class=" ui "><!--lit-part giAImwWJlo8=--><!-- © Red Hat, Inc. CC-BY-4.0 licensed --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M28 7v22.607c0 .768-.622 1.393-1.387 1.393H10a1 1 0 1 1 0-2h16V7a1 1 0 1 1 2 0Zm-6.5 19h-16c-.827 0-1.5-.673-1.5-1.5V8a1.001 1.001 0 0 1 .294-.708l5.998-5.998A1.001 1.001 0 0 1 11 1h10.5c.827 0 1.5.673 1.5 1.5v22c0 .827-.673 1.5-1.5 1.5ZM7.414 7H10V4.414L7.414 7ZM21 3h-9v4.614C12 8.378 11.378 9 10.613 9H6v15h15V3Z"/></svg><!--/lit-part--><!--
-           Container for the fallback (i.e. slotted) content
-        --><!--lit-node 3--><span part="fallback" hidden><!--
-          summary: Fallback content when icon fails to load
-          description: |
-            Displayed only when the icon SVG cannot be resolved.
-            Should contain meaningful text or an alternative image
-            for screen readers if the icon conveys information.
-            Hidden automatically when icon loads successfully.
-        --><slot></slot></span>
-      </div>
-    <!--/lit-part--></template></rh-icon>
-        </button>
-      </rh-tooltip>
-    <!--/lit-part--></template>
-          <span slot="extra-content" class="visually-hidden">
-            Full CSS Variable
-          </span>
-        </uxdot-copy-button>
-        <uxdot-copy-button    class="icon-only" copy="https://ux.redhat.com/tokens/color/#--rh-color-interactive-primary-hover" icon="link"><template shadowroot="open" shadowrootmode="open"><style>button{color:inherit;border-radius:var(--rh-border-radius-default,3px);align-items:center;gap:var(--rh-space-xs,4px);padding-inline:var(--rh-space-xs,4px);background:0 0;border-width:0;display:inline-flex}code{padding:var(--rh-space-xs,4px) var(--rh-space-md,8px);background:light-dark(var(--rh-color-surface-light,#e0e0e0),var(--rh-color-surface-dark,#383838));font-size:var(--rh-font-size-code-md,1rem);font-weight:var(--rh-font-weight-code-regular,400);font-family:var(--rh-font-family-code,RedHatMono, "Red Hat Mono", "Courier New", Courier, monospace);line-height:var(--rh-line-height-code,1.5)}:host(.icon-only) code,:host(:empty) code,:is(rh-icon,#caption){display:none}:host(:state(--rendered)) button:is(:focus,:active,:hover),:host(:state(--rendered)) button:is(:focus,:active,:hover) code{color:var(--rh-color-text-primary);background:light-dark(var(--rh-color-blue-20,#b9dafc),var(--rh-color-blue-70,#036));opacity:1}:host(:state(--rendered)) :is(rh-icon,#caption){display:initial}.visually-hidden{clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;block-size:1px;inline-size:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}</style><!--lit-part zk+fFwx/8Tw=-->
-      <!--lit-node 0--><rh-tooltip  position="left-start" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{display:inline}#container{--_floating-arrow-size:var(--rh-tooltip-arrow-size,11px);max-width:100%;display:inline-flex;position:relative}#tooltip,#tooltip:after{position:absolute}#tooltip{opacity:0;pointer-events:none;z-index:10000;transition:opacity 0s 0s, display 0s 0s allow-discrete;text-align:var(--_text-alignment,center);word-break:break-word;translate:var(--_floating-content-translate);transform:translateX(var(--_rh-tooltip-shake-x,0));will-change:opacity;width:max-content;line-height:var(--rh-line-height-body-text,1.5);box-shadow:var(--rh-box-shadow-sm,0 2px 4px 0 #15151533);max-width:var(--rh-tooltip-max-width,18.75rem);border-radius:var(--rh-border-radius-default,3px);padding-block: var(--rh-tooltip-content-padding-block-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-block-end,var(--rh-space-lg,16px));padding-inline: var(--rh-tooltip-content-padding-inline-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-inline-end,var(--rh-space-lg,16px));font-size:var(--rh-tooltip-content-font-size,var(--rh-font-size-body-text-sm,.875rem));color:light-dark( var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-light,#151515)), var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-dark,#fff)));background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:none;top:0;left:0}#tooltip.dark{color-scheme:dark}#tooltip.light{color-scheme:light}.initialized #tooltip{display:block}#tooltip:after{content:"";width:var(--_floating-arrow-size);height:var(--_floating-arrow-size);will-change:left top right bottom;background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:block;rotate:45deg}.open #tooltip{opacity:1;transition:opacity .3s cubic-bezier(.54, 1.5, .38, 1.11) .3s, display .3s .3s allow-discrete}@starting-style{.open #tooltip{opacity:0}}.left #tooltip:after{inset-inline-end:calc(-.5 * var(--_floating-arrow-size))}.top #tooltip:after{inset-block-end:calc(-.5 * var(--_floating-arrow-size))}.right #tooltip:after{inset-inline-start:calc(-.5 * var(--_floating-arrow-size))}.bottom #tooltip:after{inset-block-start:calc(-.5 * var(--_floating-arrow-size))}.left.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.top.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.right.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.bottom.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.left.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.top.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.right.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.bottom.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.left.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.top.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}.right.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.bottom.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}:host([position=left]),:host([position=right]){--_text-alignment:"start"}#container:dir(rtl).left #tooltip:after{inset-inline:calc(-.5 * var(--_floating-arrow-size)) auto}#container:dir(rtl).right #tooltip:after{inset-inline:auto calc(-.5 * var(--_floating-arrow-size))}</style><!--lit-part 98+Q3SU39hY=-->
-      <!--lit-node 0--><div id="container"
-           style=""
-           class=" center ">
-        <div id="invoker">
-          <!-- summary: Invoking element
-               description: |
-                 Place the invoking element here, i.e. the element which
-                 when hovered or focused causes the tooltip to display.
-                 Must be inline, focusable content so that keyboard and
-                 screen reader users can activate the tooltip. -->
-          <slot id="invoker-slot"></slot>
-        </div>
-        <!--lit-node 4--><div id="tooltip" role="status" class=" dark ">
-          <!-- summary: Tooltip content
-               description: |
-                 Place tooltip content here. Overrides the `content`
-                 attribute. Content is announced to screen readers via
-                 a live region unless the `silent` attribute is set. -->
-          <slot id="content" name="content"><!--lit-part--><!--/lit-part--></slot>
-        </div>
-      </div>
-    <!--/lit-part--></template>
-        <span id="caption" slot="content"><!--lit-part-->https://ux.redhat.com/tokens/color/#--rh-color-interactive-primary-hover<!--/lit-part--></span>
-        <!--lit-node 3--><button >
-          <code><slot></slot></code>
-          <slot name="extra-content"></slot>
-          <span class="visually-hidden">Click to copy</span>
-          <!--lit-node 8--><rh-icon    aria-hidden="true" set="ui" icon="link" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{aspect-ratio:1;place-content:center;line-height:0;display:inline-flex}#container{display:contents}svg{width: var(--rh-icon-size, var(--rh-size-icon-01,16px));fill:currentColor;aspect-ratio:1}.standard svg{width: var(--rh-icon-size, var(--rh-size-icon-04,40px))}.microns svg{min-width:8px;max-width:12px;width:var(--rh-icon-size,12px)}</style><!--lit-part fYEDUe8xiro=-->
-      <!--lit-node 0--><div id="container"
-           aria-hidden="true"
-           class=" ui "><!--lit-part 5v6yQu9Xxog=--><!-- © Red Hat, Inc. CC-BY-4.0 licensed --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M19.204 12.793c1.417 1.417 2.198 3.3 2.198 5.302s-.781 3.884-2.198 5.302l-5.398 5.41C12.378 30.223 10.494 31 8.497 31s-3.88-.778-5.304-2.19C.274 25.88.274 21.12 3.189 18.194l2.912-2.903a1 1 0 1 1 1.412 1.417l-2.91 2.9c-2.137 2.145-2.137 5.639.002 7.786a5.5 5.5 0 0 0 3.892 1.605c1.465 0 2.85-.572 3.896-1.61l5.396-5.407c1.04-1.04 1.613-2.421 1.613-3.888s-.573-2.849-1.612-3.888a5.356 5.356 0 0 0-1.267-.946 1 1 0 0 1 .947-1.762c.63.338 1.214.774 1.733 1.294Zm9.603-9.603C27.383 1.778 25.499 1 23.503 1s-3.881.778-5.309 2.193l-5.398 5.41c-1.417 1.417-2.198 3.3-2.198 5.302s.781 3.885 2.198 5.302c.52.52 1.104.956 1.733 1.294a1.001 1.001 0 0 0 .948-1.762 5.356 5.356 0 0 1-1.267-.946c-1.039-1.04-1.612-2.42-1.612-3.888s.573-2.848 1.613-3.888l5.396-5.407C20.654 3.572 22.038 3 23.503 3s2.849.572 3.892 1.605c2.139 2.147 2.139 5.642.002 7.786l-2.91 2.9a1 1 0 1 0 1.412 1.417l2.912-2.903c2.915-2.925 2.915-7.686-.004-10.616Z"/></svg><!--/lit-part--><!--
-           Container for the fallback (i.e. slotted) content
-        --><!--lit-node 3--><span part="fallback" hidden><!--
-          summary: Fallback content when icon fails to load
-          description: |
-            Displayed only when the icon SVG cannot be resolved.
-            Should contain meaningful text or an alternative image
-            for screen readers if the icon conveys information.
-            Hidden automatically when icon loads successfully.
-        --><slot></slot></span>
-      </div>
-    <!--/lit-part--></template></rh-icon>
-        </button>
-      </rh-tooltip>
-    <!--/lit-part--></template>
-          <span slot="extra-content" class="visually-hidden">
-            Permalink to this token
-          </span>
-        </uxdot-copy-button>
-      </div>
-    </td>
-                </tr>
-                <tr>
-                  <td>
                     <a href="https://ux.redhat.com/tokens/color/#--rh-color-interactive-primary-default">
                       <code>--rh-color-interactive-primary-default</code>
                     </a>
@@ -9393,6 +9173,122 @@ announce this content as the CTA label. For long words, supply wbr at appropriat
       </div>
     <!--/lit-part--></template>
         <span id="caption" slot="content"><!--lit-part-->https://ux.redhat.com/tokens/color/#--rh-color-interactive-primary-default<!--/lit-part--></span>
+        <!--lit-node 3--><button >
+          <code><slot></slot></code>
+          <slot name="extra-content"></slot>
+          <span class="visually-hidden">Click to copy</span>
+          <!--lit-node 8--><rh-icon    aria-hidden="true" set="ui" icon="link" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{aspect-ratio:1;place-content:center;line-height:0;display:inline-flex}#container{display:contents}svg{width: var(--rh-icon-size, var(--rh-size-icon-01,16px));fill:currentColor;aspect-ratio:1}.standard svg{width: var(--rh-icon-size, var(--rh-size-icon-04,40px))}.microns svg{min-width:8px;max-width:12px;width:var(--rh-icon-size,12px)}</style><!--lit-part fYEDUe8xiro=-->
+      <!--lit-node 0--><div id="container"
+           aria-hidden="true"
+           class=" ui "><!--lit-part 5v6yQu9Xxog=--><!-- © Red Hat, Inc. CC-BY-4.0 licensed --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M19.204 12.793c1.417 1.417 2.198 3.3 2.198 5.302s-.781 3.884-2.198 5.302l-5.398 5.41C12.378 30.223 10.494 31 8.497 31s-3.88-.778-5.304-2.19C.274 25.88.274 21.12 3.189 18.194l2.912-2.903a1 1 0 1 1 1.412 1.417l-2.91 2.9c-2.137 2.145-2.137 5.639.002 7.786a5.5 5.5 0 0 0 3.892 1.605c1.465 0 2.85-.572 3.896-1.61l5.396-5.407c1.04-1.04 1.613-2.421 1.613-3.888s-.573-2.849-1.612-3.888a5.356 5.356 0 0 0-1.267-.946 1 1 0 0 1 .947-1.762c.63.338 1.214.774 1.733 1.294Zm9.603-9.603C27.383 1.778 25.499 1 23.503 1s-3.881.778-5.309 2.193l-5.398 5.41c-1.417 1.417-2.198 3.3-2.198 5.302s.781 3.885 2.198 5.302c.52.52 1.104.956 1.733 1.294a1.001 1.001 0 0 0 .948-1.762 5.356 5.356 0 0 1-1.267-.946c-1.039-1.04-1.612-2.42-1.612-3.888s.573-2.848 1.613-3.888l5.396-5.407C20.654 3.572 22.038 3 23.503 3s2.849.572 3.892 1.605c2.139 2.147 2.139 5.642.002 7.786l-2.91 2.9a1 1 0 1 0 1.412 1.417l2.912-2.903c2.915-2.925 2.915-7.686-.004-10.616Z"/></svg><!--/lit-part--><!--
+           Container for the fallback (i.e. slotted) content
+        --><!--lit-node 3--><span part="fallback" hidden><!--
+          summary: Fallback content when icon fails to load
+          description: |
+            Displayed only when the icon SVG cannot be resolved.
+            Should contain meaningful text or an alternative image
+            for screen readers if the icon conveys information.
+            Hidden automatically when icon loads successfully.
+        --><slot></slot></span>
+      </div>
+    <!--/lit-part--></template></rh-icon>
+        </button>
+      </rh-tooltip>
+    <!--/lit-part--></template>
+          <span slot="extra-content" class="visually-hidden">
+            Permalink to this token
+          </span>
+        </uxdot-copy-button>
+      </div>
+    </td>
+                </tr>
+                <tr>
+                  <td>
+                    <a href="https://ux.redhat.com/tokens/color/#--rh-color-interactive-primary-hover">
+                      <code>--rh-color-interactive-primary-hover</code>
+                    </a>
+                  </td>
+                  <td>
+                    
+                  </td>
+                  <td data-label="Copy">
+      <div>
+        <uxdot-copy-button   class="icon-only" copy="var(--rh-color-interactive-primary-hover, undefined)"><template shadowroot="open" shadowrootmode="open"><style>button{color:inherit;border-radius:var(--rh-border-radius-default,3px);align-items:center;gap:var(--rh-space-xs,4px);padding-inline:var(--rh-space-xs,4px);background:0 0;border-width:0;display:inline-flex}code{padding:var(--rh-space-xs,4px) var(--rh-space-md,8px);background:light-dark(var(--rh-color-surface-light,#e0e0e0),var(--rh-color-surface-dark,#383838));font-size:var(--rh-font-size-code-md,1rem);font-weight:var(--rh-font-weight-code-regular,400);font-family:var(--rh-font-family-code,RedHatMono, "Red Hat Mono", "Courier New", Courier, monospace);line-height:var(--rh-line-height-code,1.5)}:host(.icon-only) code,:host(:empty) code,:is(rh-icon,#caption){display:none}:host(:state(--rendered)) button:is(:focus,:active,:hover),:host(:state(--rendered)) button:is(:focus,:active,:hover) code{color:var(--rh-color-text-primary);background:light-dark(var(--rh-color-blue-20,#b9dafc),var(--rh-color-blue-70,#036));opacity:1}:host(:state(--rendered)) :is(rh-icon,#caption){display:initial}.visually-hidden{clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;block-size:1px;inline-size:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}</style><!--lit-part zk+fFwx/8Tw=-->
+      <!--lit-node 0--><rh-tooltip  position="left-start" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{display:inline}#container{--_floating-arrow-size:var(--rh-tooltip-arrow-size,11px);max-width:100%;display:inline-flex;position:relative}#tooltip,#tooltip:after{position:absolute}#tooltip{opacity:0;pointer-events:none;z-index:10000;transition:opacity 0s 0s, display 0s 0s allow-discrete;text-align:var(--_text-alignment,center);word-break:break-word;translate:var(--_floating-content-translate);transform:translateX(var(--_rh-tooltip-shake-x,0));will-change:opacity;width:max-content;line-height:var(--rh-line-height-body-text,1.5);box-shadow:var(--rh-box-shadow-sm,0 2px 4px 0 #15151533);max-width:var(--rh-tooltip-max-width,18.75rem);border-radius:var(--rh-border-radius-default,3px);padding-block: var(--rh-tooltip-content-padding-block-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-block-end,var(--rh-space-lg,16px));padding-inline: var(--rh-tooltip-content-padding-inline-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-inline-end,var(--rh-space-lg,16px));font-size:var(--rh-tooltip-content-font-size,var(--rh-font-size-body-text-sm,.875rem));color:light-dark( var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-light,#151515)), var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-dark,#fff)));background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:none;top:0;left:0}#tooltip.dark{color-scheme:dark}#tooltip.light{color-scheme:light}.initialized #tooltip{display:block}#tooltip:after{content:"";width:var(--_floating-arrow-size);height:var(--_floating-arrow-size);will-change:left top right bottom;background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:block;rotate:45deg}.open #tooltip{opacity:1;transition:opacity .3s cubic-bezier(.54, 1.5, .38, 1.11) .3s, display .3s .3s allow-discrete}@starting-style{.open #tooltip{opacity:0}}.left #tooltip:after{inset-inline-end:calc(-.5 * var(--_floating-arrow-size))}.top #tooltip:after{inset-block-end:calc(-.5 * var(--_floating-arrow-size))}.right #tooltip:after{inset-inline-start:calc(-.5 * var(--_floating-arrow-size))}.bottom #tooltip:after{inset-block-start:calc(-.5 * var(--_floating-arrow-size))}.left.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.top.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.right.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.bottom.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.left.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.top.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.right.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.bottom.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.left.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.top.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}.right.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.bottom.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}:host([position=left]),:host([position=right]){--_text-alignment:"start"}#container:dir(rtl).left #tooltip:after{inset-inline:calc(-.5 * var(--_floating-arrow-size)) auto}#container:dir(rtl).right #tooltip:after{inset-inline:auto calc(-.5 * var(--_floating-arrow-size))}</style><!--lit-part 98+Q3SU39hY=-->
+      <!--lit-node 0--><div id="container"
+           style=""
+           class=" center ">
+        <div id="invoker">
+          <!-- summary: Invoking element
+               description: |
+                 Place the invoking element here, i.e. the element which
+                 when hovered or focused causes the tooltip to display.
+                 Must be inline, focusable content so that keyboard and
+                 screen reader users can activate the tooltip. -->
+          <slot id="invoker-slot"></slot>
+        </div>
+        <!--lit-node 4--><div id="tooltip" role="status" class=" dark ">
+          <!-- summary: Tooltip content
+               description: |
+                 Place tooltip content here. Overrides the `content`
+                 attribute. Content is announced to screen readers via
+                 a live region unless the `silent` attribute is set. -->
+          <slot id="content" name="content"><!--lit-part--><!--/lit-part--></slot>
+        </div>
+      </div>
+    <!--/lit-part--></template>
+        <span id="caption" slot="content"><!--lit-part-->var(--rh-color-interactive-primary-hover, undefined)<!--/lit-part--></span>
+        <!--lit-node 3--><button >
+          <code><slot></slot></code>
+          <slot name="extra-content"></slot>
+          <span class="visually-hidden">Click to copy</span>
+          <!--lit-node 8--><rh-icon    aria-hidden="true" set="ui" icon="copy" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{aspect-ratio:1;place-content:center;line-height:0;display:inline-flex}#container{display:contents}svg{width: var(--rh-icon-size, var(--rh-size-icon-01,16px));fill:currentColor;aspect-ratio:1}.standard svg{width: var(--rh-icon-size, var(--rh-size-icon-04,40px))}.microns svg{min-width:8px;max-width:12px;width:var(--rh-icon-size,12px)}</style><!--lit-part fYEDUe8xiro=-->
+      <!--lit-node 0--><div id="container"
+           aria-hidden="true"
+           class=" ui "><!--lit-part giAImwWJlo8=--><!-- © Red Hat, Inc. CC-BY-4.0 licensed --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M28 7v22.607c0 .768-.622 1.393-1.387 1.393H10a1 1 0 1 1 0-2h16V7a1 1 0 1 1 2 0Zm-6.5 19h-16c-.827 0-1.5-.673-1.5-1.5V8a1.001 1.001 0 0 1 .294-.708l5.998-5.998A1.001 1.001 0 0 1 11 1h10.5c.827 0 1.5.673 1.5 1.5v22c0 .827-.673 1.5-1.5 1.5ZM7.414 7H10V4.414L7.414 7ZM21 3h-9v4.614C12 8.378 11.378 9 10.613 9H6v15h15V3Z"/></svg><!--/lit-part--><!--
+           Container for the fallback (i.e. slotted) content
+        --><!--lit-node 3--><span part="fallback" hidden><!--
+          summary: Fallback content when icon fails to load
+          description: |
+            Displayed only when the icon SVG cannot be resolved.
+            Should contain meaningful text or an alternative image
+            for screen readers if the icon conveys information.
+            Hidden automatically when icon loads successfully.
+        --><slot></slot></span>
+      </div>
+    <!--/lit-part--></template></rh-icon>
+        </button>
+      </rh-tooltip>
+    <!--/lit-part--></template>
+          <span slot="extra-content" class="visually-hidden">
+            Full CSS Variable
+          </span>
+        </uxdot-copy-button>
+        <uxdot-copy-button    class="icon-only" copy="https://ux.redhat.com/tokens/color/#--rh-color-interactive-primary-hover" icon="link"><template shadowroot="open" shadowrootmode="open"><style>button{color:inherit;border-radius:var(--rh-border-radius-default,3px);align-items:center;gap:var(--rh-space-xs,4px);padding-inline:var(--rh-space-xs,4px);background:0 0;border-width:0;display:inline-flex}code{padding:var(--rh-space-xs,4px) var(--rh-space-md,8px);background:light-dark(var(--rh-color-surface-light,#e0e0e0),var(--rh-color-surface-dark,#383838));font-size:var(--rh-font-size-code-md,1rem);font-weight:var(--rh-font-weight-code-regular,400);font-family:var(--rh-font-family-code,RedHatMono, "Red Hat Mono", "Courier New", Courier, monospace);line-height:var(--rh-line-height-code,1.5)}:host(.icon-only) code,:host(:empty) code,:is(rh-icon,#caption){display:none}:host(:state(--rendered)) button:is(:focus,:active,:hover),:host(:state(--rendered)) button:is(:focus,:active,:hover) code{color:var(--rh-color-text-primary);background:light-dark(var(--rh-color-blue-20,#b9dafc),var(--rh-color-blue-70,#036));opacity:1}:host(:state(--rendered)) :is(rh-icon,#caption){display:initial}.visually-hidden{clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;block-size:1px;inline-size:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}</style><!--lit-part zk+fFwx/8Tw=-->
+      <!--lit-node 0--><rh-tooltip  position="left-start" defer-hydration><template shadowroot="open" shadowrootmode="open"><style>:host{display:inline}#container{--_floating-arrow-size:var(--rh-tooltip-arrow-size,11px);max-width:100%;display:inline-flex;position:relative}#tooltip,#tooltip:after{position:absolute}#tooltip{opacity:0;pointer-events:none;z-index:10000;transition:opacity 0s 0s, display 0s 0s allow-discrete;text-align:var(--_text-alignment,center);word-break:break-word;translate:var(--_floating-content-translate);transform:translateX(var(--_rh-tooltip-shake-x,0));will-change:opacity;width:max-content;line-height:var(--rh-line-height-body-text,1.5);box-shadow:var(--rh-box-shadow-sm,0 2px 4px 0 #15151533);max-width:var(--rh-tooltip-max-width,18.75rem);border-radius:var(--rh-border-radius-default,3px);padding-block: var(--rh-tooltip-content-padding-block-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-block-end,var(--rh-space-lg,16px));padding-inline: var(--rh-tooltip-content-padding-inline-start,var(--rh-space-lg,16px))  var(--rh-tooltip-content-padding-inline-end,var(--rh-space-lg,16px));font-size:var(--rh-tooltip-content-font-size,var(--rh-font-size-body-text-sm,.875rem));color:light-dark( var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-light,#151515)), var(--rh-tooltip-content-color,var(--rh-color-text-primary-on-dark,#fff)));background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:none;top:0;left:0}#tooltip.dark{color-scheme:dark}#tooltip.light{color-scheme:light}.initialized #tooltip{display:block}#tooltip:after{content:"";width:var(--_floating-arrow-size);height:var(--_floating-arrow-size);will-change:left top right bottom;background-color:light-dark( var(--rh-tooltip-content-background-color,var(--rh-color-surface-lightest,#fff)), var(--rh-tooltip-content-background-color,var(--rh-color-surface-darkest,#151515)));display:block;rotate:45deg}.open #tooltip{opacity:1;transition:opacity .3s cubic-bezier(.54, 1.5, .38, 1.11) .3s, display .3s .3s allow-discrete}@starting-style{.open #tooltip{opacity:0}}.left #tooltip:after{inset-inline-end:calc(-.5 * var(--_floating-arrow-size))}.top #tooltip:after{inset-block-end:calc(-.5 * var(--_floating-arrow-size))}.right #tooltip:after{inset-inline-start:calc(-.5 * var(--_floating-arrow-size))}.bottom #tooltip:after{inset-block-start:calc(-.5 * var(--_floating-arrow-size))}.left.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.top.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.right.center #tooltip:after{inset-block-start:calc(50% - .5 * var(--_floating-arrow-size))}.bottom.center #tooltip:after{inset-inline-end:calc(50% - .5 * var(--_floating-arrow-size))}.left.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.top.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.right.start #tooltip:after{inset-block-start:var(--_floating-arrow-size)}.bottom.start #tooltip:after{inset-inline-start:var(--_floating-arrow-size)}.left.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.top.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}.right.end #tooltip:after{inset-block-end:var(--_floating-arrow-size)}.bottom.end #tooltip:after{inset-inline-end:var(--_floating-arrow-size)}:host([position=left]),:host([position=right]){--_text-alignment:"start"}#container:dir(rtl).left #tooltip:after{inset-inline:calc(-.5 * var(--_floating-arrow-size)) auto}#container:dir(rtl).right #tooltip:after{inset-inline:auto calc(-.5 * var(--_floating-arrow-size))}</style><!--lit-part 98+Q3SU39hY=-->
+      <!--lit-node 0--><div id="container"
+           style=""
+           class=" center ">
+        <div id="invoker">
+          <!-- summary: Invoking element
+               description: |
+                 Place the invoking element here, i.e. the element which
+                 when hovered or focused causes the tooltip to display.
+                 Must be inline, focusable content so that keyboard and
+                 screen reader users can activate the tooltip. -->
+          <slot id="invoker-slot"></slot>
+        </div>
+        <!--lit-node 4--><div id="tooltip" role="status" class=" dark ">
+          <!-- summary: Tooltip content
+               description: |
+                 Place tooltip content here. Overrides the `content`
+                 attribute. Content is announced to screen readers via
+                 a live region unless the `silent` attribute is set. -->
+          <slot id="content" name="content"><!--lit-part--><!--/lit-part--></slot>
+        </div>
+      </div>
+    <!--/lit-part--></template>
+        <span id="caption" slot="content"><!--lit-part-->https://ux.redhat.com/tokens/color/#--rh-color-interactive-primary-hover<!--/lit-part--></span>
         <!--lit-node 3--><button >
           <code><slot></slot></code>
           <slot name="extra-content"></slot>
@@ -9661,7 +9557,7 @@ announce this content as the CTA label. For long words, supply wbr at appropriat
                     </a>
                   </td>
                   <td>
-                    
+                    <p>Brick variant border color</p>
                   </td>
                   <td data-label="Copy">
       <div>
