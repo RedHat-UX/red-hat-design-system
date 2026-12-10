@@ -562,12 +562,40 @@
   block-size: var(--_navbar-height);
   z-index: 2;
 
+  /*
+   * Layout state sentinels (layout state flags) read by `rh-navigation-primary.ts`
+   * (`1` is true, `0` is false). The `@container` rules below own the
+   * breakpoints; these flags let the component mirror that state without
+   * duplicating the thresholds in JavaScript.
+   */
+
+  /* Compact layout, below 1200px */
+  --_compact: 1;
+
+  /* Compact links menu, below 1440px */
+  --_links-compact: 1;
+
+  /* Links menu toggle visible, at or above 320px */
+  --_links-menu-visible: 0;
+
+  @container navigation-primary (min-width: 320px) {
+    --_links-menu-visible: 1;
+  }
+
   @container navigation-primary (min-width: 480px) {
     --_navbar-height: 66px;
   }
 
   @container navigation-primary (min-width: 576px) {
     --_navbar-height: 82px;
+  }
+
+  @container navigation-primary (min-width: 1200px) {
+    --_compact: 0;
+  }
+
+  @container navigation-primary (min-width: 1440px) {
+    --_links-compact: 0;
   }
 
   &.subdomain {
