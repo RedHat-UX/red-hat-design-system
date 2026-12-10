@@ -139,9 +139,12 @@ export class RhSelect extends LitElement {
     return this.#options;
   }
 
-  set options(v: RhOption[]) {
-    this.#options = [];
-    this.requestUpdate('options', null);
+  set options(next: RhOption[]) {
+    // Copy so a later push on the caller's array does not change keyboard navigation.
+    // The menu is the slotted children. This assignment does not add or remove them.
+    this.#options = Array.isArray(next) ? [...next] : [];
+    this.#combobox.items = this.options;
+    this.requestUpdate();
   }
 
   @query('#toggle-button') private _toggleButton?: HTMLButtonElement;
