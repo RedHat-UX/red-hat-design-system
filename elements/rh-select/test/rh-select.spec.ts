@@ -1378,4 +1378,195 @@ describe('<rh-select>', function() {
       expect(comboboxNode?.description).to.equal('MySlottedHelpText');
     });
   });
+
+  describe('options property', function() {
+    // Labels for the options array. The shadow placeholder has no light-DOM
+    // text, so its id stands in for that entry.
+    function optionLabels(element: RhSelect): string[] {
+      return element.options.map(option =>
+        option.id === 'placeholder' ? 'placeholder' : (option.textContent ?? '').trim()
+      );
+    }
+
+    // Light-DOM options only. The placeholder lives in the shadow root.
+    function slottedOptions(element: RhSelect): RhOption[] {
+      return [...element.querySelectorAll('rh-option')] as RhOption[];
+    }
+
+    async function settle(element: RhSelect) {
+      await element.updateComplete;
+      // slotchange rebuilds `options` after the render that assigns the slot.
+      await nextFrame();
+    }
+
+    describe('slotted options', function() {
+      let element: RhSelect;
+
+      beforeEach(async function() {
+        const container = await createFixture<HTMLDivElement>(html`
+          <div>
+            <label for="select">label</label>
+            <rh-select id="select" placeholder="Choose">
+              <rh-option>one</rh-option>
+              <rh-option-group label="group">
+                <rh-option>two</rh-option>
+              </rh-option-group>
+              <rh-option hidden>hidden</rh-option>
+              <rh-option>three</rh-option>
+            </rh-select>
+          </div>
+        `);
+        element = container.querySelector('rh-select')!;
+        await settle(element);
+      });
+
+      it('lists the placeholder, then each visible option in tree order', function() {
+        expect(optionLabels(element)).to.deep.equal([
+          'placeholder',
+          'one',
+          'two',
+          'three',
+        ]);
+      });
+
+      it('returns the same light-DOM option elements the slot shows', function() {
+        const visible = slottedOptions(element).filter(option => !option.hidden);
+        const listed = element.options.filter(option => option.id !== 'placeholder');
+        expect(listed.length).to.equal(visible.length);
+        listed.forEach((option, index) => {
+          expect(option).to.equal(visible[index]);
+        });
+      });
+
+      it('leaves out hidden options', function() {
+        expect(optionLabels(element)).to.not.include('hidden');
+      });
+    });
+
+    describe('without a placeholder', function() {
+      it('lists only the slotted options', async function() {
+        const element = await createFixture<RhSelect>(html`
+          <rh-select>
+            <rh-option>one</rh-option>
+            <rh-option>two</rh-option>
+          </rh-select>
+        `);
+        await settle(element);
+
+        expect(optionLabels(element)).to.deep.equal(['one', 'two']);
+      });
+    });
+
+    describe('DOM updates', function() {
+      let element: RhSelect;
+
+      beforeEach(async function() {
+        const container = await createFixture<HTMLDivElement>(html`
+          <div>
+            <label for="select">label</label>
+            <rh-select id="select" placeholder="Choose">
+              <rh-option>one</rh-option>
+              <rh-option>two</rh-option>
+              <rh-option>three</rh-option>
+            </rh-select>
+          </div>
+        `);
+        element = container.querySelector('rh-select')!;
+        await settle(element);
+      });
+
+      it('adds an option appended to the select', async function() {
+        const added = document.createElement('rh-option') as RhOption;
+        added.textContent = 'four';
+        element.appendChild(added);
+        await settle(element);
+
+        expect(element.options.at(-1)).to.equal(added);
+        expect(optionLabels(element)).to.deep.equal([
+          'placeholder',
+          'one',
+          'two',
+          'three',
+          'four',
+        ]);
+      });
+
+      it('drops an option removed from the select', async function() {
+        const two = slottedOptions(element).find(option => option.textContent?.trim() === 'two');
+        two?.remove();
+        await settle(element);
+
+        expect(optionLabels(element)).to.deep.equal([
+          'placeholder',
+          'one',
+          'three',
+        ]);
+      });
+
+      it('stores a copy of the assigned options', async function() {
+        const partners = document.createElement('rh-option') as RhOption;
+        partners.textContent = 'Partners';
+        const assigned = [partners];
+
+        element.options = assigned;
+        await settle(element);
+
+        expect(optionLabels(element)).to.deep.equal(['Partners']);
+        expect(element.options[0]).to.equal(partners);
+        expect(element.options).to.not.equal(assigned);
+
+        // Mutating the caller's array leaves the select's copy alone.
+        const extra = document.createElement('rh-option') as RhOption;
+        extra.textContent = 'Extra';
+        assigned.push(extra);
+        expect(optionLabels(element)).to.deep.equal(['Partners']);
+      });
+
+      it('clears the list when assigned a non-array', async function() {
+        element.options = null as unknown as RhOption[];
+        await settle(element);
+
+        expect(element.options).to.deep.equal([]);
+      });
+
+      it('does not change the children or the toggle text when assigned', async function() {
+        const toggle = element.shadowRoot?.querySelector('#toggle-button');
+        const toggleText = toggle?.textContent;
+        const children = slottedOptions(element);
+
+        const partners = document.createElement('rh-option') as RhOption;
+        partners.textContent = 'Partners';
+        element.options = [partners];
+        await settle(element);
+
+        const after = slottedOptions(element);
+        expect(after.length).to.equal(children.length);
+        after.forEach((option, index) => {
+          expect(option).to.equal(children[index]);
+        });
+        expect(toggle?.textContent).to.equal(toggleText);
+      });
+
+      it('rebuilds from the children when an option is appended after assignment', async function() {
+        const partners = document.createElement('rh-option') as RhOption;
+        partners.textContent = 'Partners';
+        element.options = [partners];
+
+        const added = document.createElement('rh-option') as RhOption;
+        added.textContent = 'four';
+        element.appendChild(added);
+        await settle(element);
+
+        // slotchange replaces the assigned array with the light-DOM options.
+        expect(element.options).to.not.include(partners);
+        expect(optionLabels(element)).to.deep.equal([
+          'placeholder',
+          'one',
+          'two',
+          'three',
+          'four',
+        ]);
+      });
+    });
+  });
 });
