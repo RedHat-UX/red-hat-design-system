@@ -1,12 +1,11 @@
-import type { DirectiveResult } from 'lit/directive.js';
-
-import { CSSResult, LitElement, html, isServer, type PropertyValues } from 'lit';
+import type { CSSResult, PropertyValues, TemplateResult } from 'lit';
+import { LitElement, html, isServer } from 'lit';
 import { customElement } from 'lit/decorators/custom-element.js';
 import { property } from 'lit/decorators/property.js';
 import { state } from 'lit/decorators/state.js';
 import { classMap } from 'lit/directives/class-map.js';
-import { styleMap } from 'lit/directives/style-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 
 import { SlotController } from '@patternfly/pfe-core/controllers/slot-controller.js';
 import { Logger } from '@patternfly/pfe-core/controllers/logger.js';
@@ -28,18 +27,78 @@ function dedent(str: string) {
   return out.trim();
 }
 
-interface CodeLineHeightsInfo {
-  lines: string[];
-  lineHeights: (number | undefined)[];
-  sizer: HTMLElement;
-  oneLinerHeight: number;
-}
-
-interface ContentVisibilityAutoStateChangeEvent extends Event {
-  skipped: boolean;
-}
-
 const prismApplyPromises = new WeakMap();
+
+const VOID_ELEMENTS = new Set([
+  'area',
+  'base',
+  'br',
+  'col',
+  'embed',
+  'hr',
+  'img',
+  'input',
+  'link',
+  'meta',
+  'source',
+  'track',
+  'wbr',
+]);
+
+function escapeText(text: string): string {
+  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+}
+
+function escapeAttribute(value: string): string {
+  return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+}
+
+function serializeOpenTag(element: Element): string {
+  const attributes = Array.from(
+    element.attributes,
+    ({ name, value }) => ` ${name}="${escapeAttribute(value)}"`,
+  ).join('');
+  return `<${element.localName}${attributes}>`;
+}
+
+/**
+ * Splits HTML into one balanced HTML fragment per line. Elements which span
+ * multiple lines (for example, a Prism token wrapping a block comment) are
+ * cloned on each line so every fragment is valid, standalone markup.
+ * @param nodes DOM nodes to split
+ */
+function splitNodesIntoLines(nodes: Iterable<ChildNode>): string[] {
+  const lines = [''];
+  for (const node of nodes) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const [first, ...rest] = (node.textContent ?? '').split('\n');
+      lines[lines.length - 1] += escapeText(first);
+      for (const part of rest) {
+        lines.push(escapeText(part));
+      }
+    } else if (node.nodeType === Node.ELEMENT_NODE) {
+      const element = node as Element;
+      const open = serializeOpenTag(element);
+      if (VOID_ELEMENTS.has(element.localName)) {
+        lines[lines.length - 1] += open;
+        continue;
+      }
+      const children = splitNodesIntoLines(element.childNodes);
+      const close = `</${element.localName}>`;
+      lines[lines.length - 1] += open + children[0] + close;
+      for (const child of children.slice(1)) {
+        lines.push(open + child + close);
+      }
+    }
+  }
+  return lines;
+}
+
+function splitHtmlIntoLines(htmlContent: string, document: Document): string[] {
+  const template = document.createElement('template');
+  template.innerHTML = htmlContent;
+  return splitNodesIntoLines(template.content.childNodes);
+}
 
 /**
  * Fired when the user activates the copy button via click, Enter, or Space.
@@ -189,27 +248,16 @@ export class RhCodeBlock extends LitElement {
     'legend',
   );
 
-  #prismOutput?: DirectiveResult;
+  #prismHighlightedHtml?: string;
 
   #copyFeedbackTimeout?: ReturnType<typeof setTimeout>;
 
-  #isIntersecting = false;
-  #ro?: ResizeObserver;
-
   #lines: string[] = [];
-  #lineHeights: `${string}px`[] = [];
+  #wrappedLines: TemplateResult[] = [];
 
   override connectedCallback() {
     super.connectedCallback();
-    if (!isServer) {
-      this.#updateResizeObserver();
-    }
     this.#onSlotChange();
-  }
-
-  override disconnectedCallback() {
-    super.disconnectedCallback();
-    this.#ro?.disconnect();
   }
 
   render() {
@@ -218,7 +266,7 @@ export class RhCodeBlock extends LitElement {
     const expandable = this.#lines.length > 5;
     const truncated = expandable && !fullHeight;
     const actions = !!this.actions.length;
-    const isIntersecting = this.#isIntersecting && this.lineNumbers !== 'hidden';
+    const hasWrappedLines = this.#wrappedLines.length > 0;
     const actionCopyLabelledBy =
        this.copyButtonState === 'default' ?
          'copy-to-clipboard-label'
@@ -227,17 +275,14 @@ export class RhCodeBlock extends LitElement {
            : 'copy-failed-label';
     return html`
       <div id="container"
-           class="${classMap({ actions, compact, expandable, fullHeight, isIntersecting, resizable, truncated, wrap, 'line-numbers': lineNumbers })}"
-           @code-action="${this.#onCodeAction}"
-           @contentvisibilityautostatechange="${this.#onVisibilityChange}">
+           class="${classMap({ actions, compact, expandable, fullHeight, resizable, truncated, wrap, 'line-numbers': lineNumbers })}"
+           @code-action="${this.#onCodeAction}">
         <div id="content-lines" tabindex="${ifDefined((!fullHeight || undefined) && 0)}">
-          <div id="sizers" aria-hidden="true"></div>
-          <ol id="line-numbers" inert aria-hidden="true">${this.#lineHeights.map((height, i) => html`
-            <li style="${styleMap({ height })}">${i + 1}</li>`)}
-          </ol>
-          <pre id="prism-output"
+          <div id="code-with-line-numbers"
                class="language-${this.language}"
-               ?hidden="${!this.#prismOutput}">${this.#prismOutput}</pre>
+               ?hidden="${!hasWrappedLines}"
+               aria-hidden="true"
+               inert>${this.#wrappedLines}</div>
           <!-- summary: code content (default slot)
                description: |
                  Expects a non-executable \`<script type="text/sample-...">\` or \`<pre>\`
@@ -246,7 +291,7 @@ export class RhCodeBlock extends LitElement {
                  and exposed to assistive technology as a scrollable code area;
                  avoid placing focusable or interactive children here. -->
           <slot id="content"
-                ?hidden="${!!this.#prismOutput}"
+                ?hidden="${hasWrappedLines}"
                 @slotchange="${this.#onSlotChange}"></slot>
         </div>
 
@@ -333,20 +378,42 @@ export class RhCodeBlock extends LitElement {
 
   protected override firstUpdated(): void {
     this.#computeLines();
-    // After computing lines, also update line heights if visible
-    this.#computeLineNumbers();
+    switch (this.highlighting) {
+      case 'prerendered': this.#wrapPrerenderedLines(); break;
+      case 'client': break;
+      default: this.#wrapDefaultContent(); break;
+    }
   }
 
   protected override updated(changed: PropertyValues<this>): void {
     if (changed.has('wrap')) {
       this.#wrapChanged();
     }
-    if (changed.has('lineNumbers') && !isServer) {
-      this.#updateResizeObserver();
-    }
     if (this.actions.length && !isServer) {
       import('@rhds/elements/rh-tooltip/rh-tooltip.js');
     }
+  }
+
+  /**
+   * Whether the default slot contains only code content (scripts or pre
+   * elements) plus slotted companions such as labels and legends. Mixed
+   * content, like the callout pattern with interleaved badges, must stay in
+   * the light DOM so that markup is not lost when code is pulled into the
+   * shadow root.
+   */
+  #isSimpleContent() {
+    const nodes = Array.from(this.childNodes);
+    return nodes.length > 0 && nodes.every(node => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        return !node.textContent?.trim();
+      } else if (node.nodeType !== Node.ELEMENT_NODE) {
+        return false;
+      }
+      const element = node as Element;
+      return element.hasAttribute('slot')
+          || element instanceof HTMLScriptElement
+          || element instanceof HTMLPreElement;
+    });
   }
 
   async #onSlotChange() {
@@ -355,10 +422,12 @@ export class RhCodeBlock extends LitElement {
       // TODO: if we ever support other tokenizers e.g. highlightjs,
       // dispatch here off of some supplemental attribute like `tokenizer="highlightjs"`
       case 'prerendered': await this.#applyPrismPrerenderedStyles(); break;
+      default: await this.#wrapDefaultContent(); break;
     }
     await this.#computeLines();
-    // After computing lines, also update line heights if visible
-    this.#computeLineNumbers();
+    if (this.highlighting === 'prerendered') {
+      this.#wrapPrerenderedLines();
+    }
   }
 
   async #applyPrismPrerenderedStyles() {
@@ -374,64 +443,92 @@ export class RhCodeBlock extends LitElement {
   }
 
   async #highlightWithPrism() {
-    if (!isServer) {
-      const { highlight, prismStyles } = await import('./prism.js');
-      const styleSheet =
-          prismStyles instanceof CSSStyleSheet ? prismStyles
-        : (prismStyles as CSSResult).styleSheet;
-      if (!this.shadowRoot!.adoptedStyleSheets.includes(styleSheet!)) {
-        this.shadowRoot!.adoptedStyleSheets = [
-          ...this.shadowRoot!.adoptedStyleSheets as CSSStyleSheet[],
-          styleSheet!,
-        ];
-      }
-      const scripts = this.querySelectorAll('script[type]:not([type="javascript"])');
-      const preprocess = this.dedent ? dedent : (x: string) => x;
-      const textContent = preprocess(Array.from(scripts, x => x.textContent).join(''));
-      this.#prismOutput = await highlight(textContent, this.language);
-      this.requestUpdate('#prismOutput', {});
-      await this.updateComplete;
+    if (isServer || !this.#isSimpleContent()) {
+      return;
+    }
+    const { highlight, prismStyles } = await import('./prism.js');
+    const styleSheet =
+        prismStyles instanceof CSSStyleSheet ? prismStyles
+      : (prismStyles as CSSResult).styleSheet;
+    if (!this.shadowRoot!.adoptedStyleSheets.includes(styleSheet!)) {
+      this.shadowRoot!.adoptedStyleSheets = [
+        ...this.shadowRoot!.adoptedStyleSheets as CSSStyleSheet[],
+        styleSheet!,
+      ];
+    }
+    const scripts = this.querySelectorAll('script[type]:not([type="javascript"])');
+    const preprocess = this.dedent ? dedent : (x: string) => x;
+    const textContent = preprocess(Array.from(scripts, x => x.textContent ?? '').join(''));
+    this.#prismHighlightedHtml = await highlight(textContent, this.language);
+    this.#renderHtmlLines(this.#prismHighlightedHtml);
+    await this.updateComplete;
+  }
+
+  #renderHtmlLines(htmlContent?: string) {
+    if (!htmlContent) {
+      this.#wrappedLines = [];
+      return;
+    }
+    const lines = splitHtmlIntoLines(htmlContent, this.ownerDocument);
+    this.#wrappedLines = lines.map(line => html`
+      <span class="line"><span class="line-content">${unsafeHTML(line || ' ')}</span></span>`);
+    this.requestUpdate();
+  }
+
+  #renderTextLines(textContent: string) {
+    this.#wrappedLines = textContent.split('\n').map(line => html`
+      <span class="line"><span class="line-content">${line || ' '}</span></span>`);
+    this.requestUpdate();
+  }
+
+  async #wrapDefaultContent() {
+    if (isServer || !this.#isSimpleContent()) {
+      this.#wrappedLines = [];
+      return;
+    }
+    // Wait for hydration to finish before changing rendered child parts:
+    // a synchronous change during the first update breaks DSD hydration.
+    await this.updateComplete;
+    const codeElements = Array.from(this.children).filter(
+      (element): element is HTMLScriptElement | HTMLPreElement =>
+        (element instanceof HTMLScriptElement && !!element.type && element.type !== 'javascript')
+        || element instanceof HTMLPreElement,
+    );
+    // A pre element with element children is authored markup, not plain code;
+    // leave it in the light DOM so it renders as-is.
+    if (codeElements.some(x => x instanceof HTMLPreElement && x.children.length > 0)) {
+      this.#wrappedLines = [];
+      return;
+    }
+    const preprocess = this.dedent ? dedent : (x: string) => x;
+    const textContent = preprocess(codeElements.map(x => x.textContent ?? '').join(''));
+    if (textContent) {
+      this.#renderTextLines(textContent);
+    } else {
+      this.#wrappedLines = [];
     }
   }
 
-  /**
-   * Handle content-visibility auto state changes
-   * When the element is rendered (not skipped), compute line numbers
-   * @param event - The contentvisibilityautostatechange event
-   */
-  #onVisibilityChange(event: Event) {
-    // skipped = true means content is NOT being rendered (off-screen)
-    // skipped = false means content IS being rendered (on/near screen)
-    const { skipped } = event as ContentVisibilityAutoStateChangeEvent;
-    const old = this.#isIntersecting;
-    this.#isIntersecting = !skipped;
-
-    if (old !== this.#isIntersecting) {
-      this.requestUpdate();
-      if (this.#isIntersecting && this.lineNumbers !== 'hidden') {
-        this.#computeLineNumbers();
-      }
+  #wrapPrerenderedLines() {
+    if (isServer || this.highlighting !== 'prerendered' || !this.#isSimpleContent()) {
+      this.#wrappedLines = [];
+      return;
     }
-  }
-
-  #updateResizeObserver() {
-    const shouldHaveObserver = this.wrap && this.lineNumbers !== 'hidden';
-
-    if (!shouldHaveObserver && this.#ro) {
-      // Clean up observer when not needed
-      this.#ro.disconnect();
-      this.#ro = undefined;
-    } else if (shouldHaveObserver && !this.#ro) {
-      // Create observer only when both conditions are met
-      this.#ro = new ResizeObserver(() => this.#computeLineNumbers());
-      this.#ro.observe(this);
+    const codes = this.querySelectorAll('code[class*="language-"]');
+    if (codes.length !== 1) {
+      this.#wrappedLines = [];
+      return;
     }
+    const [code] = codes;
+    if (code.querySelector('.rh-code-block-line')) {
+      this.#wrappedLines = [];
+      return;
+    }
+    this.#renderHtmlLines(code.innerHTML);
   }
 
   async #wrapChanged() {
-    this.#updateResizeObserver();
     await this.updateComplete;
-    this.#computeLineNumbers();
     this.#setSlottedLabelState('action-label-wrap', this.wrap ? 'active' : undefined);
   }
 
@@ -453,80 +550,16 @@ export class RhCodeBlock extends LitElement {
       : []);
   }
 
-  /**
-   * Calculate the number of lines in the code block
-   */
   async #computeLines() {
     await this.updateComplete;
-    const codes =
-        this.#prismOutput ? [this.shadowRoot?.getElementById('prism-output')].filter(x => !!x)
-      : this.#getSlottedCodeElements();
-
-    this.#lines = codes.flatMap(element =>
-      element.textContent?.split(/\n(?!$)/g) ?? []);
+    if (this.#prismHighlightedHtml) {
+      this.#lines = this.#prismHighlightedHtml.split(/\n(?!$)/g);
+    } else {
+      const codes = this.#getSlottedCodeElements();
+      this.#lines = codes.flatMap(element =>
+        element.textContent?.split(/\n(?!$)/g) ?? []);
+    }
     this.requestUpdate();
-  }
-
-  /**
-   * Calculate line heights for line numbers display
-   * @license MIT
-   * Portions copyright prism.js authors (MIT license)
-   */
-  async #computeLineNumbers() {
-    if (!this.#isIntersecting || this.lineNumbers === 'hidden') {
-      return;
-    }
-
-    await this.updateComplete;
-    const codes =
-        this.#prismOutput ? [this.shadowRoot?.getElementById('prism-output')].filter(x => !!x)
-      : this.#getSlottedCodeElements();
-
-    const infos: CodeLineHeightsInfo[] = codes.map(element => {
-      const codeElement = this.#prismOutput ? element.querySelector('code') : element;
-      if (codeElement) {
-        const sizer = document.createElement('span');
-        sizer.className = 'sizer';
-        sizer.innerText = '0';
-        sizer.style.display = 'block';
-        this.shadowRoot?.getElementById('sizers')?.appendChild(sizer);
-        return {
-          lines: element.textContent?.split(/\n(?!$)/g) ?? [],
-          lineHeights: [],
-          sizer,
-          oneLinerHeight: sizer.getBoundingClientRect().height,
-        };
-      }
-    }).filter(x => !!x);
-
-    for (const { lines, lineHeights, sizer, oneLinerHeight } of infos) {
-      lineHeights[lines.length - 1] = undefined; // why?
-      lines.forEach((line, i) => {
-        if (line.length > 1) {
-          const e = sizer.appendChild(document.createElement('span'));
-          e.style.display = 'block';
-          e.textContent = line;
-        } else {
-          lineHeights[i] = oneLinerHeight;
-        }
-      });
-    }
-
-    for (const { sizer, lineHeights } of infos) {
-      let childIndex = 0;
-      for (let i = 0; i < lineHeights.length; i++) {
-        if (lineHeights[i] === undefined) {
-          lineHeights[i] = sizer.children[childIndex++].getBoundingClientRect()?.height ?? 0;
-        }
-      }
-      sizer.remove();
-    }
-
-    this.#lineHeights = infos.flatMap(x =>
-      x.lineHeights?.map(y =>
-        `${y ?? x.oneLinerHeight}px` as const));
-
-    this.requestUpdate('#linesNumbers', 0);
   }
 
   #onActionsClick(event: Event) {
