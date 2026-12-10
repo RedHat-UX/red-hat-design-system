@@ -137,6 +137,8 @@ Interaction states are visual representations used to communicate the status of 
 
 ### Focus
 
+Keyboard focus uses a 3px solid `--rh-color-border-focus` ring with rounded corners. The ring is inset so it stays inside the gray navigation bar. Below `992px`, top-level links and dropdown triggers are full-width rows and use the same edge-hugging inset ring as accordion headers. From `992px` up, the ring is inset by 3px. The red active bar stays square and sits above the ring.
+
 <uxdot-example color-palette="lightest" width-adjustment="992px">
   <img alt="Image of light scheme secondary navigation focus states"
        src="../nav-secondary-interaction-state-focus-scheme-light.avif"
@@ -153,6 +155,8 @@ Interaction states are visual representations used to communicate the status of 
 
 
 ### Active
+
+Press uses the same 3px ring as keyboard focus. A mouse click does not leave the ring behind.
 
 <uxdot-example color-palette="lightest" width-adjustment="992px">
   <img alt="Image of light scheme secondary navigation active states"
