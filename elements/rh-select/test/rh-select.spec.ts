@@ -1588,6 +1588,99 @@ describe('<rh-select>', function() {
       });
     });
 
+    // A connected assignment can be a subset, a reorder, or include a hidden row.
+    // Arrow keys still walk the visible slotted rows in tree order.
+    describe('keyboard follows visible rows', function() {
+      let element: RhSelect;
+
+      beforeEach(async function() {
+        const container = await createFixture<HTMLDivElement>(html`
+          <div>
+            <label for="select">label</label>
+            <rh-select id="select" placeholder="Choose">
+              <rh-option>one</rh-option>
+              <rh-option>two</rh-option>
+              <rh-option>three</rh-option>
+            </rh-select>
+          </div>
+        `);
+        element = container.querySelector('rh-select')!;
+        await settle(element);
+      });
+
+      // First ArrowDown opens onto the placeholder. Later presses move through rows.
+      async function pressArrowDown(times: number) {
+        element.focus();
+        await element.updateComplete;
+        for (let i = 0; i < times; i++) {
+          await sendKeys({ press: 'ArrowDown' });
+          await element.updateComplete;
+        }
+      }
+
+      function expectSameChildren(before: RhOption[]) {
+        const after = slottedOptions(element);
+        expect(after.length).to.equal(before.length);
+        after.forEach((option, index) => {
+          expect(option).to.equal(before[index]);
+        });
+      }
+
+      it('moves through a visible row omitted from the assigned array', async function() {
+        const children = slottedOptions(element);
+        const [one, , three] = children;
+        element.options = [one, three];
+        await settle(element);
+
+        // Placeholder, then "one". The next arrow must reach the omitted "two".
+        await pressArrowDown(2);
+        let snapshot = await a11ySnapshot();
+        expect(snapshot).axTreeFocusedNode.to.have.axName('one');
+
+        await sendKeys({ press: 'ArrowDown' });
+        await element.updateComplete;
+        snapshot = await a11ySnapshot();
+        expect(snapshot).axTreeFocusedNode.to.have.axName('two');
+        expect(optionLabels(element)).to.deep.equal(['one', 'three']);
+        expectSameChildren(children);
+      });
+
+      it('follows tree order when the assigned array is reordered', async function() {
+        const children = slottedOptions(element);
+        const [one, two, three] = children;
+        element.options = [three, one, two];
+        await settle(element);
+
+        // Placeholder, then the first visible row, not the first assigned row.
+        await pressArrowDown(2);
+
+        const snapshot = await a11ySnapshot();
+        expect(snapshot).axTreeFocusedNode.to.have.axName('one');
+        expect(optionLabels(element)).to.deep.equal(['three', 'one', 'two']);
+        expectSameChildren(children);
+      });
+
+      it('skips a hidden row that is still in the assigned array', async function() {
+        const children = slottedOptions(element);
+        const [one, two, three] = children;
+        two.hidden = true;
+        element.options = [one, two, three];
+        await settle(element);
+
+        // Placeholder, then "one". The next arrow skips hidden "two".
+        await pressArrowDown(2);
+        let snapshot = await a11ySnapshot();
+        expect(snapshot).axTreeFocusedNode.to.have.axName('one');
+
+        await sendKeys({ press: 'ArrowDown' });
+        await element.updateComplete;
+        snapshot = await a11ySnapshot();
+        expect(snapshot).axTreeFocusedNode.to.have.axName('three');
+        expect(element.options).to.include(two);
+        expectSameChildren(children);
+      });
+    });
+
     // A detached assignment stays on the property. The open menu still uses
     // the visible slotted rh-option elements for focus, the checkmark, and
     // outside click.
