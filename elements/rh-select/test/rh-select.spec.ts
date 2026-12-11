@@ -464,6 +464,25 @@ describe('<rh-select>', function() {
         await element.updateComplete;
         expect(element.expanded).to.be.false;
       });
+
+      // A click moves focus to the placeholder. The combobox controller's
+      // listbox Escape listener does not run for that key, so this handler
+      // on the select has to close the menu.
+      it('closes the listbox when Escape is pressed after a click', async function() {
+        const toggleButton = element.shadowRoot!.querySelector('#toggle-button') as HTMLElement;
+        await clickElementAtCenter(toggleButton);
+        await element.updateComplete;
+        await nextFrame();
+        expect(element.expanded).to.be.true;
+
+        await sendKeys({ press: 'Escape' });
+        await element.updateComplete;
+        await nextFrame();
+
+        expect(element.expanded).to.be.false;
+        const snapshot = await a11ySnapshot();
+        expect(snapshot).axTreeFocusedNode.to.have.axRole('combobox');
+      });
     });
 
     describe('clicking an option', function() {
@@ -1566,6 +1585,82 @@ describe('<rh-select>', function() {
           'three',
           'four',
         ]);
+      });
+    });
+
+    // A detached assignment stays on the property. The open menu still uses
+    // the visible slotted rh-option elements for focus, the checkmark, and
+    // outside click.
+    describe('detached option assignment', function() {
+      let element: RhSelect;
+      let outside: HTMLButtonElement;
+
+      async function openMenu() {
+        const toggle = element.shadowRoot!.querySelector('#toggle-button') as HTMLElement;
+        await clickElementAtCenter(toggle);
+        await element.updateComplete;
+        await nextFrame();
+      }
+
+      beforeEach(async function() {
+        const container = await createFixture<HTMLDivElement>(html`
+          <div>
+            <button id="outside">outside</button>
+            <label for="select">label</label>
+            <rh-select id="select" placeholder="Choose">
+              <rh-option>one</rh-option>
+              <rh-option>two</rh-option>
+              <rh-option>three</rh-option>
+            </rh-select>
+          </div>
+        `);
+        element = container.querySelector('rh-select')!;
+        outside = container.querySelector('#outside')!;
+        await settle(element);
+
+        const partners = document.createElement('rh-option') as RhOption;
+        partners.textContent = 'Partners';
+        element.options = [partners];
+        await settle(element);
+      });
+
+      it('focuses the placeholder when opened', async function() {
+        await openMenu();
+
+        expect(element.expanded).to.be.true;
+        // The placeholder's accessible name is its text, not its id.
+        const snapshot = await a11ySnapshot();
+        expect(snapshot).axTreeFocusedNode.to.have.axName('Choose');
+      });
+
+      it('closes when clicking outside', async function() {
+        await openMenu();
+        expect(element.expanded).to.be.true;
+
+        await clickElementAtCenter(outside);
+        await element.updateComplete;
+        await nextFrame();
+
+        expect(element.expanded).to.be.false;
+      });
+
+      it('checks the slotted option that was clicked', async function() {
+        await openMenu();
+
+        const two = element.querySelectorAll('rh-option')[1] as RhOption;
+        await clickElementAtCenter(two);
+        await element.updateComplete;
+        await nextFrame();
+
+        const toggle = element.shadowRoot!.querySelector('#toggle-button');
+        expect(two.selected).to.be.true;
+        expect(element.expanded).to.be.false;
+        expect(toggle?.textContent?.trim()).to.include('two');
+
+        // Reopening still shows the checkmark on that slotted option.
+        await openMenu();
+        expect(element.expanded).to.be.true;
+        expect(two.selected).to.be.true;
       });
     });
   });
