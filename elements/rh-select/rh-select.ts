@@ -144,7 +144,7 @@ export class RhSelect extends LitElement {
     // The menu is the slotted children. This assignment does not add or remove them.
     // Detached entries stay on the property. The combobox keeps the visible rh-option elements.
     this.#options = Array.isArray(next) ? [...next] : [];
-    this.#combobox.items = this.#menuItems();
+    this.#combobox.items = this.#slottedItems();
     this.requestUpdate();
   }
 
@@ -163,7 +163,7 @@ export class RhSelect extends LitElement {
   #slots = new SlotController(this, null, 'placeholder', 'help-text');
 
   #combobox = ComboboxController.of(this, {
-    getItems: () => this.#menuItems(),
+    getItems: () => this.#slottedItems(),
     getFallbackLabel: () => this.accessibleLabel
                          || this.#internals.computedLabelText
                          || this.placeholder
@@ -204,27 +204,15 @@ export class RhSelect extends LitElement {
 
   /**
    * Placeholder plus each visible slotted rh-option, in tree order.
-   * These are the rh-option elements the open menu actually shows.
+   * These are the rh-option elements the combobox may focus and select.
+   * The `options` property can hold a detached, partial, or reordered list.
+   * That list does not change which rows the keyboard can reach.
    */
   #slottedItems(): RhOption[] {
     return [
       this._placeholder,
       ...Array.from(this.querySelectorAll('rh-option')),
     ].filter((x): x is RhOption => !!x && !x.hidden);
-  }
-
-  /**
-   * rh-option elements the combobox may focus and select.
-   * An assigned array is used only when every entry is already one of those elements.
-   * A detached rh-option stays on the `options` property and is left out of the menu,
-   * so focus, the checkmark, and outside-click still apply to the visible rh-option elements.
-   */
-  #menuItems(): RhOption[] {
-    const assigned = this.#options;
-    const inMenu = assigned.length > 0 && assigned.every(option =>
-      option === this._placeholder || (option.isConnected && this.contains(option))
-    );
-    return inMenu ? assigned : this.#slottedItems();
   }
 
   /**
@@ -689,7 +677,7 @@ export class RhSelect extends LitElement {
    */
   #getFocusableOptions(): RhOption[] {
     // Use the visible rows. `options` may hold a detached assignment.
-    return this.#menuItems().filter(option =>
+    return this.#slottedItems().filter(option =>
       option !== this._placeholder && !option.disabled
     );
   }
