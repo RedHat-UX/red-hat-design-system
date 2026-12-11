@@ -139,9 +139,13 @@ export class RhSelect extends LitElement {
     return this.#options;
   }
 
-  set options(v: RhOption[]) {
-    this.#options = [];
-    this.requestUpdate('options', null);
+  set options(next: RhOption[]) {
+    // Copy so a later push on the caller's array does not change this property.
+    // The menu is the slotted children. This assignment does not add or remove them.
+    // Detached entries stay on the property. The combobox keeps the visible rh-option elements.
+    this.#options = Array.isArray(next) ? [...next] : [];
+    this.#combobox.items = this.#slottedItems();
+    this.requestUpdate();
   }
 
   @query('#toggle-button') private _toggleButton?: HTMLButtonElement;
@@ -159,7 +163,7 @@ export class RhSelect extends LitElement {
   #slots = new SlotController(this, null, 'placeholder', 'help-text');
 
   #combobox = ComboboxController.of(this, {
-    getItems: () => this.options,
+    getItems: () => this.#slottedItems(),
     getFallbackLabel: () => this.accessibleLabel
                          || this.#internals.computedLabelText
                          || this.placeholder
@@ -199,14 +203,24 @@ export class RhSelect extends LitElement {
   #isNotPlaceholderOption = (option: RhOption) => option !== this._placeholder;
 
   /**
+   * Placeholder plus each visible slotted rh-option, in tree order.
+   * These are the rh-option elements the combobox may focus and select.
+   * The `options` property can hold a detached, partial, or reordered list.
+   * That list does not change which rows the keyboard can reach.
+   */
+  #slottedItems(): RhOption[] {
+    return [
+      this._placeholder,
+      ...Array.from(this.querySelectorAll('rh-option')),
+    ].filter((x): x is RhOption => !!x && !x.hidden);
+  }
+
+  /**
    * Update options list when rh-option elements are added/removed from the default slot.
    */
   #onSlotchange() {
     if (!isServer) {
-      const newOptions = [
-        this._placeholder,
-        ...Array.from(this.querySelectorAll('rh-option')),
-      ].filter((x): x is RhOption => !!x && !x.hidden);
+      const newOptions = this.#slottedItems();
       this.#options = newOptions;
       // Sync combobox so keyboard nav sees new options
       this.#combobox.items = this.options;
@@ -247,10 +261,7 @@ export class RhSelect extends LitElement {
     super.connectedCallback();
     this.addEventListener('keydown', this.#captureKeydown, { capture: true });
     if (!isServer) {
-      this.#options = [
-        this._placeholder,
-        ...Array.from(this.querySelectorAll('rh-option')),
-      ].filter((x): x is RhOption => !!x && !x.hidden);
+      this.#options = this.#slottedItems();
     }
   }
 
@@ -345,8 +356,9 @@ export class RhSelect extends LitElement {
     this.#syncToggleAccessibleName();
     this.#removeListboxAriaLabelledby();
 
-    // Capture default value for form reset restore
-    if (!isServer && !this.#defaultCaptureDone && this.options.length > 0) {
+    // Capture the default once the menu has a visible row.
+    // `options` can already hold a detached assignment, so it is not a readiness signal.
+    if (!isServer && !this.#defaultCaptureDone && this.#slottedItems().length > 0) {
       const attr = this.getAttribute('value');
       this.#defaultValue = attr ?? this.value ?? '';
       this.#defaultCaptureDone = true;
@@ -361,10 +373,13 @@ export class RhSelect extends LitElement {
   protected formResetCallback() {
     this.#restoringFromReset = true;
     const defaultVal = this.#defaultValue ?? '';
-    const option = this.options.find(
-      opt => opt !== this._placeholder && opt.value === defaultVal
+    // Search the visible rows. `options` may hold a detached entry with the same value,
+    // or it may omit the default row entirely.
+    const option = this.#slottedItems().find(opt =>
+      this.#isNotPlaceholderOption(opt) && opt.value === defaultVal
     );
     this.selected = option ? [option] : [];
+    option?.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
   }
 
   protected formDisabledCallback(disabled: boolean) {
@@ -665,7 +680,8 @@ export class RhSelect extends LitElement {
    * @returns Array of focusable options
    */
   #getFocusableOptions(): RhOption[] {
-    return this.options.filter(option =>
+    // Use the visible rows. `options` may hold a detached assignment.
+    return this.#slottedItems().filter(option =>
       option !== this._placeholder && !option.disabled
     );
   }
@@ -681,6 +697,14 @@ export class RhSelect extends LitElement {
    * @param event - The keyboard event to handle
    */
   #onKeydown(event: KeyboardEvent) {
+    // The combobox controller closes on Escape only from its own listbox listener.
+    // A click moves focus to the placeholder, and that listener does not run for the key.
+    if (event.key === 'Escape' && this.expanded) {
+      event.preventDefault();
+      event.stopPropagation();
+      this.hide();
+      return;
+    }
     // Arrow keys on the toggle button should open the listbox (if needed)
     // and move focus into it. The ComboboxController's toggle-button handler
     // only opens the listbox but never moves focus; #doExpand intentionally
