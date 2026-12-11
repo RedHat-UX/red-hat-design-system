@@ -356,8 +356,9 @@ export class RhSelect extends LitElement {
     this.#syncToggleAccessibleName();
     this.#removeListboxAriaLabelledby();
 
-    // Capture default value for form reset restore
-    if (!isServer && !this.#defaultCaptureDone && this.options.length > 0) {
+    // Capture the default once the menu has a visible row.
+    // `options` can already hold a detached assignment, so it is not a readiness signal.
+    if (!isServer && !this.#defaultCaptureDone && this.#slottedItems().length > 0) {
       const attr = this.getAttribute('value');
       this.#defaultValue = attr ?? this.value ?? '';
       this.#defaultCaptureDone = true;
@@ -372,10 +373,13 @@ export class RhSelect extends LitElement {
   protected formResetCallback() {
     this.#restoringFromReset = true;
     const defaultVal = this.#defaultValue ?? '';
-    const option = this.options.find(
-      opt => opt !== this._placeholder && opt.value === defaultVal
+    // Search the visible rows. `options` may hold a detached entry with the same value,
+    // or it may omit the default row entirely.
+    const option = this.#slottedItems().find(opt =>
+      this.#isNotPlaceholderOption(opt) && opt.value === defaultVal
     );
     this.selected = option ? [option] : [];
+    option?.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
   }
 
   protected formDisabledCallback(disabled: boolean) {
