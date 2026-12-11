@@ -140,10 +140,11 @@ export class RhSelect extends LitElement {
   }
 
   set options(next: RhOption[]) {
-    // Copy so a later push on the caller's array does not change keyboard navigation.
+    // Copy so a later push on the caller's array does not change this property.
     // The menu is the slotted children. This assignment does not add or remove them.
+    // Detached entries stay on the property. The combobox keeps the visible rh-option elements.
     this.#options = Array.isArray(next) ? [...next] : [];
-    this.#combobox.items = this.options;
+    this.#combobox.items = this.#menuItems();
     this.requestUpdate();
   }
 
@@ -162,7 +163,7 @@ export class RhSelect extends LitElement {
   #slots = new SlotController(this, null, 'placeholder', 'help-text');
 
   #combobox = ComboboxController.of(this, {
-    getItems: () => this.options,
+    getItems: () => this.#menuItems(),
     getFallbackLabel: () => this.accessibleLabel
                          || this.#internals.computedLabelText
                          || this.placeholder
@@ -202,14 +203,36 @@ export class RhSelect extends LitElement {
   #isNotPlaceholderOption = (option: RhOption) => option !== this._placeholder;
 
   /**
+   * Placeholder plus each visible slotted rh-option, in tree order.
+   * These are the rh-option elements the open menu actually shows.
+   */
+  #slottedItems(): RhOption[] {
+    return [
+      this._placeholder,
+      ...Array.from(this.querySelectorAll('rh-option')),
+    ].filter((x): x is RhOption => !!x && !x.hidden);
+  }
+
+  /**
+   * rh-option elements the combobox may focus and select.
+   * An assigned array is used only when every entry is already one of those elements.
+   * A detached rh-option stays on the `options` property and is left out of the menu,
+   * so focus, the checkmark, and outside-click still apply to the visible rh-option elements.
+   */
+  #menuItems(): RhOption[] {
+    const assigned = this.#options;
+    const inMenu = assigned.length > 0 && assigned.every(option =>
+      option === this._placeholder || (option.isConnected && this.contains(option))
+    );
+    return inMenu ? assigned : this.#slottedItems();
+  }
+
+  /**
    * Update options list when rh-option elements are added/removed from the default slot.
    */
   #onSlotchange() {
     if (!isServer) {
-      const newOptions = [
-        this._placeholder,
-        ...Array.from(this.querySelectorAll('rh-option')),
-      ].filter((x): x is RhOption => !!x && !x.hidden);
+      const newOptions = this.#slottedItems();
       this.#options = newOptions;
       // Sync combobox so keyboard nav sees new options
       this.#combobox.items = this.options;
@@ -250,10 +273,7 @@ export class RhSelect extends LitElement {
     super.connectedCallback();
     this.addEventListener('keydown', this.#captureKeydown, { capture: true });
     if (!isServer) {
-      this.#options = [
-        this._placeholder,
-        ...Array.from(this.querySelectorAll('rh-option')),
-      ].filter((x): x is RhOption => !!x && !x.hidden);
+      this.#options = this.#slottedItems();
     }
   }
 
@@ -668,7 +688,8 @@ export class RhSelect extends LitElement {
    * @returns Array of focusable options
    */
   #getFocusableOptions(): RhOption[] {
-    return this.options.filter(option =>
+    // Use the visible rows. `options` may hold a detached assignment.
+    return this.#menuItems().filter(option =>
       option !== this._placeholder && !option.disabled
     );
   }
@@ -684,6 +705,14 @@ export class RhSelect extends LitElement {
    * @param event - The keyboard event to handle
    */
   #onKeydown(event: KeyboardEvent) {
+    // The combobox controller closes on Escape only from its own listbox listener.
+    // A click moves focus to the placeholder, and that listener does not run for the key.
+    if (event.key === 'Escape' && this.expanded) {
+      event.preventDefault();
+      event.stopPropagation();
+      this.hide();
+      return;
+    }
     // Arrow keys on the toggle button should open the listbox (if needed)
     // and move focus into it. The ComboboxController's toggle-button handler
     // only opens the listbox but never moves focus; #doExpand intentionally
