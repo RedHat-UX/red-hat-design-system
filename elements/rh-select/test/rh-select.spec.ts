@@ -1031,6 +1031,42 @@ describe('<rh-select>', function() {
       expect(selectWithDefault.value).to.equal('green');
     });
 
+    it('restores the visible row when options holds a detached match', async function() {
+      const formWithDefault = await createFixture<HTMLFormElement>(html`
+        <form>
+          <label for="select">label</label>
+          <rh-select id="select" name="color" value="green" placeholder="placeholder">
+            <rh-option value="red">Red</rh-option>
+            <rh-option value="green">Green</rh-option>
+            <rh-option value="blue">Blue</rh-option>
+          </rh-select>
+        </form>
+      `);
+      const selectWithDefault = formWithDefault.querySelector('rh-select')!;
+      await selectWithDefault.updateComplete;
+      await nextFrame();
+
+      const green = selectWithDefault.querySelector('rh-option[value="green"]') as RhOption;
+      const red = selectWithDefault.querySelector('rh-option[value="red"]') as RhOption;
+      selectWithDefault.selected = [red];
+      await selectWithDefault.updateComplete;
+
+      const detached = document.createElement('rh-option') as RhOption;
+      detached.value = 'green';
+      selectWithDefault.options = [detached];
+
+      formWithDefault.reset();
+      await selectWithDefault.updateComplete;
+      await nextFrame();
+
+      expect(selectWithDefault.value).to.equal('green');
+      expect(green.selected).to.be.true;
+      expect(selectWithDefault.selected[0]).to.equal(green);
+      // Reopening the menu follows this index. Enter would otherwise
+      // reselect whichever row was focused before the reset.
+      expect(green.tabIndex).to.equal(0);
+    });
+
     it('form reset does not dispatch change event', async function() {
       const formWithDefault = await createFixture<HTMLFormElement>(html`
         <form>
