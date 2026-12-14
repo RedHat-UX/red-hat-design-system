@@ -74,7 +74,7 @@ Our design system includes two sets of tokens:
       {%- for _, token in tokens.color[crayon] -%}
       {%- if token.$value and not r/-(rgb|hsl)$/.test(token.name) -%}
       <li>
-        <samp style="background-color: var(--{{token.name}});
+        <samp style="background-color: var(--{{token.name}}, {{token.$value}});
                      color: {{ 'black' if token.attributes.isLight else 'white' }}">{{ token.name }}</samp>
       </li>
       {%- endif -%}
