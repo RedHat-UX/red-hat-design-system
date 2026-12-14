@@ -5,8 +5,8 @@
 # Routes events to agent workflows via reusable-dispatch.yml.
 # All agent execution happens in this repository's context.
 #
-# Security: pull request events use pull_request, not pull_request_target
-# (GitHub blocks pull_request_target by default in public repositories;
+# Security: pull request events use pull_request, not pull_request
+# (GitHub blocks pull_request by default in public repositories;
 # ADR 0164). On pull_request this workflow runs from the PR's own
 # copy and forwards the repository secrets, so the dispatch job runs only for
 # same-repo PRs, whose authors already have write access. Fork PRs are skipped
@@ -53,7 +53,7 @@ jobs:
       issues: write
       packages: read
       pull-requests: write
-    uses: fullsend-ai/fullsend/.github/workflows/reusable-dispatch.yml@d11de3ea0dde5aa652110b6716c19e000c426df7  # v0.57.1
+    uses: fullsend-ai/fullsend/.github/workflows/reusable-dispatch.yml@v0.57.1  # v0.57.1
     with:
       event_action: ${{ github.event.action }}
       mint_url: ${{ vars.FULLSEND_MINT_URL }}
