@@ -97,7 +97,7 @@ The amount of space in a secondary navigation remains about the same on all brea
 ### Large breakpoints
 
 <uxdot-example color-palette="lightest" width-adjustment="992px">
-  <img alt="Image of secondary navigation spacing values on large breakpoints"
+  <img alt="Secondary navigation spacing values on large breakpoints"
        src="../nav-secondary-space-breakpoints-large.avif"
        width="992"
        height="416">
@@ -107,7 +107,7 @@ The amount of space in a secondary navigation remains about the same on all brea
 ### Small breakpoints
 
 <uxdot-example color-palette="lightest" width-adjustment="984px">
-  <img alt="Image of secondary navigation spacing values on small breakpoints"
+  <img alt="Secondary navigation spacing values on small breakpoints"
        src="../nav-secondary-space-breakpoints-small.avif"
        width="984"
        height="554">
@@ -122,14 +122,14 @@ Interaction states are visual representations used to communicate the status of 
 ### Hover
 
 <uxdot-example color-palette="lightest" width-adjustment="992px">
-  <img alt="Image of light scheme secondary navigation hover states"
+  <img alt="Light scheme secondary navigation hover states"
        src="../nav-secondary-interaction-state-hover-scheme-light.avif"
        width="992"
        height="244">
 </uxdot-example>
 
 <uxdot-example color-palette="darkest" width-adjustment="992px">
-  <img alt="Image of dark scheme secondary navigation hover states"
+  <img alt="Dark scheme secondary navigation hover states"
        src="../nav-secondary-interaction-state-hover-scheme-dark.avif"
        width="992"
        height="245">
@@ -137,16 +137,18 @@ Interaction states are visual representations used to communicate the status of 
 
 ### Focus
 
+Keyboard focus uses a 3px solid `--rh-color-border-focus` ring with rounded corners. The ring is inset so it stays inside the gray navigation bar. Below `992px`, top-level links and dropdown triggers are full-width rows and use the same edge-hugging inset ring as accordion headers. From `992px` up, the ring is inset by 3px. The red active bar stays square and sits above the ring.
+
 <uxdot-example color-palette="lightest" width-adjustment="992px">
-  <img alt="Image of light scheme secondary navigation focus states"
-       src="../nav-secondary-interaction-state-focus-scheme-light.avif"
+  <img alt="Light scheme secondary navigation focus states"
+       src="../nav-secondary-interaction-state-focus-scheme-light.svg"
        width="992"
        height="244">
 </uxdot-example>
 
 <uxdot-example color-palette="darkest" width-adjustment="992px">
-  <img alt="Image of dark scheme secondary navigation focus states"
-       src="../nav-secondary-interaction-state-focus-scheme-dark.avif"
+  <img alt="Dark scheme secondary navigation focus states"
+       src="../nav-secondary-interaction-state-focus-scheme-dark.svg"
        width="992"
        height="245">
 </uxdot-example>
@@ -154,16 +156,18 @@ Interaction states are visual representations used to communicate the status of 
 
 ### Active
 
+Press uses the same 3px ring as keyboard focus. A mouse click does not leave the ring behind.
+
 <uxdot-example color-palette="lightest" width-adjustment="992px">
-  <img alt="Image of light scheme secondary navigation active states"
-       src="../nav-secondary-interaction-state-active-scheme-light.avif"
+  <img alt="Light scheme secondary navigation active states"
+       src="../nav-secondary-interaction-state-active-scheme-light.svg"
        width="992"
        height="244">
 </uxdot-example>
 
 <uxdot-example color-palette="darkest" width-adjustment="992px">
-  <img alt="Image of dark scheme secondary navigation active states"
-       src="../nav-secondary-interaction-state-active-scheme-dark.avif"
+  <img alt="Dark scheme secondary navigation active states"
+       src="../nav-secondary-interaction-state-active-scheme-dark.svg"
        width="992"
        height="245">
 </uxdot-example>
