@@ -8,7 +8,7 @@ description: "Select inside a form with an initial value. Reset restores that va
   <rh-select id="my-select" name="products" value="OpenShift" placeholder="Select an item">
     <rh-option>Device Edge</rh-option>
     <rh-option>JBoss Web Server</rh-option>
-    <rh-option>OpenShift</rh-option>
+    <rh-option value="OpenShift">OpenShift</rh-option>
     <rh-option disabled>Red Hat Lightspeed</rh-option>
     <rh-option>Quay</rh-option>
   </rh-select>
@@ -17,6 +17,15 @@ description: "Select inside a form with an initial value. Reset restores that va
 
 <script type="module">
   import '@rhds/elements/rh-select/rh-select.js';
+
+  const select = document.getElementById('my-select');
+  const openshift = select.querySelector('rh-option[value="OpenShift"]');
+
+  await customElements.whenDefined('rh-select');
+  await customElements.whenDefined('rh-option');
+  await select.updateComplete;
+  await openshift.updateComplete;
+  select.selected = openshift;
 </script>
 
 <style>
