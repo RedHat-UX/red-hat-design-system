@@ -2,9 +2,11 @@
   display: flex;
   flex: none;
 
-  /** Tab active border color */
   --_active-tab-border:
-    var(--rh-border-width-lg, 3px) solid var(--_active-tab-border-color,
+    var(--rh-border-width-lg, 3px)
+    solid
+    var(--_active-tab-border-color,
+      /** Tab active border color */
       var(--rh-tabs-active-border-color,
       var(--rh-color-accent-brand)));
   --_active-tab-border-open:
@@ -16,6 +18,7 @@
 
 rh-icon,
 ::slotted(rh-icon[slot='icon']) {
+  /** Tab icon size */
   inline-size: var(--rh-icon-size);
   block-size: var(--rh-icon-size);
   flex: none;
@@ -457,11 +460,19 @@ rh-icon,
   justify-content: var(--rh-tabs-link-inner-justify, initial);
 }
 
-:host(:is(:focus-visible)) {
+:host(:is(:focus-visible, :active)) {
   outline: none;
 
   & #button {
-    border-radius: var(--rh-border-radius-default, 3px);
+    /* Radius is the token minus the offset, clamped at 0. */
+    border-radius:
+      max(
+          0px,
+          calc(
+            var(--rh-border-radius-default, 3px)
+            - var(--rh-tabs-link-focus-outline-offset, -7px)
+          )
+        );
     outline:
       var(--rh-tabs-link-focus-outline,
         var(--rh-border-width-lg, 3px) solid var(--rh-color-interactive-primary-default));
