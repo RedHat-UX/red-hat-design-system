@@ -44,12 +44,16 @@
 }
 
 #outer {
-  position: relative;
+  /* 1px keeps the menu aligned with the trigger.
+     Set --_select-border-width: 0 when a sized trigger should sit flush with a input. */
   border: 1px solid transparent;
+  border-width: var(--_select-border-width, 1px);
+  position: relative;
 }
 
 #listbox-container {
   display: inline-flex;
+  inline-size: max-content;
 
   /** Surface color design token for the dropdown, adapts to light/dark theme */
   background-color:
@@ -80,7 +84,8 @@
   display: flex;
   flex-direction: column;
   position: relative;
-  inline-size: 100%;
+  inline-size: max-content;
+  min-inline-size: 100%;
 }
 
 #toggle {
@@ -95,8 +100,26 @@
 
 #toggle,
 #toggle-button {
+  box-sizing: border-box;
+  block-size: var(--_select-block-size, auto);
+  min-block-size: var(--_select-block-size, 37px);
   align-items: center;
-  border-radius: var(--rh-border-radius-default, 3px);
+  border-start-start-radius:
+    var(--_select-border-start-radius,
+      /** Toggle start radius */
+      var(--rh-border-radius-default, 3px));
+  border-end-start-radius:
+    var(--_select-border-start-radius,
+      /** Toggle start radius */
+      var(--rh-border-radius-default, 3px));
+  border-start-end-radius:
+    var(--_select-border-end-radius,
+      /** Toggle end radius */
+      var(--rh-border-radius-default, 3px));
+  border-end-end-radius:
+    var(--_select-border-end-radius,
+      /** Toggle end radius */
+      var(--rh-border-radius-default, 3px));
   display: flex;
 }
 
@@ -127,7 +150,6 @@
 
   /** Medium spacing between toggle text and icons */
   gap: var(--rh-space-md, 8px);
-  min-block-size: 37px;
   padding: var(--rh-space-md, 8px) var(--rh-space-lg, 16px);
   text-align: start;
 

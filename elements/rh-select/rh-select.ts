@@ -302,7 +302,7 @@ export class RhSelect extends LitElement {
              ?hidden="${!expanded}"
              style="${styleMap({
                marginBlockStart: listboxMarginBlockStart,
-               inlineSize: width ? `${width - 2}px` : 'auto',
+               minInlineSize: width ? `${width - 2}px` : 'auto',
              })}">
           <div id="listbox"
                @keydown="${this.#onKeydown}">
