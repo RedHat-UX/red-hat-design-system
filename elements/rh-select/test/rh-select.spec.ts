@@ -1378,4 +1378,111 @@ describe('<rh-select>', function() {
       expect(comboboxNode?.description).to.equal('MySlottedHelpText');
     });
   });
+
+  describe('search scope', function() {
+    function toggleButton(element: RhSelect) {
+      return element.shadowRoot!.querySelector('#toggle-button') as HTMLElement;
+    }
+
+    function listbox(element: RhSelect) {
+      return element.shadowRoot!.querySelector('#listbox-container') as HTMLElement;
+    }
+
+    it('names the combobox from a visually hidden Search in label', async function() {
+      const container = await createFixture<HTMLDivElement>(html`
+        <div>
+          <label class="visually-hidden" for="search-scope">Search in</label>
+          <rh-select id="search-scope" value="all">
+            <rh-option value="all">All</rh-option>
+            <rh-option value="containers">Containers</rh-option>
+          </rh-select>
+        </div>
+      `);
+      const element = container.querySelector('rh-select')!;
+      await element.updateComplete;
+
+      const snapshot = await a11ySnapshot();
+      expect(snapshot).to.axContainQuery({
+        role: 'combobox',
+        name: 'Search in',
+      });
+    });
+
+    it('keeps the default host taller than the 37px minimum', async function() {
+      const element = await createFixture<RhSelect>(html`
+        <rh-select>
+          <rh-option>All</rh-option>
+        </rh-select>
+      `);
+      await element.updateComplete;
+      await nextFrame();
+
+      const outer = element.shadowRoot!.querySelector('#outer') as HTMLElement;
+      // #outer's 1px transparent border stays, so the host is taller than the button minimum.
+      expect(getComputedStyle(outer).borderTopWidth).to.equal('1px');
+      expect(getComputedStyle(toggleButton(element)).minBlockSize).to.equal('37px');
+      expect(element.getBoundingClientRect().height).to.be.greaterThan(37);
+    });
+
+    it('sizes the toggle to a 37px border box when --_select-block-size is set', async function() {
+      const element = await createFixture<RhSelect>(html`
+        <rh-select style="--_select-block-size: 37px; --_select-border-width: 0">
+          <rh-option>All</rh-option>
+        </rh-select>
+      `);
+      await element.updateComplete;
+      await nextFrame();
+
+      const button = toggleButton(element);
+      const outer = element.shadowRoot!.querySelector('#outer') as HTMLElement;
+      expect(getComputedStyle(button).boxSizing).to.equal('border-box');
+      expect(button.getBoundingClientRect().height).to.be.closeTo(37, 0.5);
+      // The transparent border drops out so the host matches the 37px button.
+      expect(getComputedStyle(outer).borderTopWidth).to.equal('0px');
+      expect(element.getBoundingClientRect().height).to.be.closeTo(37, 0.5);
+
+      element.style.setProperty('--_select-block-size', '48px');
+      await nextFrame();
+      expect(button.getBoundingClientRect().height).to.be.closeTo(48, 0.5);
+    });
+
+    it('opens wider than a short trigger when an option is longer', async function() {
+      const element = await createFixture<RhSelect>(html`
+        <rh-select style="inline-size: fit-content" value="all">
+          <rh-option value="all">All</rh-option>
+          <rh-option value="containers">Containers</rh-option>
+        </rh-select>
+      `);
+      await element.updateComplete;
+      await nextFrame();
+      await element.show();
+      await element.updateComplete;
+      await nextFrame();
+
+      const buttonWidth = toggleButton(element).getBoundingClientRect().width;
+      const menuWidth = listbox(element).getBoundingClientRect().width;
+      expect(menuWidth).to.be.greaterThan(buttonWidth);
+    });
+
+    it('keeps a wide menu at least as wide as its trigger', async function() {
+      const container = await createFixture<HTMLDivElement>(html`
+        <div style="inline-size: 320px">
+          <rh-select>
+            <rh-option>One</rh-option>
+            <rh-option>Two</rh-option>
+          </rh-select>
+        </div>
+      `);
+      const element = container.querySelector('rh-select')!;
+      await element.updateComplete;
+      await nextFrame();
+      await element.show();
+      await element.updateComplete;
+      await nextFrame();
+
+      const buttonWidth = toggleButton(element).getBoundingClientRect().width;
+      const menuWidth = listbox(element).getBoundingClientRect().width;
+      expect(menuWidth).to.be.at.least(buttonWidth - 1);
+    });
+  });
 });
