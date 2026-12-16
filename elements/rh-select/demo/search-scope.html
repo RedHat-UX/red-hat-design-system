@@ -1,0 +1,111 @@
+---
+description: "Select beside a text field, as the search scope in primary navigation."
+---
+<div class="search-bar">
+  <label class="visually-hidden" for="search-scope">Search in</label>
+  <rh-select id="search-scope" name="search-scope" value="all">
+    <rh-option value="all">All</rh-option>
+    <rh-option value="software">Software</rh-option>
+    <rh-option value="hardware">Hardware</rh-option>
+    <rh-option value="cloud">Cloud</rh-option>
+    <rh-option value="containers">Containers</rh-option>
+    <rh-option value="solutions">Solutions</rh-option>
+    <rh-option value="partners">Partners</rh-option>
+  </rh-select>
+  <label class="visually-hidden" for="search-query">Search</label>
+  <input id="search-query" type="text" placeholder="Search">
+  <button type="button" aria-label="Submit search">
+    <rh-icon set="microns" icon="arrow-right"></rh-icon>
+  </button>
+</div>
+
+<script type="module">
+  import '@rhds/elements/rh-select/rh-select.js';
+  import '@rhds/elements/rh-icon/rh-icon.js';
+
+  const scope = document.querySelector('#search-scope');
+  await scope.updateComplete;
+  scope.selected = scope.querySelector('rh-option[value="all"]');
+</script>
+
+<style>
+  .search-bar {
+    align-items: stretch;
+    display: flex;
+    inline-size: 360px;
+    margin: 20px;
+    overflow: visible;
+    position: relative;
+  }
+
+  .visually-hidden {
+    block-size: 1px;
+    border: 0;
+    clip: rect(0, 0, 0, 0);
+    inline-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    white-space: nowrap;
+  }
+
+  .search-bar rh-select {
+    --_select-block-size: 37px;
+    --_select-border-end-radius: 0;
+    --_select-border-start-radius: 6px;
+    /* Drop #outer's transparent border so the trigger height matches the input. */
+    --_select-border-width: 0;
+
+    flex: 0 0 auto;
+    inline-size: fit-content;
+  }
+
+  .search-bar input,
+  .search-bar button {
+    background-color: light-dark(
+      var(--rh-color-surface-lightest, #ffffff),
+      var(--rh-color-surface-darkest, #151515)
+    );
+    block-size: 37px;
+    border-color: var(--rh-color-border-subtle);
+    border-style: solid;
+    border-width: var(--rh-border-width-sm, 1px);
+    box-sizing: border-box;
+    color: var(--rh-color-text-primary);
+    font-family: var(--rh-font-family-body-text, RedHatText, 'Red Hat Text', Helvetica, Arial, sans-serif);
+    font-size: var(--rh-font-size-body-text-sm, 0.875rem);
+    line-height: var(--rh-line-height-body-text, 1.5);
+    margin: 0;
+  }
+
+  .search-bar input {
+    border-inline-width: 0; /* The select's end border is the divider. */
+    border-radius: 0;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    padding-inline: var(--rh-space-md, 8px);
+  }
+
+  .search-bar input::placeholder {
+    color: var(--rh-color-text-secondary);
+  }
+
+  .search-bar button {
+    align-items: center;
+    border-end-end-radius: 6px;
+    border-end-start-radius: 0;
+    border-start-end-radius: 6px;
+    border-start-start-radius: 0;
+    display: flex;
+    flex: 0 0 46px;
+    inline-size: 46px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .search-bar :is(input, button):focus-visible {
+    border-color: var(--rh-color-border-focus);
+    outline-color: var(--rh-color-border-focus);
+  }
+</style>
