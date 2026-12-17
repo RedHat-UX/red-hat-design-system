@@ -30,6 +30,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
+  overflow-wrap: break-word;
   padding: var(--rh-space-md, 8px) var(--rh-space-lg, 16px);
 }
 
@@ -55,6 +56,7 @@
 
 #label {
   flex: 1 1 auto;
+  min-inline-size: 0;
 }
 
 #label,
@@ -71,6 +73,7 @@ rh-icon[icon='checkmark'] {
 #description {
   display: block;
   flex: 1 0 100%;
+  min-inline-size: 0; /* Ensure long descriptions don't widen the label */
 }
 
 slot[name='description'] {

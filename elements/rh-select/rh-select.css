@@ -54,6 +54,8 @@
 #listbox-container {
   display: inline-flex;
   inline-size: max-content;
+  min-inline-size: min(max(100%, 20ch), 100svw);
+  max-inline-size: min(max(100%, 20ch), 100svw);
 
   /** Surface color design token for the dropdown, adapts to light/dark theme */
   background-color:
@@ -72,6 +74,8 @@
   /** Medium spacing design token for vertical padding */
   padding-block: var(--rh-space-md, 8px);
   position: absolute;
+  inset-block-start: 100%;
+  margin-block-start: 4px;
   opacity: 0;
 }
 
@@ -80,12 +84,37 @@
   z-index: 1000;
 }
 
+@supports (position-area: block-end) {
+  :host {
+    anchor-scope: --rh-select-trigger;
+  }
+
+  #toggle-button {
+    anchor-name: --rh-select-trigger;
+  }
+
+  #listbox-container {
+    box-sizing: border-box;
+    inset-block-start: auto; /* Override/reset fallback value */
+    margin-block-start: 4px;
+    min-inline-size: min(anchor-size(width, 100%), 100%);
+    max-inline-size: min(40ch, 100%);
+    position: fixed;
+    position-anchor: --rh-select-trigger;
+
+    /* Below the trigger, from its start edge to the viewport's end edge. */
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+  }
+}
+
 #listbox {
   display: flex;
   flex-direction: column;
   position: relative;
-  inline-size: max-content;
-  min-inline-size: 100%;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 #toggle {
@@ -96,6 +125,7 @@
         var(--rh-color-surface-darkest, #151515)
       );
   justify-content: space-between;
+  position: relative; /* For when anchor positioning is unavailable. */
 }
 
 #toggle,
