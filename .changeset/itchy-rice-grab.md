@@ -2,4 +2,4 @@
 "@rhds/elements": patch
 ---
 
-`<rh-select>`: allow the select's picker to grow wider than the trigger
+`<rh-select>`: let the picker grow wider than a short trigger
