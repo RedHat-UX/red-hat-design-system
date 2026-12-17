@@ -36,12 +36,19 @@ let RhAudioPlayerScrollingTextOverflow = class RhAudioPlayerScrollingTextOverflo
         this.requestUpdate();
     }
     render() {
-        const direction = __classPrivateFieldGet(this, _RhAudioPlayerScrollingTextOverflow_style, "f")?.direction ?? 'auto';
+        const computedDirection = __classPrivateFieldGet(this, _RhAudioPlayerScrollingTextOverflow_style, "f")?.direction ?? '';
+        const directionClass = computedDirection === 'rtl' || computedDirection === 'ltr' ?
+            computedDirection
+            : '';
         const scrolling = __classPrivateFieldGet(this, _RhAudioPlayerScrollingTextOverflow_scrolling, "f");
         const scrollable = __classPrivateFieldGet(this, _RhAudioPlayerScrollingTextOverflow_instances, "a", _RhAudioPlayerScrollingTextOverflow_isScrollable_get);
+        const outerClassMap = {
+            ltr: directionClass === 'ltr',
+            rtl: directionClass === 'rtl',
+        };
         return html `
       <div id="outer"
-           class="${classMap({ [direction]: true })}"
+           class="${classMap(outerClassMap)}"
            @mouseover=${this.startScrolling}
            @mouseout=${this.stopScrolling}
            @focus=${this.startScrolling}

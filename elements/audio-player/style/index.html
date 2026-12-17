@@ -43,8 +43,8 @@
     "@lit/context": "/assets/packages/@lit/context/index.js",
     "lit/directives/class-map.js": "/assets/packages/lit/directives/class-map.js",
     "lit/directives/repeat.js": "/assets/packages/lit/directives/repeat.js",
-    "@webcomponents/template-shadowroot/template-shadowroot.js": "https://ga.jspm.io/npm:@webcomponents/template-shadowroot@0.2.1/template-shadowroot.js",
     "@patternfly/pfe-core": "https://ga.jspm.io/npm:@patternfly/pfe-core@6.0.0/core.js",
+    "@webcomponents/template-shadowroot/template-shadowroot.js": "https://ga.jspm.io/npm:@webcomponents/template-shadowroot@0.2.1/template-shadowroot.js",
     "vue/dist/vue.esm-browser.js": "https://ga.jspm.io/npm:vue@3.5.21/dist/vue.esm-browser.js",
     "element-internals-polyfill": "/assets/packages/element-internals-polyfill/dist/index.js",
     "lit/": "/assets/packages/lit/",
@@ -5401,7 +5401,7 @@
       </rh-surface>
     <!--/lit-part--></template>
   <h3 slot="header">Helpful tip</h3>
-  <p>The Focus state has the same styles as the Hover state.</p>
+  <p>Keyboard focus adds a 3px solid focus ring. Menu items use an inset ring. A mouse click does not leave the ring.</p>
 </rh-alert>
 <uxdot-example   color-palette="lightest" width-adjustment="715px"><template shadowroot="open" shadowrootmode="open"><style>:host{color-scheme:inherit}:host([color-palette^=dark]){color-scheme:dark only}:host([color-palette^=light]){color-scheme:light only}:host([color-palette=lightest]){--rh-color-surface:var(--rh-color-surface-lightest,#fff)}:host([color-palette=lighter]){--rh-color-surface:var(--rh-color-surface-lighter,#f2f2f2)}:host([color-palette=light]){--rh-color-surface:var(--rh-color-surface-light,#e0e0e0)}:host([color-palette=dark]){--rh-color-surface:var(--rh-color-surface-dark,#383838)}:host([color-palette=darker]){--rh-color-surface:var(--rh-color-surface-darker,#1f1f1f)}:host([color-palette=darkest]){--rh-color-surface:var(--rh-color-surface-darkest,#151515)}:host{margin-block-end:var(--rh-space-2xl,32px);display:block;container:host/inline-size}:host([transparent]){--rh-color-surface:transparent}#container{padding:var(--rh-space-2xl,32px);align-items:var(--_alignment,center);border-width:var(--rh-border-width-sm,1px);border-style:solid;border-color:var(--rh-color-border-subtle);border-radius:var(--rh-border-radius-default,3px);background-color:var(--rh-color-surface);color:var(--rh-color-text-primary);flex-direction:column;justify-content:center;display:flex}::slotted(*){align-items:var(--_alignment,center);flex-direction:column;justify-content:center;max-width:100%;height:auto;display:flex}.widthAdjustment ::slotted(*){width:var(--_width)}:host([variant=full]) #container{padding:0}:host([danger]) #container{--rh-color-border-subtle:var(--rh-color-border-destructive);background-image:url(/assets/best-practices-danger-icon.svg);background-position:8px 8px;background-repeat:no-repeat}:host([no-border]:not([danger])) #container{border:none}@container host (width>=576px){#container{padding:var(--rh-space-3xl,48px)}}@container host (width>=768px){#container{padding:var(--rh-space-4xl,64px)}}</style><!--lit-part AzCbcegPFE8=-->
       <!--lit-node 0--><div id="container"
@@ -5411,7 +5411,7 @@
         <slot></slot>
       </div>
     <!--/lit-part--></template>
-  <img alt="Image of light theme audio player focus states" src="../audio-player-interaction-state-focus-theme-light.png" width="715" height="504" loading="lazy">
+  <img alt="Light theme audio player keyboard focus with a 3px focus ring" src="../audio-player-interaction-state-focus-theme-light.png" width="715" height="504" loading="lazy">
 </uxdot-example>
 <uxdot-example   color-palette="darkest" width-adjustment="712px"><template shadowroot="open" shadowrootmode="open"><style>:host{color-scheme:inherit}:host([color-palette^=dark]){color-scheme:dark only}:host([color-palette^=light]){color-scheme:light only}:host([color-palette=lightest]){--rh-color-surface:var(--rh-color-surface-lightest,#fff)}:host([color-palette=lighter]){--rh-color-surface:var(--rh-color-surface-lighter,#f2f2f2)}:host([color-palette=light]){--rh-color-surface:var(--rh-color-surface-light,#e0e0e0)}:host([color-palette=dark]){--rh-color-surface:var(--rh-color-surface-dark,#383838)}:host([color-palette=darker]){--rh-color-surface:var(--rh-color-surface-darker,#1f1f1f)}:host([color-palette=darkest]){--rh-color-surface:var(--rh-color-surface-darkest,#151515)}:host{margin-block-end:var(--rh-space-2xl,32px);display:block;container:host/inline-size}:host([transparent]){--rh-color-surface:transparent}#container{padding:var(--rh-space-2xl,32px);align-items:var(--_alignment,center);border-width:var(--rh-border-width-sm,1px);border-style:solid;border-color:var(--rh-color-border-subtle);border-radius:var(--rh-border-radius-default,3px);background-color:var(--rh-color-surface);color:var(--rh-color-text-primary);flex-direction:column;justify-content:center;display:flex}::slotted(*){align-items:var(--_alignment,center);flex-direction:column;justify-content:center;max-width:100%;height:auto;display:flex}.widthAdjustment ::slotted(*){width:var(--_width)}:host([variant=full]) #container{padding:0}:host([danger]) #container{--rh-color-border-subtle:var(--rh-color-border-destructive);background-image:url(/assets/best-practices-danger-icon.svg);background-position:8px 8px;background-repeat:no-repeat}:host([no-border]:not([danger])) #container{border:none}@container host (width>=576px){#container{padding:var(--rh-space-3xl,48px)}}@container host (width>=768px){#container{padding:var(--rh-space-4xl,64px)}}</style><!--lit-part AzCbcegPFE8=-->
       <!--lit-node 0--><div id="container"
@@ -5421,7 +5421,7 @@
         <slot></slot>
       </div>
     <!--/lit-part--></template>
-  <img alt="Image of dark theme audio player focus states" src="../audio-player-interaction-state-focus-theme-dark.png" width="712" height="504" loading="lazy">
+  <img alt="Dark theme audio player keyboard focus with a 3px focus ring" src="../audio-player-interaction-state-focus-theme-dark.png" width="712" height="504" loading="lazy">
 </uxdot-example>
 <uxdot-copy-permalink  class="h3"><template shadowroot="open" shadowrootmode="open"><style>:host{align-items:center;margin-block-end:var(--rh-space-lg,16px);display:flex}#signifier{display:var(--perma-signifier-display,none)}#button{border-radius:var(--rh-border-radius-default,3px);background:0 0;border:none;align-items:center;height:1.75rem;display:none}#button:is(:hover,:focus){background:var(--uxdot-copy-permalink-button-background,light-dark(var(--rh-color-surface-light,#e0e0e0),var(--rh-color-surface-dark,#383838)));color:var(--rh-color-text-primary)}:host(:state(--rendered)) #button{display:flex}::slotted(:is(h1,h2,h3,h4,h5,h6)){color:inherit;text-decoration:inherit;align-items:center;display:flex;margin-block-end:0!important}</style><!--lit-part uJX07w0RWL0=-->
       <slot></slot>
@@ -5499,7 +5499,7 @@
       </rh-surface>
     <!--/lit-part--></template>
   <h3 slot="header">Helpful tip</h3>
-  <p>The Active state has the same styles as the Hover state.</p>
+  <p>Press uses the same 3px focus ring as keyboard focus.</p>
 </rh-alert>
 <uxdot-example   color-palette="lightest" width-adjustment="715px"><template shadowroot="open" shadowrootmode="open"><style>:host{color-scheme:inherit}:host([color-palette^=dark]){color-scheme:dark only}:host([color-palette^=light]){color-scheme:light only}:host([color-palette=lightest]){--rh-color-surface:var(--rh-color-surface-lightest,#fff)}:host([color-palette=lighter]){--rh-color-surface:var(--rh-color-surface-lighter,#f2f2f2)}:host([color-palette=light]){--rh-color-surface:var(--rh-color-surface-light,#e0e0e0)}:host([color-palette=dark]){--rh-color-surface:var(--rh-color-surface-dark,#383838)}:host([color-palette=darker]){--rh-color-surface:var(--rh-color-surface-darker,#1f1f1f)}:host([color-palette=darkest]){--rh-color-surface:var(--rh-color-surface-darkest,#151515)}:host{margin-block-end:var(--rh-space-2xl,32px);display:block;container:host/inline-size}:host([transparent]){--rh-color-surface:transparent}#container{padding:var(--rh-space-2xl,32px);align-items:var(--_alignment,center);border-width:var(--rh-border-width-sm,1px);border-style:solid;border-color:var(--rh-color-border-subtle);border-radius:var(--rh-border-radius-default,3px);background-color:var(--rh-color-surface);color:var(--rh-color-text-primary);flex-direction:column;justify-content:center;display:flex}::slotted(*){align-items:var(--_alignment,center);flex-direction:column;justify-content:center;max-width:100%;height:auto;display:flex}.widthAdjustment ::slotted(*){width:var(--_width)}:host([variant=full]) #container{padding:0}:host([danger]) #container{--rh-color-border-subtle:var(--rh-color-border-destructive);background-image:url(/assets/best-practices-danger-icon.svg);background-position:8px 8px;background-repeat:no-repeat}:host([no-border]:not([danger])) #container{border:none}@container host (width>=576px){#container{padding:var(--rh-space-3xl,48px)}}@container host (width>=768px){#container{padding:var(--rh-space-4xl,64px)}}</style><!--lit-part AzCbcegPFE8=-->
       <!--lit-node 0--><div id="container"
@@ -5509,7 +5509,7 @@
         <slot></slot>
       </div>
     <!--/lit-part--></template>
-  <img alt="Image of light theme audio player active states" src="../audio-player-interaction-state-active-theme-light.png" width="715" height="504" loading="lazy">
+  <img alt="Light theme audio player press state with a 3px focus ring" src="../audio-player-interaction-state-active-theme-light.png" width="715" height="504" loading="lazy">
 </uxdot-example>
 <uxdot-example   color-palette="darkest" width-adjustment="712px"><template shadowroot="open" shadowrootmode="open"><style>:host{color-scheme:inherit}:host([color-palette^=dark]){color-scheme:dark only}:host([color-palette^=light]){color-scheme:light only}:host([color-palette=lightest]){--rh-color-surface:var(--rh-color-surface-lightest,#fff)}:host([color-palette=lighter]){--rh-color-surface:var(--rh-color-surface-lighter,#f2f2f2)}:host([color-palette=light]){--rh-color-surface:var(--rh-color-surface-light,#e0e0e0)}:host([color-palette=dark]){--rh-color-surface:var(--rh-color-surface-dark,#383838)}:host([color-palette=darker]){--rh-color-surface:var(--rh-color-surface-darker,#1f1f1f)}:host([color-palette=darkest]){--rh-color-surface:var(--rh-color-surface-darkest,#151515)}:host{margin-block-end:var(--rh-space-2xl,32px);display:block;container:host/inline-size}:host([transparent]){--rh-color-surface:transparent}#container{padding:var(--rh-space-2xl,32px);align-items:var(--_alignment,center);border-width:var(--rh-border-width-sm,1px);border-style:solid;border-color:var(--rh-color-border-subtle);border-radius:var(--rh-border-radius-default,3px);background-color:var(--rh-color-surface);color:var(--rh-color-text-primary);flex-direction:column;justify-content:center;display:flex}::slotted(*){align-items:var(--_alignment,center);flex-direction:column;justify-content:center;max-width:100%;height:auto;display:flex}.widthAdjustment ::slotted(*){width:var(--_width)}:host([variant=full]) #container{padding:0}:host([danger]) #container{--rh-color-border-subtle:var(--rh-color-border-destructive);background-image:url(/assets/best-practices-danger-icon.svg);background-position:8px 8px;background-repeat:no-repeat}:host([no-border]:not([danger])) #container{border:none}@container host (width>=576px){#container{padding:var(--rh-space-3xl,48px)}}@container host (width>=768px){#container{padding:var(--rh-space-4xl,64px)}}</style><!--lit-part AzCbcegPFE8=-->
       <!--lit-node 0--><div id="container"
@@ -5519,7 +5519,7 @@
         <slot></slot>
       </div>
     <!--/lit-part--></template>
-  <img alt="Image of dark theme audio player active states" src="../audio-player-interaction-state-active-theme-dark.png" width="712" height="504" loading="lazy">
+  <img alt="Dark theme audio player press state with a 3px focus ring" src="../audio-player-interaction-state-active-theme-dark.png" width="712" height="504" loading="lazy">
 </uxdot-example>
 
 
