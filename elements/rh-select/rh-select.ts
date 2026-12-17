@@ -261,14 +261,9 @@ export class RhSelect extends LitElement {
   override render() {
     const { disabled, expanded, placeholder } = this;
     const { anchor = 'bottom', alignment = 'start', styles = {} } = this.#float;
-    const { height = 0, width = 0 } = isServer ? {} : (this.getBoundingClientRect?.() ?? {});
     const hasSelection = !!(Array.isArray(this.selected) ? this.selected.length : this.selected);
     const hideHelpText = this.#slots.isEmpty('help-text') && !this.helpText;
     const placeholderIsInert = !placeholder && this.#slots.isEmpty('placeholder');
-    const listboxOffsetWithoutHelpText = `${height + 4 || 0}px`;
-    const listboxOffsetWithHelpText = `${height - 25 || 0}px`;
-    const listboxMarginBlockStart = !hideHelpText ?
-      listboxOffsetWithHelpText : listboxOffsetWithoutHelpText;
     return html`
       <div id="outer"
            style="${styleMap(styles)}"
@@ -297,25 +292,20 @@ export class RhSelect extends LitElement {
             </rh-icon>
             <rh-icon id="toggle-icon" set="microns" icon="caret-down-fill"></rh-icon>
           </button>
-        </div>
-        <div id="listbox-container"
-             ?hidden="${!expanded}"
-             style="${styleMap({
-               marginBlockStart: listboxMarginBlockStart,
-               inlineSize: width ? `${width - 2}px` : 'auto',
-             })}">
-          <div id="listbox"
-               @keydown="${this.#onKeydown}">
-            <rh-option id="placeholder"
-                       disabled
-                       ?inert="${placeholderIsInert || hasSelection}"
-                       ?hidden="${!placeholder && this.#slots.isEmpty('placeholder')}">
-              <!-- Placeholder inline text for the select. Overrides the \`placeholder\` attribute. Screen readers announce this text as the default label when no other label is provided. -->
-              <slot name="placeholder">${placeholder ?? ''}</slot>
-            </rh-option>
-            ${this.#combobox.renderItemsToShadowRoot()}
-            <!-- Insert \`rh-option\` elements and optional \`rh-option-group\` or \`hr\` separator elements. Each \`rh-option\` must have accessible text content (slotted text or \`label\` attribute) so screen readers can announce it. -->
-            <slot @slotchange="${this.#onSlotchange}"></slot>
+          <div id="listbox-container" ?hidden="${!expanded}">
+            <div id="listbox"
+                 @keydown="${this.#onKeydown}">
+              <rh-option id="placeholder"
+                         disabled
+                         ?inert="${placeholderIsInert || hasSelection}"
+                         ?hidden="${!placeholder && this.#slots.isEmpty('placeholder')}">
+                <!-- Placeholder inline text for the select. Overrides the \`placeholder\` attribute. Screen readers announce this text as the default label when no other label is provided. -->
+                <slot name="placeholder">${placeholder ?? ''}</slot>
+              </rh-option>
+              ${this.#combobox.renderItemsToShadowRoot()}
+              <!-- Insert \`rh-option\` elements and optional \`rh-option-group\` or \`hr\` separator elements. Each \`rh-option\` must have accessible text content (slotted text or \`label\` attribute) so screen readers can announce it. -->
+              <slot @slotchange="${this.#onSlotchange}"></slot>
+            </div>
           </div>
         </div>
         <div id="help-text" ?hidden="${hideHelpText}">
