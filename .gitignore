@@ -114,3 +114,6 @@ profiles/
 
 # Claude
 .claude/settings.local.json
+
+# fullsend local resource cache
+.fullsend/.fullsend-cache/
