@@ -464,6 +464,25 @@ describe('<rh-select>', function() {
         await element.updateComplete;
         expect(element.expanded).to.be.false;
       });
+
+      // A click moves focus to the placeholder. The combobox controller's
+      // listbox Escape listener does not run for that key, so this handler
+      // on the select has to close the menu.
+      it('closes the listbox when Escape is pressed after a click', async function() {
+        const toggleButton = element.shadowRoot!.querySelector('#toggle-button') as HTMLElement;
+        await clickElementAtCenter(toggleButton);
+        await element.updateComplete;
+        await nextFrame();
+        expect(element.expanded).to.be.true;
+
+        await sendKeys({ press: 'Escape' });
+        await element.updateComplete;
+        await nextFrame();
+
+        expect(element.expanded).to.be.false;
+        const snapshot = await a11ySnapshot();
+        expect(snapshot).axTreeFocusedNode.to.have.axRole('combobox');
+      });
     });
 
     describe('clicking an option', function() {
@@ -1012,6 +1031,42 @@ describe('<rh-select>', function() {
       expect(selectWithDefault.value).to.equal('green');
     });
 
+    it('restores the visible row when options holds a detached match', async function() {
+      const formWithDefault = await createFixture<HTMLFormElement>(html`
+        <form>
+          <label for="select">label</label>
+          <rh-select id="select" name="color" value="green" placeholder="placeholder">
+            <rh-option value="red">Red</rh-option>
+            <rh-option value="green">Green</rh-option>
+            <rh-option value="blue">Blue</rh-option>
+          </rh-select>
+        </form>
+      `);
+      const selectWithDefault = formWithDefault.querySelector('rh-select')!;
+      await selectWithDefault.updateComplete;
+      await nextFrame();
+
+      const green = selectWithDefault.querySelector('rh-option[value="green"]') as RhOption;
+      const red = selectWithDefault.querySelector('rh-option[value="red"]') as RhOption;
+      selectWithDefault.selected = [red];
+      await selectWithDefault.updateComplete;
+
+      const detached = document.createElement('rh-option') as RhOption;
+      detached.value = 'green';
+      selectWithDefault.options = [detached];
+
+      formWithDefault.reset();
+      await selectWithDefault.updateComplete;
+      await nextFrame();
+
+      expect(selectWithDefault.value).to.equal('green');
+      expect(green.selected).to.be.true;
+      expect(selectWithDefault.selected[0]).to.equal(green);
+      // Reopening the menu follows this index. Enter would otherwise
+      // reselect whichever row was focused before the reset.
+      expect(green.tabIndex).to.equal(0);
+    });
+
     it('form reset does not dispatch change event', async function() {
       const formWithDefault = await createFixture<HTMLFormElement>(html`
         <form>
@@ -1376,6 +1431,366 @@ describe('<rh-select>', function() {
       const snapshot = await a11ySnapshot();
       const comboboxNode = querySnapshot(snapshot, { role: 'combobox', name: 'Select' });
       expect(comboboxNode?.description).to.equal('MySlottedHelpText');
+    });
+  });
+
+  describe('options property', function() {
+    // Labels for the options array. The shadow placeholder has no light-DOM
+    // text, so its id stands in for that entry.
+    function optionLabels(element: RhSelect): string[] {
+      return element.options.map(option =>
+        option.id === 'placeholder' ? 'placeholder' : (option.textContent ?? '').trim()
+      );
+    }
+
+    // Light-DOM options only. The placeholder lives in the shadow root.
+    function slottedOptions(element: RhSelect): RhOption[] {
+      return [...element.querySelectorAll('rh-option')] as RhOption[];
+    }
+
+    async function settle(element: RhSelect) {
+      await element.updateComplete;
+      // slotchange rebuilds `options` after the render that assigns the slot.
+      await nextFrame();
+    }
+
+    describe('slotted options', function() {
+      let element: RhSelect;
+
+      beforeEach(async function() {
+        const container = await createFixture<HTMLDivElement>(html`
+          <div>
+            <label for="select">label</label>
+            <rh-select id="select" placeholder="Choose">
+              <rh-option>one</rh-option>
+              <rh-option-group label="group">
+                <rh-option>two</rh-option>
+              </rh-option-group>
+              <rh-option hidden>hidden</rh-option>
+              <rh-option>three</rh-option>
+            </rh-select>
+          </div>
+        `);
+        element = container.querySelector('rh-select')!;
+        await settle(element);
+      });
+
+      it('lists the placeholder, then each visible option in tree order', function() {
+        expect(optionLabels(element)).to.deep.equal([
+          'placeholder',
+          'one',
+          'two',
+          'three',
+        ]);
+      });
+
+      it('returns the same light-DOM option elements the slot shows', function() {
+        const visible = slottedOptions(element).filter(option => !option.hidden);
+        const listed = element.options.filter(option => option.id !== 'placeholder');
+        expect(listed.length).to.equal(visible.length);
+        listed.forEach((option, index) => {
+          expect(option).to.equal(visible[index]);
+        });
+      });
+
+      it('leaves out hidden options', function() {
+        expect(optionLabels(element)).to.not.include('hidden');
+      });
+    });
+
+    describe('without a placeholder', function() {
+      it('lists only the slotted options', async function() {
+        const element = await createFixture<RhSelect>(html`
+          <rh-select>
+            <rh-option>one</rh-option>
+            <rh-option>two</rh-option>
+          </rh-select>
+        `);
+        await settle(element);
+
+        expect(optionLabels(element)).to.deep.equal(['one', 'two']);
+      });
+    });
+
+    describe('DOM updates', function() {
+      let element: RhSelect;
+
+      beforeEach(async function() {
+        const container = await createFixture<HTMLDivElement>(html`
+          <div>
+            <label for="select">label</label>
+            <rh-select id="select" placeholder="Choose">
+              <rh-option>one</rh-option>
+              <rh-option>two</rh-option>
+              <rh-option>three</rh-option>
+            </rh-select>
+          </div>
+        `);
+        element = container.querySelector('rh-select')!;
+        await settle(element);
+      });
+
+      it('adds an option appended to the select', async function() {
+        const added = document.createElement('rh-option') as RhOption;
+        added.textContent = 'four';
+        element.appendChild(added);
+        await settle(element);
+
+        expect(element.options.at(-1)).to.equal(added);
+        expect(optionLabels(element)).to.deep.equal([
+          'placeholder',
+          'one',
+          'two',
+          'three',
+          'four',
+        ]);
+      });
+
+      it('drops an option removed from the select', async function() {
+        const two = slottedOptions(element).find(option => option.textContent?.trim() === 'two');
+        two?.remove();
+        await settle(element);
+
+        expect(optionLabels(element)).to.deep.equal([
+          'placeholder',
+          'one',
+          'three',
+        ]);
+      });
+
+      it('stores a copy of the assigned options', async function() {
+        const partners = document.createElement('rh-option') as RhOption;
+        partners.textContent = 'Partners';
+        const assigned = [partners];
+
+        element.options = assigned;
+        await settle(element);
+
+        expect(optionLabels(element)).to.deep.equal(['Partners']);
+        expect(element.options[0]).to.equal(partners);
+        expect(element.options).to.not.equal(assigned);
+
+        // Mutating the caller's array leaves the select's copy alone.
+        const extra = document.createElement('rh-option') as RhOption;
+        extra.textContent = 'Extra';
+        assigned.push(extra);
+        expect(optionLabels(element)).to.deep.equal(['Partners']);
+      });
+
+      it('clears the list when assigned a non-array', async function() {
+        element.options = null as unknown as RhOption[];
+        await settle(element);
+
+        expect(element.options).to.deep.equal([]);
+      });
+
+      it('does not change the children or the toggle text when assigned', async function() {
+        const toggle = element.shadowRoot?.querySelector('#toggle-button');
+        const toggleText = toggle?.textContent;
+        const children = slottedOptions(element);
+
+        const partners = document.createElement('rh-option') as RhOption;
+        partners.textContent = 'Partners';
+        element.options = [partners];
+        await settle(element);
+
+        const after = slottedOptions(element);
+        expect(after.length).to.equal(children.length);
+        after.forEach((option, index) => {
+          expect(option).to.equal(children[index]);
+        });
+        expect(toggle?.textContent).to.equal(toggleText);
+      });
+
+      it('rebuilds from the children when an option is appended after assignment', async function() {
+        const partners = document.createElement('rh-option') as RhOption;
+        partners.textContent = 'Partners';
+        element.options = [partners];
+
+        const added = document.createElement('rh-option') as RhOption;
+        added.textContent = 'four';
+        element.appendChild(added);
+        await settle(element);
+
+        // slotchange replaces the assigned array with the light-DOM options.
+        expect(element.options).to.not.include(partners);
+        expect(optionLabels(element)).to.deep.equal([
+          'placeholder',
+          'one',
+          'two',
+          'three',
+          'four',
+        ]);
+      });
+    });
+
+    // A connected assignment can be a subset, a reorder, or include a hidden row.
+    // Arrow keys still walk the visible slotted rows in tree order.
+    describe('keyboard follows visible rows', function() {
+      let element: RhSelect;
+
+      beforeEach(async function() {
+        const container = await createFixture<HTMLDivElement>(html`
+          <div>
+            <label for="select">label</label>
+            <rh-select id="select" placeholder="Choose">
+              <rh-option>one</rh-option>
+              <rh-option>two</rh-option>
+              <rh-option>three</rh-option>
+            </rh-select>
+          </div>
+        `);
+        element = container.querySelector('rh-select')!;
+        await settle(element);
+      });
+
+      // First ArrowDown opens onto the placeholder. Later presses move through rows.
+      async function pressArrowDown(times: number) {
+        element.focus();
+        await element.updateComplete;
+        for (let i = 0; i < times; i++) {
+          await sendKeys({ press: 'ArrowDown' });
+          await element.updateComplete;
+        }
+      }
+
+      function expectSameChildren(before: RhOption[]) {
+        const after = slottedOptions(element);
+        expect(after.length).to.equal(before.length);
+        after.forEach((option, index) => {
+          expect(option).to.equal(before[index]);
+        });
+      }
+
+      it('moves through a visible row omitted from the assigned array', async function() {
+        const children = slottedOptions(element);
+        const [one, , three] = children;
+        element.options = [one, three];
+        await settle(element);
+
+        // Placeholder, then "one". The next arrow must reach the omitted "two".
+        await pressArrowDown(2);
+        let snapshot = await a11ySnapshot();
+        expect(snapshot).axTreeFocusedNode.to.have.axName('one');
+
+        await sendKeys({ press: 'ArrowDown' });
+        await element.updateComplete;
+        snapshot = await a11ySnapshot();
+        expect(snapshot).axTreeFocusedNode.to.have.axName('two');
+        expect(optionLabels(element)).to.deep.equal(['one', 'three']);
+        expectSameChildren(children);
+      });
+
+      it('follows tree order when the assigned array is reordered', async function() {
+        const children = slottedOptions(element);
+        const [one, two, three] = children;
+        element.options = [three, one, two];
+        await settle(element);
+
+        // Placeholder, then the first visible row, not the first assigned row.
+        await pressArrowDown(2);
+
+        const snapshot = await a11ySnapshot();
+        expect(snapshot).axTreeFocusedNode.to.have.axName('one');
+        expect(optionLabels(element)).to.deep.equal(['three', 'one', 'two']);
+        expectSameChildren(children);
+      });
+
+      it('skips a hidden row that is still in the assigned array', async function() {
+        const children = slottedOptions(element);
+        const [one, two, three] = children;
+        two.hidden = true;
+        element.options = [one, two, three];
+        await settle(element);
+
+        // Placeholder, then "one". The next arrow skips hidden "two".
+        await pressArrowDown(2);
+        let snapshot = await a11ySnapshot();
+        expect(snapshot).axTreeFocusedNode.to.have.axName('one');
+
+        await sendKeys({ press: 'ArrowDown' });
+        await element.updateComplete;
+        snapshot = await a11ySnapshot();
+        expect(snapshot).axTreeFocusedNode.to.have.axName('three');
+        expect(element.options).to.include(two);
+        expectSameChildren(children);
+      });
+    });
+
+    // A detached assignment stays on the property. The open menu still uses
+    // the visible slotted rh-option elements for focus, the checkmark, and
+    // outside click.
+    describe('detached option assignment', function() {
+      let element: RhSelect;
+      let outside: HTMLButtonElement;
+
+      async function openMenu() {
+        const toggle = element.shadowRoot!.querySelector('#toggle-button') as HTMLElement;
+        await clickElementAtCenter(toggle);
+        await element.updateComplete;
+        await nextFrame();
+      }
+
+      beforeEach(async function() {
+        const container = await createFixture<HTMLDivElement>(html`
+          <div>
+            <button id="outside">outside</button>
+            <label for="select">label</label>
+            <rh-select id="select" placeholder="Choose">
+              <rh-option>one</rh-option>
+              <rh-option>two</rh-option>
+              <rh-option>three</rh-option>
+            </rh-select>
+          </div>
+        `);
+        element = container.querySelector('rh-select')!;
+        outside = container.querySelector('#outside')!;
+        await settle(element);
+
+        const partners = document.createElement('rh-option') as RhOption;
+        partners.textContent = 'Partners';
+        element.options = [partners];
+        await settle(element);
+      });
+
+      it('focuses the placeholder when opened', async function() {
+        await openMenu();
+
+        expect(element.expanded).to.be.true;
+        // The placeholder's accessible name is its text, not its id.
+        const snapshot = await a11ySnapshot();
+        expect(snapshot).axTreeFocusedNode.to.have.axName('Choose');
+      });
+
+      it('closes when clicking outside', async function() {
+        await openMenu();
+        expect(element.expanded).to.be.true;
+
+        await clickElementAtCenter(outside);
+        await element.updateComplete;
+        await nextFrame();
+
+        expect(element.expanded).to.be.false;
+      });
+
+      it('checks the slotted option that was clicked', async function() {
+        await openMenu();
+
+        const two = element.querySelectorAll('rh-option')[1] as RhOption;
+        await clickElementAtCenter(two);
+        await element.updateComplete;
+        await nextFrame();
+
+        const toggle = element.shadowRoot!.querySelector('#toggle-button');
+        expect(two.selected).to.be.true;
+        expect(element.expanded).to.be.false;
+        expect(toggle?.textContent?.trim()).to.include('two');
+
+        // Reopening still shows the checkmark on that slotted option.
+        await openMenu();
+        expect(element.expanded).to.be.true;
+        expect(two.selected).to.be.true;
+      });
     });
   });
 });
