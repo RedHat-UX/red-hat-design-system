@@ -116,7 +116,6 @@ button {
       var(--rh-color-gray-60, #4d4d4d));
 
   /** Overflow scroll button disabled text color */
-  /* stylelint-disable-next-line rhds/no-unknown-token-name */
   --_overflow-button-disabled-text-color: var(--rh-color-icon-status-disabled);
 
   /** Overflow scroll button hover text color */
@@ -209,8 +208,10 @@ button {
 }
 
 :host(:is([centered], [box='inset'])) #container:not(.overflow) [part='tabs'] {
-  /** Tabs inset */
-  margin-inline: var(--rh-tabs-inset, var(--_inset-inline-margin, auto));
+  margin-inline:
+    /** Inline margin of the tab list for centered and inset layouts */
+    var(--rh-tabs-inset,
+      var(--_inset-inline-margin, auto));
 }
 
 /* OVERFLOW BUTTONS */
@@ -238,17 +239,15 @@ button {
 
   &:before {
     border-block-start: var(--rh-border-width-sm, 1px) solid transparent;
-
-    /** Overflow button bottom border color */
     border-block-end:
       var(--rh-border-width-sm, 1px)
       solid
+      /** Overflow button bottom border color */
       var(--rh-tabs-overflow-border-color, var(--rh-color-border-subtle));
-
-    /** Overflow button inline border color */
     border-inline:
       var(--rh-border-width-sm, 1px)
       solid
+      /** Overflow button inline border color */
       var(--rh-tabs-overflow-border-color, var(--rh-color-border-subtle));
   }
 
@@ -293,17 +292,38 @@ button {
   background-color: var(--rh-tabs-overflow-hover-background, transparent);
 }
 
-:is(#previous-tab, #next-tab):focus .overflow-icon {
+:is(#previous-tab, #next-tab):is(:focus-visible, :active) {
+  /* Radius is the token minus the offset, clamped at 0. */
+  border-radius:
+    max(
+        0px,
+        calc(
+          var(--rh-border-radius-default, 3px)
+          - var(--rh-tabs-overflow-focus-outline-offset, -7px)
+        )
+      );
+
+  /** Overflow button focus outline */
+  outline:
+    var(
+        --rh-tabs-overflow-focus-outline,
+        /** Overflow button focus outline width */
+        var(--rh-border-width-lg, 3px)
+        solid
+        /** Overflow button focus outline color; theme-adaptive */
+        var(--rh-color-border-focus)
+      );
+
+  /** Overflow button focus outline offset */
+  outline-offset: var(--rh-tabs-overflow-focus-outline-offset, -7px);
+}
+
+:is(#previous-tab, #next-tab):is(:focus-visible, :active) .overflow-icon {
   /** Overflow icon pill focus background */
   background-color: var(--rh-tabs-overflow-focus-background, transparent);
-
-  /** Overflow icon pill focus outline */
-  outline: var(--rh-tabs-overflow-focus-outline, none);
-
-  /** Overflow icon pill focus outline offset */
-  outline-offset: var(--rh-tabs-overflow-focus-outline-offset, 0);
+  outline: var(--_overflow-focus-inner-outline, none);
+  outline-offset: var(--_overflow-focus-inner-outline-offset, 0);
 }
-/* stylelint-enable rhds/no-unknown-token-name */
 
 #next-tab {
   inset-inline-start: -1px;

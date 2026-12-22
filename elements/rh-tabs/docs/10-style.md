@@ -201,96 +201,39 @@ Inactive tabs and overflow buttons have the same hover state.
 </rh-table>
 
 
-### Focus - Open tabs
+### Focus and active - Open tabs
 
-<rh-alert state="info">
-  <h4 slot="header">Helpful Tip</h4>
-  <p>The Focus state has the same styles as the Hover state.</p>
-</rh-alert>
+When a tab receives keyboard focus, it also becomes the active tab, displaying its associated content panel and showing both the focus ring and active indicator.
 
 <uxdot-example color-palette="lightest" width-adjustment="872px">
-  <img alt="Image of light theme open tabs focus states"
-       src="../tabs-open-interaction-state-focus-theme-light.png"
+  <img alt="Image of light theme open tabs focus and active states"
+       src="../tabs-open-interaction-state-focus-active-theme-light.svg"
        width="872"
        height="289">
 </uxdot-example>
 
 <uxdot-example color-palette="darkest" width-adjustment="872px">
-  <img alt="Image of dark theme open tabs focus states"
-       src="../tabs-open-interaction-state-focus-theme-dark.png"
+  <img alt="Image of dark theme open tabs focus and active states"
+       src="../tabs-open-interaction-state-focus-active-theme-dark.svg"
        width="872"
        height="289">
 </uxdot-example>
 
 
-### Focus - Box tabs
+### Focus and active - Box tabs
 
-<rh-alert state="info">
-  <h4 slot="header">Helpful Tip</h4>
-  <p>The Focus state has the same styles as the Hover state.</p>
-</rh-alert>
+When a tab receives keyboard focus, it also becomes the active tab, displaying its associated content panel and showing both the focus ring and active indicator.
 
 <uxdot-example color-palette="lightest" width-adjustment="872px">
-  <img alt="Image of light theme box tabs focus states"
-       src="../tabs-box-interaction-state-focus-theme-light.png"
+  <img alt="Image of light theme box tabs focus and active states"
+       src="../tabs-box-interaction-state-focus-active-theme-light.svg"
        width="872"
        height="356">
 </uxdot-example>
 
 <uxdot-example color-palette="darkest" width-adjustment="872px">
-  <img alt="Image of dark theme box tabs focus states"
-       src="../tabs-box-interaction-state-focus-theme-dark.png"
-       width="872"
-       height="356">
-</uxdot-example>
-
-<rh-table>
-
-| Property           | Light theme | Dark theme |
-|--------------------|-------------|------------|
-| Color - focus ring | \#0066CC    | \#73BCF7   |
-
-</rh-table>
-
-
-### Active - Open tabs
-<rh-alert state="info">
-  <h4 slot="header">Helpful Tip</h4>
-  <p>The Active state has the same styles as the Hover state.</p>
-</rh-alert>
-
-<uxdot-example color-palette="lightest" width-adjustment="872px">
-  <img alt="Image of light theme open tabs active states"
-       src="../tabs-open-interaction-state-active-theme-light.png"
-       width="872"
-       height="289">
-</uxdot-example>
-
-<uxdot-example color-palette="darkest" width-adjustment="872px">
-  <img alt="Image of dark theme open tabs active states"
-       src="../tabs-open-interaction-state-active-theme-dark.png"
-       width="872"
-       height="289">
-</uxdot-example>
-
-
-### Active - Box tabs
-
-<rh-alert state="info">
-  <h4 slot="header">Helpful Tip</h4>
-  <p>The Active state has the same styles as the Hover state.</p> 
-</rh-alert>
-
-<uxdot-example color-palette="lightest" width-adjustment="872px">
-  <img alt="Image of light theme box tabs active states"
-       src="../tabs-box-interaction-state-active-theme-light.png"
-       width="872"
-       height="356">
-</uxdot-example>
-
-<uxdot-example color-palette="darkest" width-adjustment="872px">
-  <img alt="Image of dark theme box tabs active states"
-       src="../tabs-box-interaction-state-active-theme-dark.png"
+  <img alt="Image of dark theme box tabs focus and active states"
+       src="../tabs-box-interaction-state-focus-active-theme-dark.svg"
        width="872"
        height="356">
 </uxdot-example>
