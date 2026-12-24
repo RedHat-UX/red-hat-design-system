@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="200" viewBox="0 0 340 200">
+  <rect x="0" y="0" width="340" height="100" fill="#ffffff"/>
+  <text x="24.0" y="37" font-family="RedHatText, Arial, sans-serif" font-size="13" fill="#4d4d4d">Install the package with</text>
+  <rect x="164.0" y="24" width="96.0" height="19" rx="3" fill="#eeeeee"/>
+  <text x="168.0" y="37" font-family="RedHatMono, Courier New, monospace" font-size="13" fill="#151515">npm install</text>
+  <text x="24.0" y="69" font-family="RedHatText, Arial, sans-serif" font-size="13" fill="#4d4d4d">then import</text>
+  <rect x="97.0" y="56" width="72.0" height="19" rx="3" fill="#eeeeee"/>
+  <text x="101.0" y="69" font-family="RedHatMono, Courier New, monospace" font-size="13" fill="#151515">rh-alert</text>
+  <text x="172.0" y="69" font-family="RedHatText, Arial, sans-serif" font-size="13" fill="#4d4d4d">in your module bundle.</text>
+  <rect x="0" y="100" width="340" height="100" fill="#151515"/>
+  <text x="24.0" y="137" font-family="RedHatText, Arial, sans-serif" font-size="13" fill="#c7c7c7">Install the package with</text>
+  <rect x="164.0" y="124" width="96.0" height="19" rx="3" fill="#2d2d2d"/>
+  <text x="168.0" y="137" font-family="RedHatMono, Courier New, monospace" font-size="13" fill="#ffffff">npm install</text>
+  <text x="24.0" y="169" font-family="RedHatText, Arial, sans-serif" font-size="13" fill="#c7c7c7">then import</text>
+  <rect x="97.0" y="156" width="72.0" height="19" rx="3" fill="#2d2d2d"/>
+  <text x="101.0" y="169" font-family="RedHatMono, Courier New, monospace" font-size="13" fill="#ffffff">rh-alert</text>
+  <text x="172.0" y="169" font-family="RedHatText, Arial, sans-serif" font-size="13" fill="#c7c7c7">in your module bundle.</text>
+</svg>

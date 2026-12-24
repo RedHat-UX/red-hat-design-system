@@ -1,0 +1,55 @@
+<rh-alert state="info">
+  <h3 slot="header">Beta feature</h3>
+  <p>
+    Enable the new parser by setting <code>parser: "beta"</code> in your
+    configuration file. The beta parser is not available for projects that
+    pin a version below <code>3.0.0</code>.
+  </p>
+</rh-alert>
+
+<rh-alert state="warning">
+  <h3 slot="header">Deprecation notice</h3>
+  <p>
+    The <code>legacy-adapter</code> module is deprecated. Replace imports of
+    <code>@example/legacy-adapter</code> with
+    <code>@example/adapter</code> before upgrading.
+  </p>
+</rh-alert>
+
+<script type="module">
+  import '@rhds/elements/rh-alert/rh-alert.js';
+</script>
+
+<style>
+  :where(code) {
+    font-size: inherit;
+    font-family: var(--rh-font-family-code, RedHatMono, 'Red Hat Mono', 'Courier New', Courier, monospace);
+    line-height: var(--rh-line-height-code, 1.5);
+  }
+
+  :where(code:not([class^='language-'])) {
+    padding-inline: var(--rh-space-xs, 4px);
+    background: light-dark(
+      oklch(from
+        var(--rh-color-surface,
+        light-dark(
+          var(--rh-color-surface-lightest, #ffffff),
+          var(--rh-color-surface-darkest, #151515)))
+        calc(l - 0.05) c h),
+      oklch(from
+        var(--rh-color-surface,
+        light-dark(
+          var(--rh-color-surface-lightest, #ffffff),
+          var(--rh-color-surface-darkest, #151515)))
+        calc(l + 0.1) c h));
+    border-radius: var(--rh-border-radius-default, 3px);
+    font-size: var(--rh-font-size-code-md, 1rem);
+    font-weight: var(--rh-font-weight-code-regular, 400);
+  }
+
+  p {
+    font-family: var(--rh-font-family-body-text, RedHatText, 'Red Hat Text', Helvetica, Arial, sans-serif);
+    font-size: var(--rh-font-size-body-text-md, 1rem);
+    line-height: var(--rh-line-height-body-text, 1.5);
+  }
+</style>

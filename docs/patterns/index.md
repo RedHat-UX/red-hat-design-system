@@ -10,6 +10,7 @@ summaries:
   disclosure: Toggles the visibility of a content panel
   filter: Sorts data by predetermined sections and tags
   form: Collects information from a user through inputs
+  inline-code: Highlights short code fragments within a sentence or component
   link: Directs users to other domains or pages
   link-with-icon: Adds additional context or decoration to a link
   logo-wall: Visual arrangement of logos representing various brands, companies, or organizations
