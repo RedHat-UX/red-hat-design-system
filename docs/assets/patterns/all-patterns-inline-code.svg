@@ -3,10 +3,11 @@
      height="200"
      viewBox="0 0 340 200">
   <rect width="340" height="200" fill="#ffffff"/>
-  <text x="24" y="52" font-family="RedHatText, Arial, sans-serif" font-size="14" fill="#4d4d4d">Run the installer with a custom</text>
-  <text x="24" y="72" font-family="RedHatText, Arial, sans-serif" font-size="14" fill="#4d4d4d">prefix:</text>
-  <rect x="24" y="88" width="168" height="26" rx="3" fill="#f0f0f0"/>
-  <text x="30" y="106" font-family="RedHatMono, Courier New, monospace" font-size="13" fill="#151515">npm install --prefix</text>
-  <text x="24" y="146" font-family="RedHatText, Arial, sans-serif" font-size="14" fill="#4d4d4d">Then import the element in your</text>
-  <text x="24" y="166" font-family="RedHatText, Arial, sans-serif" font-size="14" fill="#4d4d4d">module bundle.</text>
+  <text x="24" y="54" font-family="RedHatText, Arial, sans-serif" font-size="13" fill="#4d4d4d">Install the package with</text>
+  <rect x="200" y="38" width="92" height="21" rx="3" fill="#f0f0f0"/>
+  <text x="206" y="53" font-family="RedHatMono, Courier New, monospace" font-size="12" fill="#151515">npm install</text>
+  <text x="24" y="84" font-family="RedHatText, Arial, sans-serif" font-size="13" fill="#4d4d4d">then import</text>
+  <rect x="100" y="68" width="69" height="21" rx="3" fill="#f0f0f0"/>
+  <text x="106" y="83" font-family="RedHatMono, Courier New, monospace" font-size="12" fill="#151515">rh-alert</text>
+  <text x="177" y="84" font-family="RedHatText, Arial, sans-serif" font-size="13" fill="#4d4d4d">in your module bundle.</text>
 </svg>
