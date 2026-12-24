@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="484" height="67" viewBox="0 0 484 67">
+  <rect x="0.5" y="0.5" width="483" height="66" rx="3" fill="#151515" stroke="#4d4d4d"/>
+  <text x="20" y="38" font-family="RedHatMono, Courier New, monospace" font-size="14" fill="#ffffff" xml:space="preserve">npm install </text>
+  <rect x="116.0" y="24" width="120.0" height="20" rx="3" fill="#2d2d2d"/>
+  <text x="120.0" y="38" font-family="RedHatMono, Courier New, monospace" font-size="14" fill="#ffffff">@rhds/elements</text>
+  <text x="236.0" y="38" font-family="RedHatMono, Courier New, monospace" font-size="14" fill="#ffffff" xml:space="preserve"> --save</text>
+</svg>

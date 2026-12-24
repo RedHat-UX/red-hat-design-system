@@ -87,9 +87,16 @@ Don't apply the background treatment to code inside `<pre>` or
 `<rh-code-block>`; those surfaces already provide a background, and doubling
 the two looks like a nested box.
 
-<uxdot-example danger>
-  <img alt="Inline code doubling the background inside a pre block"
-       src="./inline-code-best-practice.svg"
+<uxdot-example danger width-adjustment="484px">
+  <img alt="Inline code doubling the background inside a pre block, light theme"
+       src="./inline-code-best-practice-theme-light.svg"
+       width="484"
+       height="67">
+</uxdot-example>
+
+<uxdot-example danger color-palette="darkest" width-adjustment="484px">
+  <img alt="Inline code doubling the background inside a pre block, dark theme"
+       src="./inline-code-best-practice-theme-dark.svg"
        width="484"
        height="67">
 </uxdot-example>
